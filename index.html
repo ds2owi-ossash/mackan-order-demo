@@ -189,6 +189,9 @@
   .mo-bulk{font-size:11px; font-weight:900; color:#b91c1c; background:#fef2f2; border:1px solid #fca5a5; border-radius:8px; padding:5px 8px; margin-top:6px;}
 
   .phone-overlay{position:absolute; inset:0; z-index:30; background:rgba(15,23,42,.55); display:flex; justify-content:center; align-items:flex-start; padding:60px 14px 24px; overflow:auto;}
+  /* [hotfix] 단독 고객 화면(실폰)에서는 스크롤 위치와 무관하게 팝업을 항상 뷰포트 정중앙에 고정 */
+  main[data-mode="customer"] .phone-overlay{position:fixed; inset:0; z-index:90; align-items:center; justify-content:center; padding:16px;}
+  main[data-mode="customer"] .phone-overlay .popup-card{margin:auto; max-height:calc(100vh - 32px); overflow:auto;}
   .popup-card{width:100%; max-width:336px; background:#fff7ed; border:2.5px solid var(--orange); border-radius:18px; padding:16px 14px 14px; box-shadow:0 16px 40px rgba(15,23,42,.35); text-align:center; animation:pop .22s ease-out;}
   @keyframes pop{from{transform:scale(.92); opacity:0} to{transform:scale(1); opacity:1}}
   .pp-ring{width:54px; height:54px; border-radius:50%; background:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 8px; box-shadow:0 0 0 0 rgba(232,93,4,.5); animation:ring 1.2s infinite;}
@@ -596,7 +599,7 @@
   .table-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin:12px 0 4px;}
   .table-btn{border:1.5px solid #5eead4; background:#fff; color:#0f766e; border-radius:10px; padding:11px 4px; font-size:14px; font-weight:900; min-height:44px;}
   .table-btn.on{background:#0d9488; color:#fff; border-color:#0d9488;}
-  #entryOverlay{z-index:40;}
+  #entryOverlay{z-index:95;}
 
   /* ── 사장님 카드: 포장 / 홀 분리 ── */
   .card-order.type-takeout{border:2px solid #fdba74; border-left:7px solid #e85d04; background:#fffaf5;}
@@ -621,6 +624,75 @@
   .r-hall-box .hb-sub{font-size:13.5px; font-weight:900; color:#ccfbf1; margin-top:5px;}
   .r-hall-box .hb-no{font-size:13.5px; font-weight:900; margin-top:5px; background:rgba(15,23,42,.3); display:inline-block; padding:2px 10px; border-radius:999px;}
   .opt-tag{font-size:10.5px; font-weight:800; color:#0f766e; background:#ccfbf1; border-radius:6px; padding:1px 5px; margin-left:3px;}
+
+  /* ══ [hotfix/add] 담기 선택 바 · 시간 수기 수정 · 카드 접기 · 상태 필터 · 5단계 배지 ══ */
+  .add-choice-bar{position:fixed; left:0; right:0; bottom:0; z-index:70; display:flex; justify-content:center; padding:8px 10px calc(10px + env(safe-area-inset-bottom,0px)); pointer-events:none;}
+  .add-choice-bar.hidden{display:none;}
+  .acb-card{pointer-events:auto; width:100%; max-width:430px; background:#0f172a; color:#fff; border-radius:16px; padding:10px 12px; box-shadow:0 10px 28px rgba(15,23,42,.38); display:flex; flex-direction:column; gap:8px; animation:toastIn .18s ease-out;}
+  .acb-info{font-size:12.5px; font-weight:800; color:#e2e8f0; overflow-wrap:anywhere;}
+  .acb-info b{color:#fff; font-size:13.5px;}
+  .acb-count{font-size:11px; background:rgba(255,255,255,.16); border-radius:999px; padding:1px 7px; margin-left:4px;}
+  .acb-btns{display:flex; gap:8px;}
+  .acb-btn{flex:1 1 0; border:0; border-radius:11px; padding:12px 8px; font-size:14px; font-weight:900; min-height:46px; color:#fff;}
+  .acb-btn.more{background:#334155;}
+  .acb-btn.go{background:#e85d04;}
+
+  .btn.amber{background:linear-gradient(135deg,#f59e0b,#b45309);}
+  .co-btns-main .btn{flex:1 1 128px;}
+  .tp-chips{display:flex; flex-wrap:wrap; gap:4px; margin:6px 0;}
+  .tp-chip{border:1.5px solid #fdba74; background:#fff; color:#9a3412; font-size:11.5px; font-weight:900; padding:6px 8px; border-radius:999px; min-height:32px;}
+  .tp-chip.on{background:#e85d04; border-color:#e85d04; color:#fff;}
+  .tp-direct{border-top:1px dashed #fed7aa; padding-top:6px;}
+  .tp-direct-label{font-size:11px; font-weight:900; color:#9a3412;}
+  .time-direct-input{width:120px; min-height:36px;}
+  .tp-unit{font-size:11.5px; font-weight:900; color:#9a3412;}
+  .tp-actions{display:flex; gap:5px; flex-wrap:wrap; margin-top:6px;}
+  .tp-actions .mini-btn{flex:1 1 auto;}
+  .tp-close{background:#f1f5f9; border-color:#cbd5e1; color:#475569;}
+
+  .co-type-tag{font-size:11px; font-weight:900; padding:1px 6px; border-radius:6px; white-space:nowrap;}
+  .co-type-tag.takeout{background:#ffedd5; color:#c2410c; border:1px solid #fb923c;}
+  .co-type-tag.dinein{background:#0d9488; color:#fff; border:1px solid #0f766e;}
+  .stage-badge{display:inline-flex; align-items:center; gap:3px; font-size:12px; font-weight:900; padding:3px 9px; border-radius:8px; border:1.5px solid transparent; white-space:nowrap;}
+  .stage-badge.stage-new{background:#dc2626; color:#fff; border-color:#991b1b;}
+  .stage-badge.stage-accepted{background:#fef3c7; color:#92400e; border-color:#f59e0b;}
+  .stage-badge.stage-cooking{background:#dbeafe; color:#1d4ed8; border-color:#60a5fa;}
+  .stage-badge.stage-ready{background:#16a34a; color:#fff; border-color:#15803d;}
+  .stage-badge.stage-picked{background:#e2e8f0; color:#475569; border-color:#cbd5e1;}
+  .stage-badge.stage-noshow{background:#7f1d1d; color:#fff; border-color:#450a0a;}
+
+  .card-order.collapsed{padding:8px 10px; border-left-width:8px;}
+  .co-collapsed-row{display:flex; align-items:center; gap:7px;}
+  .co-sum-btn{flex:1 1 auto; min-width:0; border:0; background:transparent; text-align:left; padding:2px 0; display:flex; flex-direction:column; gap:3px; color:#0f172a;}
+  .co-sum-top{display:flex; align-items:center; gap:5px; flex-wrap:wrap;}
+  .co-sum-top .co-num{font-size:14px;}
+  .co-sum-line{font-size:12px; font-weight:800; color:#334155; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:100%;}
+  .co-sum-line b{color:#0f172a;}
+  .co-mini-action{flex:0 0 auto !important; min-height:38px; padding:9px 12px; font-size:12px; border-radius:9px; width:auto;}
+  .co-caret{font-size:11px; color:#64748b; flex:0 0 auto;}
+  .co-collapse-btn{border:1px solid #cbd5e1; background:#fff; color:#475569; border-radius:8px; font-size:11px; font-weight:800; padding:5px 8px; min-height:30px; margin-left:auto;}
+
+  .tab-filter-bar{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding:9px 14px; background:#fff; border-bottom:1px solid #e2e8f0;}
+  .tf-chips{display:flex; gap:6px; flex-wrap:wrap;}
+  .tf-chip{border:1.5px solid #cbd5e1; background:#fff; color:#334155; font-size:12px; font-weight:900; padding:6px 11px; border-radius:999px; min-height:36px; display:inline-flex; align-items:center; gap:5px;}
+  .tf-chip b{font-size:11px; background:#e2e8f0; border-radius:999px; padding:1px 6px;}
+  .tf-chip.on{color:#fff;}
+  .tf-chip.on b{background:rgba(255,255,255,.28); color:#fff;}
+  .tf-chip.on[data-filter="all"]{background:#1e293b; border-color:#1e293b;}
+  .tf-chip.on[data-filter="new"]{background:#dc2626; border-color:#dc2626;}
+  .tf-chip.on[data-filter="cooking"]{background:#2563eb; border-color:#2563eb;}
+  .tf-chip.on[data-filter="ready"]{background:#16a34a; border-color:#16a34a;}
+  .tf-chip.on[data-filter="done"]{background:#64748b; border-color:#64748b;}
+  .tf-actions{display:flex; gap:6px;}
+  .tab-col[data-col="done"]{display:none;}
+  #tabCols.filter-new .tab-col, #tabCols.filter-cooking .tab-col, #tabCols.filter-ready .tab-col, #tabCols.filter-done .tab-col{display:none;}
+  #tabCols.filter-new .tab-col[data-col="new"], #tabCols.filter-cooking .tab-col[data-col="cooking"], #tabCols.filter-ready .tab-col[data-col="ready"], #tabCols.filter-done .tab-col[data-col="done"]{display:block;}
+  #tabCols.filter-new, #tabCols.filter-cooking, #tabCols.filter-ready, #tabCols.filter-done{grid-template-columns:minmax(0,640px); justify-content:center;}
+  .done-row{display:flex; flex-direction:column; gap:2px; background:#fff; border:1px solid #e2e8f0; border-left:5px solid #64748b; border-radius:10px; padding:8px 10px; font-size:12px; font-weight:800; color:#334155;}
+  .done-row.noshow{border-left-color:#7f1d1d; background:#fef2f2;}
+  .done-who b{font-size:13.5px; color:#0f172a;}
+  .done-items{font-size:11.5px; color:#475569;}
+  .done-meta{font-size:11px; color:#64748b; font-weight:700;}
 
   #printRoot{display:none;}
   @media print{
@@ -896,7 +968,7 @@
         <div class="menu-head"><h3 id="menuTitle">포장 메뉴</h3><span class="menu-mode-hint" id="menuModeHint"></span></div>
         <div class="cat-chips" id="catChips"></div>
         <div id="menuList" class="menu-grid"></div>
-        <div class="cart-box">
+        <div class="cart-box" id="cartBox">
           <div class="cart-head"><h3>🛒 장바구니</h3><span class="cart-count" id="cartCount"></span></div>
           <div id="cartList"></div>
           <div class="cart-total"><span>합계</span><strong id="cartTotal">0원</strong></div>
@@ -977,18 +1049,29 @@
           <span>진행 중 <b id="statActive">0</b>건</span>
           <span class="sim" id="cloudBadgeTablet">⏳ 연결 중… · Supabase</span>
         </div>
-        <div class="tab-cols">
-          <div class="tab-col">
+        <div class="tab-filter-bar" id="tabFilterBar">
+          <div class="tf-chips" id="statusFilterChips" role="group" aria-label="주문 상태 필터"></div>
+          <div class="tf-actions">
+            <button class="pill-btn" id="collapseAllBtn" data-action="collapse-all" type="button">▲ 모두 접기</button>
+            <button class="pill-btn" id="expandAllBtn" data-action="expand-all" type="button">▼ 모두 펴기</button>
+          </div>
+        </div>
+        <div class="tab-cols" id="tabCols">
+          <div class="tab-col" data-col="new">
             <div class="col-title"><span>🔥 새 주문</span><span class="col-count" id="colNewCount">0</span></div>
             <div class="col-body" id="colNewBody"></div>
           </div>
-          <div class="tab-col">
+          <div class="tab-col" data-col="cooking">
             <div class="col-title"><span>🍳 조리 중</span><span class="col-count" id="colCookCount">0</span></div>
             <div class="col-body" id="colCookBody"></div>
           </div>
-          <div class="tab-col">
+          <div class="tab-col" data-col="ready">
             <div class="col-title"><span>✅ 픽업 대기</span><span class="col-count" id="colReadyCount">0</span></div>
             <div class="col-body" id="colReadyBody"></div>
+          </div>
+          <div class="tab-col" data-col="done">
+            <div class="col-title"><span>🏁 완료 · 노쇼</span><span class="col-count" id="colDoneCount">0</span></div>
+            <div class="col-body" id="colDoneBody"></div>
           </div>
         </div>
         <details class="picked-details hidden" id="pickedDetails">
@@ -1021,6 +1104,7 @@
 <div id="modalRoot"></div>
 <div id="printRoot"></div>
 <div id="toastRoot" aria-live="polite"></div>
+<div id="addChoiceBar" class="add-choice-bar hidden" aria-live="polite"></div>
 
 <script>
 (function(){
@@ -1362,7 +1446,11 @@ const ui = {
   entryPopup: null,           // null | { branch:'inside'|'outside'|'manual', distance, sim }
   tablePicker: false,
   geo: { status:'idle', distance:null, sim:false },
-  phoneSubmitted: false
+  phoneSubmitted: false,
+  addChoice: null,            // 담기 직후 [더 담기] / [바로 주문] 선택 바
+  tabletFilter: 'all',        // 전체 | new | cooking | ready | done
+  expandedCards: new Set(),   // 조리 중·픽업 대기 카드 중 펼친 것 (기본 1줄 접힘)
+  popupShownCount: 0
 };
 
 function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -1377,6 +1465,11 @@ function esc(s){
 function isValidPickup(v){
   const n = Number(v);
   return Number.isInteger(n) && n >= PICKUP_MIN && n <= PICKUP_MAX && (n % 10 === 0);
+}
+/* [hotfix] 주문별 수기 입력 대기시간: 10~180분 사이 정수(예: 55분) 허용 */
+function isValidManualPickup(v){
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 10 && n <= 180;
 }
 function fmtTime(ts){
   if(!ts) return '--:--';
@@ -1608,6 +1701,36 @@ function playDingDong(){
 /* ═══════════════════════════════════════════════════════════════
    토스트
    ═══════════════════════════════════════════════════════════════ */
+/* ── [6] 담기 직후 [더 담기] / [바로 주문] 선택 바 ── */
+function showAddChoice(menu, qty){
+  ui.addChoice = { menuId: menu ? menu.id : '', name: menu ? menu.name : '', qty: qty || 1 };
+  renderAddChoiceBar();
+}
+function hideAddChoice(){
+  const bar = document.getElementById('addChoiceBar');
+  if(ui.addChoice || (bar && !bar.classList.contains('hidden'))){
+    ui.addChoice = null;
+    renderAddChoiceBar();
+  }
+}
+function renderAddChoiceBar(){
+  const bar = document.getElementById('addChoiceBar');
+  if(!bar) return;
+  if(!ui.addChoice || ui.mode !== 'customer'){
+    bar.classList.add('hidden');
+    bar.innerHTML = '';
+    return;
+  }
+  const total = cartCount();
+  bar.innerHTML = `<div class="acb-card" id="addChoiceCard">
+    <div class="acb-info"><b>🛒 ${esc(ui.addChoice.name)}${ui.addChoice.qty > 1 ? ' × ' + ui.addChoice.qty : ''}</b> 담았어요${total ? ` <span class="acb-count">장바구니 ${total}개</span>` : ''}</div>
+    <div class="acb-btns">
+      <button class="acb-btn more" id="addMoreBtn" data-action="add-more" type="button">➕ 더 담기</button>
+      <button class="acb-btn go" id="addGoBtn" data-action="add-go-order" type="button">🧾 바로 주문</button>
+    </div>
+  </div>`;
+  bar.classList.remove('hidden');
+}
 function toast(msg, kind){
   try{
     const root = document.getElementById('toastRoot');
@@ -1751,7 +1874,8 @@ function quickAddMenu(menuId){
   if(m.soldOut){ toast('품절된 메뉴예요.'); return; }
   if(addRegularLine(m, defaultSelFor(m), 1)){
     renderCustomer();
-    toast(`바로 담았어요: ${m.name} × 1${m.boneEnabled ? ' (뼈·기본옵션)' : ''}`);
+    if(ui.mode === 'customer'){ showAddChoice(m, 1); }
+    else toast(`바로 담았어요: ${m.name} × 1${m.boneEnabled ? ' (뼈·기본옵션)' : ''}`);
   }
 }
 function addQuickToCart(qsId){
@@ -1858,6 +1982,7 @@ async function submitOrder(){
   addMyOrder(order.id);
   if(digits) saveLastPhone(phoneRaw); // 마지막 주문자 연락처 저장 (다음 진입 시 자동 채우기)
   ui.cart = [];
+  hideAddChoice();
   ui.phoneSubmitted = false;
   document.getElementById('noteInput').value = '';
   phoneInput.value = '';
@@ -1915,8 +2040,8 @@ function acceptOrder(orderId){
   const isHall = o.orderType === 'DINE_IN';
   const now = Date.now();
   const minutes = o.immediate ? 0 : effectiveMinutes(o);
-  if(!o.immediate && !isHall && !isValidPickup(minutes)){
-    toast('픽업 시간은 30~120분(10분 단위)으로 설정해 주세요.');
+  if(!o.immediate && !isHall && !isValidManualPickup(minutes)){
+    toast('픽업 시간은 10~180분 사이 정수로 설정해 주세요.');
     return;
   }
   o.status = 'cooking';
@@ -1941,8 +2066,8 @@ function acceptOrder(orderId){
 }
 function changeOrderTime(o, m){
   if(!o || o.immediate || o.orderType === 'DINE_IN') return;
-  if(!isValidPickup(m)){
-    ui.timeError[o.id] = '30~120분 사이에서 10분 단위로 입력해 주세요. (예: 40, 90, 120)';
+  if(!isValidManualPickup(m)){
+    ui.timeError[o.id] = '대기 시간은 10~180분 사이 정수로 입력해 주세요. (예: 55)';
     renderAll();
     return;
   }
@@ -1956,6 +2081,14 @@ function changeOrderTime(o, m){
   state.receiptView = { orderId: o.id, kind:'auto', seq: prevSeq + 1 };
   pushState();
   toast(`#${o.no} 시간을 ${m}분으로 변경해 고객 화면에 다시 안내했어요`);
+  renderAll();
+}
+function startCooking(orderId){
+  const o = findOrder(orderId);
+  if(!o || o.status !== 'cooking' || o.immediate) return;
+  o.cookStartedAt = Date.now();
+  pushState();
+  toast(`#${o.no} 조리 시작 · 상태를 [조리 중]으로 바꿨어요`);
   renderAll();
 }
 function markReady(orderId){
@@ -2269,6 +2402,7 @@ function renderCustomer(){
   updatePhoneUI();
   renderCart();
   renderMyOrders();
+  renderAddChoiceBar();
 }
 function renderFeaturedSet(){
   const el = document.getElementById('featuredSet');
@@ -2504,7 +2638,12 @@ function renderPhonePopup(){
   overlay.dataset.kind = acceptTarget ? 'accept' : 'notice';
   if(key !== ui.lastPopupKey){
     ui.lastPopupKey = key;
-    try{ window.scrollTo({ top: 0, behavior: 'smooth' }); }catch(e){}
+    // [hotfix] 팝업은 뷰포트 정중앙(fixed)에 뜨므로 스크롤을 건드리지 않는다. 새 팝업은 진동 + 띵동으로 강조
+    try{ ui.popupShownCount = (ui.popupShownCount || 0) + 1; }catch(e){}
+    if(ui.mode === 'customer'){
+      try{ if(navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate([150, 80, 150]); }catch(e){}
+      try{ playDingDong(); }catch(e){}
+    }
   }
 }
 function acceptPopupHTML(o){
@@ -2640,6 +2779,33 @@ function renderTablet(){
   const picked = state.orders.filter(o => o.status === 'picked').sort((a,b) => (b.pickedAt || 0) - (a.pickedAt || 0));
   const noshowOrders = state.orders.filter(o => o.status === 'noshow').sort((a,b) => (b.noshowAt || 0) - (a.noshowAt || 0));
   const finished = picked.concat(noshowOrders).sort((a,b) => ((b.pickedAt || b.noshowAt || 0) - (a.pickedAt || a.noshowAt || 0)));
+  // [4] 상태 필터 칩 (전체 | 미접수 | 조리중 | 픽업대기 | 완료) + 완료 목록
+  const tFilter = ui.tabletFilter || 'all';
+  const filterChips = [
+    ['all', '전체', state.orders.length],
+    ['new', '미접수', colNew.length],
+    ['cooking', '조리중', colCook.length],
+    ['ready', '픽업대기', colReady.length],
+    ['done', '완료', finished.length]
+  ];
+  const fcEl = document.getElementById('statusFilterChips');
+  if(fcEl) fcEl.innerHTML = filterChips.map(([k, label, n]) =>
+    `<button class="tf-chip ${tFilter === k ? 'on' : ''}" data-action="status-filter" data-filter="${k}" type="button" aria-pressed="${tFilter === k ? 'true' : 'false'}">${label} <b>${n}</b></button>`).join('');
+  const tabColsEl = document.getElementById('tabCols');
+  if(tabColsEl) tabColsEl.className = 'tab-cols' + (tFilter !== 'all' ? ' filter-' + tFilter : '');
+  const doneBody = document.getElementById('colDoneBody');
+  if(doneBody){
+    doneBody.innerHTML = finished.length ? finished.slice(0, 40).map(o => {
+      const isHallDone = o.orderType === 'DINE_IN';
+      const isNs = o.status === 'noshow';
+      return `<div class="done-row ${isNs ? 'noshow' : 'picked'}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHallDone ? 'DINE_IN' : 'TAKEOUT'}">
+        <span class="done-who">${stageBadgeHTML(o)} <b>#${o.no}</b> ${isHallDone ? `홀 · 테이블 ${esc(o.tableNumber)}번` : esc(o.last4) + '님'}</span>
+        <span class="done-items">${esc((o.items[0] ? o.items[0].name + ' × ' + o.items[0].qty : '') + (o.items.length > 1 ? ` 외 ${o.items.length - 1}건` : ''))}</span>
+        <span class="done-meta">${o.total.toLocaleString()}원 · ${isNs ? '🚫 ' + fmtTime(o.noshowAt) + ' 노쇼' : (isHallDone ? '🍽 ' : '✅ ') + fmtTime(o.pickedAt) + (isHallDone ? ' 서빙 완료' : ' 수령 완료')}</span>
+      </div>`;
+    }).join('') : '<div class="empty-col">완료된 주문이 없어요</div>';
+  }
+  const dcEl = document.getElementById('colDoneCount'); if(dcEl) dcEl.textContent = finished.length;
   const pd = document.getElementById('pickedDetails');
   pd.classList.toggle('hidden', finished.length === 0);
   if(finished.length){
@@ -2658,24 +2824,30 @@ function renderTablet(){
 }
 function timePanelHTML(o, ctx){
   const cur = ctx === 'new' ? effectiveMinutes(o) : o.pickupMinutes;
-  const directOpen = ui.directOpen.has(o.id);
-  const selVal = directOpen ? 'direct' : (PICKUP_OPTIONS.includes(cur) ? String(cur) : '');
-  const draft = ui.timeDraft[o.id] != null ? ui.timeDraft[o.id] : '';
+  const draft = (ui.timeDraft[o.id] != null && ui.timeDraft[o.id] !== '') ? String(ui.timeDraft[o.id]) : '';
+  const chipVal = (draft !== '' && PICKUP_OPTIONS.includes(Number(draft))) ? Number(draft) : null;
   const err = ui.timeError[o.id] || '';
+  const title = ctx === 'new'
+    ? `⏱ 이 주문만 다른 시간으로 안내 · 지금 ${cur}분 → 10분 칩 또는 직접 숫자 입력`
+    : `⏱ 접수된 시간 변경 (현재 ${cur}분) — 바꾸면 고객 화면에 다시 안내돼요`;
+  const chips = PICKUP_OPTIONS.map(m =>
+    `<button class="tp-chip ${chipVal === m ? 'on' : ''}" data-action="time-chip" data-order-id="${esc(o.id)}" data-minutes="${m}" type="button" aria-pressed="${chipVal === m ? 'true' : 'false'}">${m}분</button>`).join('');
   return `<div class="time-panel" data-order-id="${esc(o.id)}" data-ctx="${ctx}">
-    <div class="tp-title">${ctx === 'new' ? '이 주문만 다른 시간으로 안내 (30~120분 · 10분 단위)' : '접수된 시간 변경 — 바꾸면 고객 화면에 다시 안내돼요'}</div>
-    <div class="tp-line">
-      <select class="time-select" data-order-id="${esc(o.id)}" aria-label="시간 변경 선택">
-        ${PICKUP_OPTIONS.map(m => `<option value="${m}" ${selVal === String(m) ? 'selected' : ''}>${m}분</option>`).join('')}
-        <option value="direct" ${directOpen ? 'selected' : ''}>직접입력…</option>
-      </select>
-      ${ctx === 'new' ? `<span style="font-size:10.5px;font-weight:800;color:#9a3412;">→ 접수 시 약 ${cur}분으로 안내</span>` : ''}
+    <div class="tp-title">${title}</div>
+    <div class="tp-chips">${chips}</div>
+    <div class="tp-direct">
+      <label class="tp-direct-label" for="timeDirect-${esc(o.id)}">직접 입력</label>
+      <input class="time-direct-input" id="timeDirect-${esc(o.id)}" data-order-id="${esc(o.id)}" type="number" inputmode="numeric" min="10" max="180" step="1" placeholder="예: 55" value="${esc(draft)}" aria-label="대기 시간 직접 입력 (10~180분)">
+      <span class="tp-unit">분</span>
+      <div class="tp-error" id="timeError-${esc(o.id)}">${esc(err)}</div>
     </div>
-    ${directOpen ? `<div class="tp-direct">
-      <input class="time-direct-input" data-order-id="${esc(o.id)}" type="number" min="30" max="120" step="10" placeholder="30~120 (예: 90)" value="${esc(draft)}">
-      <button class="mini-btn primary" data-action="apply-time-change" data-order-id="${esc(o.id)}" type="button">적용</button>
-      <div class="tp-error">${esc(err)}</div>
-    </div>` : ''}
+    <div class="tp-actions">
+      ${ctx === 'new'
+        ? `<button class="mini-btn primary" data-action="apply-time-accept" data-order-id="${esc(o.id)}" type="button">✅ 적용 &amp; 바로 접수</button>
+           <button class="mini-btn" data-action="apply-time-change" data-order-id="${esc(o.id)}" type="button">⏱ 시간만 변경</button>`
+        : `<button class="mini-btn primary" data-action="apply-time-change" data-order-id="${esc(o.id)}" type="button">✅ 시간 변경 적용</button>`}
+      <button class="mini-btn tp-close" data-action="toggle-time" data-order-id="${esc(o.id)}" type="button">닫기</button>
+    </div>
   </div>`;
 }
 function noshowButtonsHTML(o){
@@ -2685,8 +2857,52 @@ function noshowButtonsHTML(o){
   }
   return `<button class="btn gray-danger btn-noshow" data-action="noshow" data-order-id="${esc(o.id)}" type="button">🚫 노쇼 기록</button>`;
 }
+/* [4] 병원 전광판식 5단계 상태 배지: 미접수 → 접수 → 조리 중 → 픽업/서빙 대기 → 완료 (예외 노쇼) */
+function stageBadgeHTML(o){
+  const isHall = o.orderType === 'DINE_IN';
+  if(o.status === 'new') return '<span class="stage-badge stage-new" data-stage="new">🔴 미접수</span>';
+  if(o.status === 'cooking') return o.cookStartedAt
+    ? '<span class="stage-badge stage-cooking" data-stage="cooking">🔵 조리 중</span>'
+    : '<span class="stage-badge stage-accepted" data-stage="accepted">🟡 접수</span>';
+  if(o.status === 'ready') return `<span class="stage-badge stage-ready" data-stage="ready">🟢 ${isHall ? '서빙 대기' : '픽업 대기'}</span>`;
+  if(o.status === 'picked') return `<span class="stage-badge stage-picked" data-stage="picked">⚪ ${isHall ? '서빙 완료' : '수령 완료'}</span>`;
+  if(o.status === 'noshow') return '<span class="stage-badge stage-noshow" data-stage="noshow">🍷 노쇼</span>';
+  return '';
+}
+/* [3] 접힌 1줄 요약 카드 — 오른쪽 핵심 액션 버튼은 펴지 않고도 바로 작동 */
+function collapsedCardHTML(o){
+  const isHall = o.orderType === 'DINE_IN';
+  const items = o.items || [];
+  const first = items[0];
+  const firstText = first ? `${first.name} × ${first.qty}${items.length > 1 ? ` 외 ${items.length - 1}건` : ''}` : '';
+  const who = isHall ? `홀 · 테이블 ${o.tableNumber}번` : `${o.last4}님`;
+  const ptime = (!isHall && o.status === 'cooking' && !o.immediate && o.pickupAt) ? ` · ${fmtTime(o.pickupAt)} 픽업` : '';
+  const typeTag = isHall
+    ? `<span class="co-type-tag dinein">[홀 · 테이블 ${o.tableNumber}번]</span>`
+    : `<span class="co-type-tag takeout">[포장]</span>`;
+  let actionBtn = '';
+  if(o.status === 'cooking'){
+    actionBtn = `<button class="btn blue co-mini-action" data-action="ready" data-order-id="${esc(o.id)}" type="button">🔥 조리 완료</button>`;
+  } else if(o.status === 'ready'){
+    actionBtn = isHall
+      ? `<button class="btn green co-mini-action" data-action="picked" data-order-id="${esc(o.id)}" type="button">🍽 서빙 완료</button>`
+      : `<button class="btn green co-mini-action" data-action="picked" data-order-id="${esc(o.id)}" type="button">✅ 수령 완료</button>`;
+  }
+  return `<article class="card-order ${o.status} type-${isHall ? 'dinein' : 'takeout'} collapsed" data-collapsed="1" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}">
+    <div class="co-collapsed-row">
+      <button class="co-sum-btn" data-action="toggle-card" data-order-id="${esc(o.id)}" type="button" aria-expanded="false" title="눌러서 상세 보기">
+        <span class="co-sum-top">${stageBadgeHTML(o)}${typeTag}<b class="co-num">#${o.no}</b></span>
+        <span class="co-sum-line"><b>${esc(who)}</b>${ptime} · ${esc(firstText)}</span>
+      </button>
+      ${actionBtn}
+      <span class="co-caret" aria-hidden="true">▼</span>
+    </div>
+  </article>`;
+}
 function orderCardHTML(o){
   const isHall = o.orderType === 'DINE_IN';
+  // [3] 조리 중 · 픽업 대기 카드는 기본 1줄 요약 접힘 (새 주문은 항상 펴짐)
+  if((o.status === 'cooking' || o.status === 'ready') && !(ui.expandedCards && ui.expandedCards.has(o.id))) return collapsedCardHTML(o);
   const itemsHtml = o.items.map(it => {
     const line = `<div class="co-item"><span class="ci-name">${esc(it.name)}${it.immediate ? ' <span class="ci-quick">⚡즉시</span>' : ''} × ${it.qty}</span><b>${(it.unitPrice * it.qty).toLocaleString()}</b></div>`;
     const optHtml = (!it.immediate && it.options && it.options.length)
@@ -2709,10 +2925,10 @@ function orderCardHTML(o){
     } else {
       const eff = effectiveMinutes(o);
       chip = `<div class="co-chip">🔔 자동인쇄 완료</div>`;
-      actions = `<div class="co-time-row"><span class="co-time-info">안내 예정: 약 <b>${eff}분</b>${o.pendingMinutes != null ? ' (개별 변경)' : ' (기본 시간)'}</span>
-          <button class="mini-btn" data-action="toggle-time" data-order-id="${esc(o.id)}" type="button">⏱ 시간 변경</button></div>
+      actions = `<div class="co-time-row"><span class="co-time-info">안내 예정: 약 <b>${eff}분</b>${o.pendingMinutes != null ? ' (개별 변경)' : ' (기본 시간)'}</span></div>
+        <div class="co-btns co-btns-main"><button class="btn orange btn-accept" data-action="accept" data-order-id="${esc(o.id)}" type="button">접수 · ${eff}분 안내</button>
+          <button class="btn amber btn-time-edit" data-action="toggle-time" data-order-id="${esc(o.id)}" type="button" aria-expanded="${ui.openTimePanels.has(o.id) ? 'true' : 'false'}">⏱ 시간 직접 수정</button></div>
         ${ui.openTimePanels.has(o.id) ? timePanelHTML(o, 'new') : ''}
-        <div class="co-btns"><button class="btn orange btn-accept" data-action="accept" data-order-id="${esc(o.id)}" type="button">접수 · ${eff}분 안내</button></div>
         <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button></div>`;
     }
   } else if(o.status === 'cooking'){
@@ -2724,15 +2940,15 @@ function orderCardHTML(o){
         <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button>${noshowButtonsHTML(o)}</div>`;
     } else if(isHall){
       chip = `<div class="co-chip blue">🔥 조리 중 · 테이블 ${esc(o.tableNumber)}번</div>`;
-      actions = `<div class="co-time-row"><span>접수 ${fmtTime(o.acceptedAt)} · 테이블로 서빙</span></div>
-        <div class="co-btns"><button class="btn blue" data-action="ready" data-order-id="${esc(o.id)}" type="button">🔥 조리 완료</button></div>
+      actions = `<div class="co-time-row"><span>접수 ${fmtTime(o.acceptedAt)} · 테이블로 서빙${o.cookStartedAt ? ' · 조리 시작 ' + fmtTime(o.cookStartedAt) : ''}</span></div>
+        <div class="co-btns">${o.cookStartedAt ? '' : `<button class="btn amber" data-action="start-cooking" data-order-id="${esc(o.id)}" type="button">🔥 조리 시작</button>`}<button class="btn blue" data-action="ready" data-order-id="${esc(o.id)}" type="button">🔥 조리 완료</button></div>
         <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button></div>`;
     } else {
       chip = `<div class="co-chip blue">${fmtTime(o.pickupAt)} 픽업 · ${o.pickupMinutes}분</div>`;
-      actions = `<div class="co-time-row"><span>접수 ${fmtTime(o.acceptedAt)} · 픽업 ${fmtTime(o.pickupAt)}</span>
-          <button class="mini-btn" data-action="toggle-time" data-order-id="${esc(o.id)}" type="button">⏱ 시간 변경</button></div>
+      actions = `<div class="co-time-row"><span>접수 ${fmtTime(o.acceptedAt)} · 픽업 ${fmtTime(o.pickupAt)}${o.cookStartedAt ? ' · 조리 시작 ' + fmtTime(o.cookStartedAt) : ''}</span>
+          <button class="mini-btn" data-action="toggle-time" data-order-id="${esc(o.id)}" type="button" aria-expanded="${ui.openTimePanels.has(o.id) ? 'true' : 'false'}">⏱ 시간 변경</button></div>
         ${ui.openTimePanels.has(o.id) ? timePanelHTML(o, 'cooking') : ''}
-        <div class="co-btns"><button class="btn blue" data-action="ready" data-order-id="${esc(o.id)}" type="button">🔥 조리 완료</button></div>
+        <div class="co-btns">${o.cookStartedAt ? '' : `<button class="btn amber" data-action="start-cooking" data-order-id="${esc(o.id)}" type="button">🔥 조리 시작</button>`}<button class="btn blue" data-action="ready" data-order-id="${esc(o.id)}" type="button">🔥 조리 완료</button></div>
         <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button>${noshowButtonsHTML(o)}</div>`;
     }
   } else if(o.status === 'ready'){
@@ -2758,8 +2974,10 @@ function orderCardHTML(o){
       ? `<div class="co-cust"><b>${esc(o.last4)}님</b><span>${esc(maskPhone(o.phone))} · 단골 집계</span></div>`
       : `<div class="co-cust"><b>테이블 ${esc(o.tableNumber)}번</b><span>현장 주문 · 연락처 없음</span></div>`)
     : `<div class="co-cust"><b>${esc(o.last4)}님</b><span>${esc(maskPhone(o.phone))}</span></div>`;
+  const collapsible = (o.status === 'cooking' || o.status === 'ready');
+  const collapseBtn = collapsible ? `<button class="co-collapse-btn" data-action="toggle-card" data-order-id="${esc(o.id)}" type="button" aria-expanded="true" title="1줄 요약으로 접기">▲ 접기</button>` : '';
   return `<article class="card-order ${cls} type-${isHall ? 'dinein' : 'takeout'}" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}">
-    <div class="co-top"><div class="co-num">#${o.no}<small>${isHall ? '홀' : '포장'}</small></div>${chip}</div>
+    <div class="co-top"><div class="co-num">#${o.no}<small>${isHall ? '홀' : '포장'}</small></div>${stageBadgeHTML(o)}${chip}${collapseBtn}</div>
     ${typeBanner}
     ${custLine}
     <div class="co-badges">${customerBadgesHTML(o)}</div>
@@ -3391,44 +3609,72 @@ function addFromModal(){
   if(!m || m.soldOut){ ui.modal = null; renderModal(); toast('품절된 메뉴예요.'); return; }
   if(!isDineIn() && m.takeout === false){ ui.modal = null; renderModal(); toast('홀 전용 메뉴예요. 홀(매장) 주문으로 전환하면 담을 수 있어요.'); return; }
   if(addRegularLine(m, md.sel, md.qty || 1)){
+    const addedQty = md.qty || 1;
     ui.modal = null;
     renderModal();
     renderCustomer();
-    toast(`장바구니에 담았어요 · ${m.name} × ${md.qty || 1}`);
+    if(ui.mode === 'customer'){ showAddChoice(m, addedQty); }
+    else toast(`장바구니에 담았어요 · ${m.name} × ${addedQty}`);
   }
 }
 function toggleTimePanel(orderId){
-  if(ui.openTimePanels.has(orderId)) ui.openTimePanels.delete(orderId);
-  else ui.openTimePanels.add(orderId);
+  if(ui.openTimePanels.has(orderId)){
+    ui.openTimePanels.delete(orderId);
+    ui.timeError[orderId] = '';
+  } else {
+    ui.openTimePanels.add(orderId);
+    const o = findOrder(orderId);
+    if(o && ui.timeDraft[orderId] == null || (o && ui.timeDraft[orderId] === '')){
+      ui.timeDraft[orderId] = o ? String(o.status === 'new' ? effectiveMinutes(o) : o.pickupMinutes) : '';
+    }
+    ui.timeError[orderId] = '';
+  }
   renderTablet();
+}
+function timeChipSelect(orderId, m){
+  ui.timeDraft[orderId] = String(m);
+  ui.timeError[orderId] = '';
+  renderTablet();
+}
+function readTimePanelMinutes(orderId, el){
+  const panel = (el && el.closest) ? el.closest('.time-panel') : document.querySelector('.time-panel[data-order-id="' + orderId + '"]');
+  const inp = panel ? panel.querySelector('.time-direct-input') : null;
+  const raw = inp ? inp.value : (ui.timeDraft[orderId] != null ? ui.timeDraft[orderId] : '');
+  if(inp) ui.timeDraft[orderId] = inp.value;
+  return { panel, m: Number(String(raw == null ? '' : raw).trim()) };
+}
+function applyTimeAndAccept(orderId, el){
+  const o = findOrder(orderId);
+  if(!o || o.status !== 'new' || o.immediate || o.orderType === 'DINE_IN') return;
+  const { m } = readTimePanelMinutes(orderId, el);
+  if(!isValidManualPickup(m)){
+    ui.timeError[orderId] = '대기 시간은 10~180분 사이 정수로 입력해 주세요. (예: 55)';
+    renderTablet();
+    return;
+  }
+  ui.timeError[orderId] = '';
+  o.pendingMinutes = (m === state.waitMinutes) ? null : m;
+  acceptOrder(orderId);
 }
 function applyTimeChangeFromPanel(orderId, el){
   const o = findOrder(orderId);
   if(!o || o.orderType === 'DINE_IN') return;
-  const panel = el.closest('.time-panel');
+  const { panel, m } = readTimePanelMinutes(orderId, el);
   if(!panel) return;
   const ctx = panel.dataset.ctx || 'new';
-  let m;
-  if(ui.directOpen.has(orderId)){
-    const inp = panel.querySelector('.time-direct-input');
-    const raw = inp ? inp.value : (ui.timeDraft[orderId] || '');
-    ui.timeDraft[orderId] = raw;
-    m = Number(raw);
-  } else {
-    const sel = panel.querySelector('.time-select');
-    m = Number(sel ? sel.value : NaN);
-  }
-  if(!isValidPickup(m)){
-    ui.timeError[orderId] = '30~120분 사이에서 10분 단위로 입력해 주세요. (예: 40, 90, 120)';
+  if(!isValidManualPickup(m)){
+    ui.timeError[orderId] = '대기 시간은 10~180분 사이 정수로 입력해 주세요. (예: 55)';
     renderAll();
     return;
   }
-  ui.timeError[orderId] = ''; ui.directOpen.delete(orderId); ui.timeDraft[orderId] = '';
+  ui.timeError[orderId] = ''; ui.directOpen.delete(orderId);
   if(ctx === 'new' && o.status === 'new' && !o.immediate){
     o.pendingMinutes = (m === state.waitMinutes) ? null : m;
+    ui.timeDraft[orderId] = String(m);
     pushState();
     toast(`#${o.no} 접수 시 약 ${m}분으로 안내하도록 바꿨어요.`);
   } else if(o.status === 'cooking' && !o.immediate){
+    ui.timeDraft[orderId] = '';
     changeOrderTime(o, m);
   }
 }
@@ -3811,7 +4057,7 @@ function dbMs(v){ if(!v) return null; const t = (typeof v === 'number') ? v : Da
 function msIso(v){ if(!v) return null; const t = (typeof v === 'number') ? v : Date.parse(v); return Number.isFinite(t) ? new Date(t).toISOString() : null; }
 
 function orderToRow(o){
-  const tl = { acceptedAt: msIso(o.acceptedAt), readyAt: msIso(o.readyAt), pickedAt: msIso(o.pickedAt), noshowAt: msIso(o.noshowAt) };
+  const tl = { acceptedAt: msIso(o.acceptedAt), readyAt: msIso(o.readyAt), pickedAt: msIso(o.pickedAt), noshowAt: msIso(o.noshowAt), cookStartedAt: msIso(o.cookStartedAt) };
   const pay = normPayment(o.payment, o.total);
   return {
     id: String(o.id),
@@ -3824,7 +4070,7 @@ function orderToRow(o){
     memo: String(o.note || ''),
     items_json: normOrderItems(o.items),
     total_price: Number(o.total) || 0,
-    status: LOCAL_TO_DB_STATUS[o.status] || 'NEW',
+    status: (o.status === 'cooking' && o.cookStartedAt) ? 'COOKING' : (LOCAL_TO_DB_STATUS[o.status] || 'NEW'),
     wait_min: (o.pickupMinutes != null && o.pickupMinutes !== '') ? Number(o.pickupMinutes) : null,
     pickup_at: msIso(o.pickupAt),
     time_changed_count: Number(o.notifySeq) || 0,
@@ -3863,6 +4109,7 @@ function orderFromRow(row, prev){
     status,
     createdAt,
     acceptedAt: (status === 'new') ? null : tlAt('acceptedAt', updatedAt),
+    cookStartedAt: (status === 'cooking' || status === 'ready' || status === 'picked') ? (dbMs(tl.cookStartedAt) != null ? dbMs(tl.cookStartedAt) : (row.status === 'COOKING' ? updatedAt : null)) : null,
     readyAt: (status === 'ready' || status === 'picked') ? tlAt('readyAt', updatedAt) : (dbMs(tl.readyAt) || null),
     pickedAt: (status === 'picked') ? tlAt('pickedAt', updatedAt) : (dbMs(tl.pickedAt) || null),
     noshowAt: (status === 'noshow') ? tlAt('noshowAt', updatedAt) : (dbMs(tl.noshowAt) || null),
@@ -4342,6 +4589,27 @@ function handleClick(e){
     case 'open-announce': openAnnounce(); break;
     case 'open-menumanage': openMenuManage(); break;
     case 'open-quick': openQuickModal(); break;
+    case 'add-more': hideAddChoice(); toast('메뉴를 더 골라 주세요'); break;
+    case 'add-go-order': {
+      hideAddChoice();
+      const cb = document.getElementById('cartBox');
+      try{ if(cb) cb.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){ try{ if(cb) cb.scrollIntoView(); }catch(e2){} }
+      setTimeout(() => { const inp = document.getElementById('phoneInput'); try{ if(inp && !inp.value) inp.focus({ preventScroll: true }); }catch(e){} }, 450);
+      break;
+    }
+    case 'time-chip': timeChipSelect(orderId, Number(el.dataset.minutes)); break;
+    case 'apply-time-accept': applyTimeAndAccept(orderId, el); break;
+    case 'toggle-card': {
+      if(!orderId) break;
+      if(ui.expandedCards.has(orderId)) ui.expandedCards.delete(orderId);
+      else ui.expandedCards.add(orderId);
+      renderTablet();
+      break;
+    }
+    case 'collapse-all': ui.expandedCards.clear(); renderTablet(); toast('진행 중 카드를 모두 접었어요'); break;
+    case 'expand-all': state.orders.filter(o => o.status === 'cooking' || o.status === 'ready').forEach(o => ui.expandedCards.add(o.id)); renderTablet(); toast('진행 중 카드를 모두 폈어요'); break;
+    case 'status-filter': ui.tabletFilter = el.dataset.filter || 'all'; renderTablet(); break;
+    case 'start-cooking': startCooking(orderId); break;
     case 'accept': acceptOrder(orderId); break;
     case 'ready': markReady(orderId); break;
     case 'picked': markPicked(orderId); break;
@@ -4495,6 +4763,13 @@ document.addEventListener('keydown', (e) => {
   const t = e.target;
   if(!t) return;
   if(t.id === 'waitDirectInput' && e.key === 'Enter'){ e.preventDefault(); applyWaitDirect(); return; }
+  if(t.classList && t.classList.contains('time-direct-input') && e.key === 'Enter'){
+    e.preventDefault();
+    const panel = t.closest('.time-panel');
+    const id = t.dataset.orderId || (panel && panel.dataset.orderId);
+    if(id && panel){ if((panel.dataset.ctx || 'new') === 'new') applyTimeAndAccept(id, t); else applyTimeChangeFromPanel(id, t); }
+    return;
+  }
   if((e.key === 'Enter' || e.key === ' ') && t.matches && t.matches('[role="button"][data-action]') && t.tagName !== 'BUTTON'){
     e.preventDefault();
     t.click();
@@ -4574,7 +4849,11 @@ window.__chickenTest = {
     tableLocked: ui.tableLocked,
     tablePicker: ui.tablePicker,
     entryPopup: deepClone(ui.entryPopup),
-    geo: deepClone(ui.geo)
+    geo: deepClone(ui.geo),
+    tabletFilter: ui.tabletFilter,
+    expandedCards: Array.from(ui.expandedCards || []),
+    addChoice: ui.addChoice ? deepClone(ui.addChoice) : null,
+    popupShownCount: ui.popupShownCount || 0
   }),
   getMyOrders: () => deepClone(getMyOrders()),
   shopConfig: () => ({ lat: state.store.gpsLat, lng: state.store.gpsLng, gpsRadiusM: state.store.gpsRadiusM, tableCount: state.store.tableCount }),
@@ -4593,6 +4872,7 @@ window.__chickenTest = {
   paymentLabel,
   paymentClass,
   isValidPickup,
+  isValidManualPickup,
   pickupOptions: PICKUP_OPTIONS.slice(),
   paymentMethods: Object.keys(PAYMENT_METHODS),
   paymentAdapters: Object.keys(PaymentAdapters),
