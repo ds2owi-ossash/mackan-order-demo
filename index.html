@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" href="data:,">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
+<meta name="theme-color" content="#b82414">
+<meta name="apple-mobile-web-app-title" content="맥칸치킨">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <title>🍗 맥칸치킨 주문 (포장 · 홀) — 실시간 데모 (Supabase)</title>
 <style>
   :root{
@@ -268,7 +273,10 @@
   .co-item .ci-name{min-width:0; overflow-wrap:anywhere;}
   .ci-quick{color:#b45309; font-size:10.5px; font-weight:900;}
   .co-opt{font-size:10.5px; color:#64748b; font-weight:700; padding-left:8px; overflow-wrap:anywhere;}
-  .co-note{font-size:11px; background:#fef3c7; color:#78350f; font-weight:700; border-radius:7px; padding:4px 7px; margin-top:5px; overflow-wrap:anywhere;}
+  .co-note{display:flex; align-items:center; gap:6px; margin-top:6px; background:#fff; border:2px solid #000; border-radius:999px; padding:3px 10px 3px 4px; font-size:12px; font-weight:900; color:#111; overflow-wrap:anywhere;}
+  .co-note-badge{flex:0 0 auto; display:inline-flex; align-items:center; gap:3px; background:#000; color:#fff; border:1.5px solid #000; border-radius:999px; padding:2px 8px; font-size:10.5px; font-weight:900; letter-spacing:.02em; white-space:nowrap; line-height:1.3;}
+  .co-note-text{min-width:0; overflow-wrap:anywhere; line-height:1.35;}
+  .co-sum-note{display:inline-flex; align-items:center; gap:3px; background:#111; color:#fff; border-radius:999px; padding:1px 7px; font-size:10px; font-weight:900; white-space:nowrap;}
   .co-meta{font-size:10.5px; color:#64748b; font-weight:700; margin-top:5px; display:flex; gap:5px; flex-wrap:wrap; align-items:center;}
   .co-meta b{color:#0f172a;}
   .pay-badge{font-size:10px; font-weight:900; padding:2px 6px; border-radius:6px; background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; white-space:nowrap;}
@@ -334,7 +342,11 @@
   .r-row{display:flex; justify-content:space-between; gap:8px; font-size:13px; font-weight:800; margin:5px 0;}
   .r-row .r-name{min-width:0; overflow-wrap:anywhere;}
   .r-opt{font-size:11px; color:#374151; margin:-2px 0 6px 8px; font-weight:600; overflow-wrap:anywhere;}
-  .r-note{background:#f3f4f6; padding:6px 8px; border-radius:5px; font-size:11.5px; font-weight:800; margin-top:6px; overflow-wrap:anywhere;}
+  /* ══ [6차] #9 영수증 추가 메모 동글뱅이 강조 (열전사 흑백 고대비) ══ */
+  .r-note-wrap{margin:10px 0 4px; text-align:center; page-break-inside:avoid; break-inside:avoid;}
+  .r-note-label{display:inline-flex; align-items:center; gap:5px; background:#fff; color:#000; border:2px solid #000; border-radius:999px; padding:3px 13px 3px 11px; font-size:12px; font-weight:900; letter-spacing:.04em; line-height:1.25; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  .r-note-label .r-note-dot{display:inline-block; width:9px; height:9px; border-radius:50%; background:#000; flex:0 0 auto;}
+  .r-note{display:block; border:2.5px solid #000; border-radius:22px; padding:9px 14px; margin-top:4px; font-weight:900; font-size:14px; line-height:1.45; text-align:center; background:#fff; color:#000; overflow-wrap:anywhere; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
   .r-total{display:flex; justify-content:space-between; font-size:16px; font-weight:900;}
   .r-pay{margin-top:7px; text-align:center; font-size:12.5px; font-weight:900; border:1.5px solid #111827; padding:5px; border-radius:5px;}
   .r-pay.paid{border-color:#15803d; color:#15803d; background:#f0fdf4;}
@@ -723,6 +735,9 @@
     body{background:#fff; padding:0; margin:0;}
     #printRoot{display:block !important; width:80mm; margin:0 auto; font-family:"Noto Sans KR","Noto Sans CJK KR",sans-serif;}
     #printRoot .receipt{border:0; box-shadow:none; padding:4mm 2mm; animation:none;}
+    #printRoot .r-note-wrap{margin:9px 0 4px;}
+    #printRoot .r-note-label{font-size:13px; padding:4px 14px;}
+    #printRoot .r-note{font-size:15.5px; border-width:3px; border-radius:24px; padding:10px 12px;}
   }
 </style>
 </head>
@@ -3018,7 +3033,7 @@ function collapsedCardHTML(o){
   return `<article class="card-order ${o.status} type-${isHall ? 'dinein' : 'takeout'} collapsed" data-collapsed="1" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}">
     <div class="co-collapsed-row">
       <button class="co-sum-btn" data-action="toggle-card" data-order-id="${esc(o.id)}" type="button" aria-expanded="false" title="눌러서 상세 보기">
-        <span class="co-sum-top">${stageBadgeHTML(o)}${typeTag}<b class="co-num">#${o.no}</b></span>
+        <span class="co-sum-top">${stageBadgeHTML(o)}${typeTag}<b class="co-num">#${o.no}</b>${o.note ? ' <span class="co-sum-note" data-note-badge="1">● 메모</span>' : ''}</span>
         <span class="co-sum-line"><b>${esc(who)}</b>${ptime} · ${esc(firstText)}</span>
         ${tableSumBadgeHTML(o)}
       </button>
@@ -3111,7 +3126,7 @@ function orderCardHTML(o){
     <div class="co-table-sum-row">${tableSumBadgeHTML(o)}</div>
     <div class="co-badges">${customerBadgesHTML(o)}</div>
     <div class="co-menu">${itemsHtml}</div>
-    ${o.note ? `<div class="co-note">요청: ${esc(o.note)}</div>` : ''}
+    ${o.note ? `<div class="co-note" data-note-badge="1"><span class="co-note-badge">● 메모</span><span class="co-note-text">${esc(o.note)}</span></div>` : ''}
     <div class="co-meta"><span>${fmtTime(o.createdAt)} 주문</span>·<b>${o.total.toLocaleString()}원</b><span class="pay-badge ${paymentClass(pay)}">${esc(paymentLabel(pay))}</span></div>
     ${actions}
   </article>`;
@@ -3175,7 +3190,7 @@ function receiptHTML(order, kind, flash, withId){
     <div class="r-row" style="font-size:12px;font-weight:700;"><span>주문 ${fmtTime(order.createdAt)}</span><span>${order.acceptedAt ? '접수 ' + fmtTime(order.acceptedAt) : '접수 대기'}</span></div>
     <div class="r-dash"></div>
     ${itemsHtml}
-    ${order.note ? `<div class="r-note">요청: ${esc(order.note)}</div>` : ''}
+    ${order.note ? `<div class="r-note-wrap" data-note-emphasis="1"><div class="r-note-label"><span class="r-note-dot" aria-hidden="true"></span>요청 메모</div><div class="r-note">${esc(order.note)}</div></div>` : ''}
     <div class="r-dash"></div>
     <div class="r-total"><span>합계</span><span>${order.total.toLocaleString()}원</span></div>
     <div class="r-pay ${paymentClass(pay)}">결제: ${esc(paymentLabel(pay))}</div>
