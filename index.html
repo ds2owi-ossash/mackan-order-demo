@@ -206,8 +206,10 @@
   main[data-mode="customer"] .phone-overlay .popup-card{margin:auto; max-height:calc(100vh - 32px); overflow:auto;}
   .popup-card{width:100%; max-width:336px; background:#fff7ed; border:2.5px solid var(--orange); border-radius:18px; padding:16px 14px 14px; box-shadow:0 16px 40px rgba(15,23,42,.35); text-align:center; animation:pop .22s ease-out;}
   @keyframes pop{from{transform:scale(.92); opacity:0} to{transform:scale(1); opacity:1}}
-  .pp-ring{width:54px; height:54px; border-radius:50%; background:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 8px; box-shadow:0 0 0 0 rgba(232,93,4,.5); animation:ring 1.2s infinite;}
-  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(232,93,4,.5)} 70%{box-shadow:0 0 0 14px rgba(232,93,4,0)} 100%{box-shadow:0 0 0 0 rgba(232,93,4,0)}}
+  /* [v6.1] 고객 접수/조리 완료 팝업(#phoneOverlay)은 열림·갱신 때 흔들림·깜박임 0 — pop 애니메이션 끔 */
+  #phoneOverlay, #phoneOverlay .popup-card, #phoneOverlay .pp-ring{animation:none !important;}
+  /* [v6.1] 링은 1.2초마다 번쩍이던 ring 애니메이션 제거 → 고정된 또렷한 정적 링(흰 테두리 + 은은한 외곽선) */
+  .pp-ring{width:54px; height:54px; border-radius:50%; background:var(--orange); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; margin:0 auto 8px; box-shadow:0 0 0 3px #fff, 0 0 0 6px rgba(15,23,42,.10); animation:none !important;}
   .pp-tag{display:inline-block; background:var(--orange); color:#fff; font-size:11px; font-weight:900; padding:3px 10px; border-radius:999px; margin-bottom:8px;}
   .pp-title{font-size:19px; font-weight:900; color:#0f172a; line-height:1.3; letter-spacing:-.02em; overflow-wrap:anywhere;}
   .pp-time{margin:10px 0 8px; background:#fff; border:1.5px dashed #fb923c; border-radius:12px; padding:10px 8px; font-size:17px; font-weight:900; color:#c2410c;}
@@ -3301,40 +3303,51 @@ function renderPhonePopup(){
     }
   }
   let key = '', html = '', kind = '';
+  // [v6.1] renderKey 는 '화면에 실제로 보이는 값'만으로 만든다.
+  //   (폴링 메타데이터·단순 타임스탬프·새로 생성되는 값은 제외 → 같은 화면이면 key 불변 → 깜박임 0)
+  const annNow = state.announcement || {};
+  const annVisible = (annNow.on && annNow.text) ? String(annNow.text) : '';
+  const isHallPopup = (o) => !!(o && o.orderType === 'DINE_IN');
   if(readyTarget){
-    key = `ready:${readyTarget.id}:${readyTarget.readyAt || 1}`;
+    key = 'ready:' + [readyTarget.id, isHallPopup(readyTarget) ? 'HALL' : 'TAKEOUT',
+           isHallPopup(readyTarget) ? (readyTarget.tableNumber || '') : (readyTarget.last4 || ''),
+           readyTarget.immediate ? 1 : 0, fmtTime(readyTarget.readyAt)].join('|');
     html = readyPopupHTML(readyTarget);
     kind = 'ready';
   } else if(acceptTarget){
-    key = `accept:${acceptTarget.id}:${acceptTarget.notifySeq}`;
+    key = 'accept:' + [acceptTarget.id, isHallPopup(acceptTarget) ? 'HALL' : 'TAKEOUT',
+           isHallPopup(acceptTarget) ? (acceptTarget.tableNumber || '') : (acceptTarget.last4 || ''),
+           acceptTarget.immediate ? 1 : 0, acceptTarget.pickupMinutes == null ? '' : acceptTarget.pickupMinutes,
+           fmtTime(acceptTarget.pickupAt), isBulkOrder(acceptTarget) ? 1 : 0, annVisible].join('|');
     html = acceptPopupHTML(acceptTarget);
     kind = 'accept';
   } else {
-    const ann = state.announcement || {};
-    if(ann.on && ann.text && String(ann.updatedAt || 0) !== String(acks.announce || '')){
-      key = `notice:${ann.updatedAt || 0}`;
-      html = noticePopupHTML(ann);
+    if(annVisible && String(annNow.updatedAt || 0) !== String(acks.announce || '')){
+      key = 'notice:' + annVisible;
+      html = noticePopupHTML(annNow);
       kind = 'notice';
     }
   }
   if(!key){
     if(!overlay.classList.contains('hidden')){ overlay.classList.add('hidden'); }
     if(overlay.innerHTML) overlay.innerHTML = '';
-    overlay.dataset.renderKey = '';
-    overlay.dataset.kind = '';
-    overlay.dataset.orderId = '';
+    if(overlay.dataset.renderKey) overlay.dataset.renderKey = '';
+    if(overlay.dataset.kind) overlay.dataset.kind = '';
+    if(overlay.dataset.orderId) overlay.dataset.orderId = '';
     ui.lastPopupKey = '';
     syncBackGuard();
     return;
   }
-  overlay.classList.remove('hidden');
-  // [v6 #24] 같은 팝업이면 innerHTML 을 다시 갈아 끼우지 않는다 → animation:pop 재실행(2.5초 폴링 떨림) 0
+  // [v6.1] 이미 같은 팝업이 떠 있으면 DOM·클래스·dataset 을 전혀 건드리지 않는다
+  //   (innerHTML 교체 0 · classList 변경 0 · animationstart 0 · focus 이동 0)
+  if(overlay.classList.contains('hidden')) overlay.classList.remove('hidden');
   if(overlay.dataset.renderKey !== key || !overlay.firstElementChild){
     overlay.innerHTML = html;
     overlay.dataset.renderKey = key;
   }
-  overlay.dataset.kind = kind;
-  overlay.dataset.orderId = readyTarget ? readyTarget.id : (acceptTarget ? acceptTarget.id : '');
+  if(overlay.dataset.kind !== kind) overlay.dataset.kind = kind;
+  const popupOrderId = readyTarget ? readyTarget.id : (acceptTarget ? acceptTarget.id : '');
+  if(overlay.dataset.orderId !== popupOrderId) overlay.dataset.orderId = popupOrderId;
   if(key !== ui.lastPopupKey){
     ui.lastPopupKey = key;
     // [hotfix] 팝업은 뷰포트 정중앙(fixed)에 뜨므로 스크롤을 건드리지 않는다. 새 팝업은 진동 + 띵동으로 강조
@@ -6924,6 +6937,7 @@ window.__chickenTest = {
   }),
   getMyOrders: () => deepClone(getMyOrders()),
   renderAll: () => renderAll(),
+  renderPhonePopup: () => renderPhonePopup(),
   shopConfig: () => ({ lat: state.store.gpsLat, lng: state.store.gpsLng, gpsRadiusM: state.store.gpsRadiusM, tableCount: state.store.tableCount }),
   isValidMobilePhone,
   formatPhoneInput,
