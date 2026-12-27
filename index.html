@@ -935,6 +935,38 @@
   .cnb-head small{font-size:10.5px; font-weight:700; color:#b91c1c;}
   .cnb-list{display:flex; flex-direction:column; gap:4px; margin-top:5px;}
   .cnb-item{font-size:12px; font-weight:800; color:#7f1d1d; background:#fff; border:1px solid #fecaca; border-radius:8px; padding:5px 8px; overflow-wrap:anywhere;}
+  /* ══ [v9 #32] 영업 마감 · 주문 불가 배너 ══ */
+  .hours-banner.is-closed{background:#7f1d1d; color:#fee2e2; border-bottom-color:#991b1b;}
+  .hours-banner.is-closed span{color:#fecaca;}
+  /* ══ [v9 #34] 태블릿 첫 주문 · 고액(5만+) · 노쇼 경고 배지 ══ */
+  .co-risk-badges{display:flex; gap:5px; flex-wrap:wrap; margin:4px 0 4px;}
+  .co-risk-inline{display:flex; gap:4px; flex-wrap:wrap; margin-top:3px;}
+  .risk-badge{font-size:11.5px; font-weight:900; padding:3px 8px; border-radius:8px; border:1.5px solid #fdba74; background:#fff7ed; color:#c2410c; white-space:nowrap;}
+  .risk-badge.high{background:#fef2f2; border-color:#f87171; color:#b91c1c;}
+  .risk-badge.noshow{background:#fef2f2; border-color:#f87171; color:#b91c1c;}
+  /* ══ [v9 #35] 다시 주문하기 카드 (포장 메뉴 맨 위 · 1번안) ══ */
+  .reorder-wrap{margin:0 0 12px;}
+  .reorder-wrap.hidden{display:none;}
+  .reorder-card{background:#fff; border:1.5px solid #f1d9c9; border-radius:16px; padding:12px 12px 10px; box-shadow:0 2px 8px rgba(194,65,12,.08);}
+  .reorder-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+  .reorder-title{font-size:15px; font-weight:900; color:#1f2937;}
+  .reorder-mine{font-size:11px; font-weight:800; color:#64748b; background:#f1f5f9; border:1px solid #e2e8f0; border-radius:999px; padding:3px 9px; white-space:nowrap;}
+  .reorder-item{display:flex; align-items:center; gap:10px; border-radius:12px; padding:10px 11px; margin-top:7px;}
+  .reorder-item.recent{background:#fff7ed; border:1.5px solid #fdba74;}
+  .reorder-item.frequent{background:#f8fafc; border:1.5px solid #e2e8f0;}
+  .reorder-info{flex:1; min-width:0;}
+  .reorder-tag{font-size:11px; font-weight:900; color:#c2410c; margin-bottom:2px;}
+  .reorder-item.frequent .reorder-tag{color:#64748b;}
+  .reorder-name{font-size:13.5px; font-weight:900; color:#111827; line-height:1.3; word-break:keep-all; overflow-wrap:anywhere;}
+  .reorder-total{font-size:12px; font-weight:800; color:#374151; margin-top:2px;}
+  .reorder-sub{font-size:11px; font-weight:700; color:#94a3b8; margin-top:2px;}
+  .reorder-btn{flex-shrink:0; border:0; border-radius:10px; background:#ea580c; color:#fff; font-weight:900; font-size:12.5px; padding:10px 12px; min-width:72px; min-height:40px; cursor:pointer;}
+  .reorder-btn.off{background:#f1f5f9; color:#94a3b8; border:1.5px solid #e2e8f0; cursor:not-allowed;}
+  .reorder-note{font-size:10.5px; font-weight:700; color:#94a3b8; margin-top:9px;}
+  /* ══ [v9 #34] 첫 주문 SMS 인증 모달 ══ */
+  .sms-demo-note{font-size:12px; font-weight:800; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:8px 10px; margin:8px 0 10px; line-height:1.45;}
+  .sms-code-label{display:block; font-size:12px; font-weight:900; color:#334155; margin-bottom:4px;}
+  .sms-code-input{width:100%; border:1.5px solid #cbd5e1; border-radius:10px; padding:11px 12px; font-size:20px; font-weight:900; letter-spacing:6px; text-align:center;}
 </style>
 </head>
 <body>
@@ -1213,6 +1245,7 @@
       </div>
       <div id="quickSaleArea" class="hidden"></div>
       <div class="phone-body">
+        <div id="reorderCard" class="reorder-wrap hidden" data-reorder-card-host="1"></div>   <!-- [v9 #35] 내 번호 다시 주문하기 카드 -->
         <div id="featuredSet" class="featured-set hidden"></div>
         <div class="pref-row">
           <div class="pref-label">메뉴 사진 팝업<small>신규 고객은 사진 보기 · 단골은 빠르게</small></div>
@@ -1692,21 +1725,33 @@ function hoursSummaryFrom(h){
   return `${openLabel} ${times} · ${closedLabel} 휴무`;
 }
 function hoursSummary(){ return hoursSummaryFrom(state.store.hours); }
+function closeCrossesMidnight(hr){
+  const o = timeToMin((hr || {}).openTime), c = timeToMin((hr || {}).closeTime);
+  return o != null && c != null && c < o;   // [v9 #32] 예: 16:00~01:00 → 새벽 01:00 전까지는 전날(영업 시작일) 영업분
+}
 function scheduleOpenAt(now, hours){
   const d = new Date(now == null ? Date.now() : now);
   const hr = normalizeHours(hours || state.store.hours);
-  if(hr.closedDays.includes(d.getDay())) return false;
   const o = timeToMin(hr.openTime), c = timeToMin(hr.closeTime);
-  if(o == null || c == null) return true;
-  if(o === c) return true; // 24시간
   const mins = d.getHours() * 60 + d.getMinutes();
-  if(c > o) return mins >= o && mins < c;
-  return mins >= o || mins < c; // 자정 넘김
+  if(o == null || c == null) return !hr.closedDays.includes(d.getDay());
+  if(o === c) return !hr.closedDays.includes(d.getDay()); // 24시간
+  if(c > o){
+    if(hr.closedDays.includes(d.getDay())) return false;
+    return mins >= o && mins < c;
+  }
+  // [v9 #32] 자정 넘김 영업 (예: 16:00~01:00)
+  if(mins < c){   // 새벽 영업분 → 전날(영업 시작일) 요일 기준 (월요일 00:30 = 일요일 영업 중)
+    const prevDay = (d.getDay() + 6) % 7;
+    return !hr.closedDays.includes(prevDay);
+  }
+  if(hr.closedDays.includes(d.getDay())) return false;
+  return mins >= o;
 }
 function businessStatusFrom(hours, now){
   const hr = normalizeHours(hours);
   const byHours = scheduleOpenAt(now, hr);
-  const hol = holidayStatusAt(now); // [v5 #18] 정기(월)·당일·복수·기간 휴무는 강제 열기보다 우선
+  const hol = holidayStatusAt(now, hr); // [v5 #18] 정기(월)·당일·복수·기간 휴무는 강제 열기보다 우선 (v9 #32: 자정 넘김 영업분은 전날 기준)
   if(hol.closed) return { open:false, forced:(hr.mode === 'open' ? 'open' : null), byHours:false, mode:hr.mode, holiday:true, hstat:hol };
   if(hr.mode === 'open') return { open:true, forced:'open', byHours, mode:hr.mode, holiday:false };
   if(hr.mode === 'closed') return { open:false, forced:'closed', byHours, mode:hr.mode, holiday:false };
@@ -1732,15 +1777,32 @@ function formatPhoneInput(v){
   return digits;
 }
 const PHONE_GUIDE_MSG = '휴대폰 전체 번호(010-0000-0000)를 입력해 주세요.';
+const FAKE_PHONE_MSG = '장난 주문이 의심되는 번호예요. 실제 연락 가능한 휴대폰 번호(010-0000-0000)를 입력해 주세요.';   // [v9 #34]
+const FAKE_PHONE_LAST4 = ['1234','0123','4321','3210'];   // [v9 #34] 가짜 패턴 뒷자리
+function isFakePhone(raw){   // [v9 #34] 장난·노쇼 방지 — 가짜/반복 패턴 번호
+  const d = String(raw == null ? '' : raw).replace(/\D/g, '');
+  if(!/^010\d{7,8}$/.test(d)) return false;   // 형식 오류는 phoneCheck 에서 기본 안내로 처리
+  const last4 = d.slice(-4);
+  if(/^(\d)\1{3}$/.test(last4)) return true;                 // 0000, 1111 ~ 9999 동일 숫자 4연속
+  if(FAKE_PHONE_LAST4.includes(last4)) return true;          // 1234, 0123, 4321, 3210
+  if(/^(\d)\1+$/.test(d)) return true;                      // 01000000000 등 모두 같은 숫자
+  const tail = d.slice(3);
+  if(tail === '12345678' || tail === '87654321') return true;
+  if(tail.length === 8 && ('0123456789'.indexOf(tail) >= 0 || '9876543210'.indexOf(tail) >= 0)) return true;   // 23456789 등 연속 8자리
+  return false;
+}
 function phoneCheck(raw){
   const trimmed = String(raw == null ? '' : raw).trim();
   const digits = trimmed.replace(/\D/g, '');
   if(isDineIn()){
     if(!digits) return { ok:true, empty:true };
-    return isValidMobilePhone(trimmed) ? { ok:true, empty:false } : { ok:false, msg:PHONE_GUIDE_MSG };
+    if(!isValidMobilePhone(trimmed)) return { ok:false, msg:PHONE_GUIDE_MSG };
+    if(isFakePhone(trimmed)) return { ok:false, fake:true, msg:FAKE_PHONE_MSG };   // [v9 #34]
+    return { ok:true, empty:false };
   }
-  if(isValidMobilePhone(trimmed)) return { ok:true, empty:false };
-  return { ok:false, msg:PHONE_GUIDE_MSG };
+  if(!isValidMobilePhone(trimmed)) return { ok:false, msg:PHONE_GUIDE_MSG };
+  if(isFakePhone(trimmed)) return { ok:false, fake:true, msg:FAKE_PHONE_MSG };   // [v9 #34]
+  return { ok:true, empty:false };
 }
 function haversineM(lat1, lng1, lat2, lng2){
   const R = 6371000, toRad = d => d * Math.PI / 180;
@@ -1783,6 +1845,7 @@ function defaultShopMeta(){
     printTiming: 'after_accept',   // [v5 #21] after_accept(기본) | on_arrival
     cancelMode: 'pickup_before',   // [v7 #30] pickup_before(기본) | new_only | off
     cancelCutoffMin: 30,           // [v7 #30] 픽업 예상 시간 N분 전까지 (10/20/30/40/60)
+    smsAuthEnabled: false,         // [v9 #34] 첫 주문 SMS 인증 (기본 OFF · 사장님 설정에서 ON/OFF)
     reserveRadiusKm: 20,           // [v5 #10] 매장 예약 GPS 허용 반경(km)
     reserveRemindMin: 60,          // [v5 #10] 도착 N분 전 태블릿 알림
     ownerPin: '0000',
@@ -1811,6 +1874,7 @@ function normalizeShopMeta(m){
   o.printTiming = m.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept';
   o.cancelMode = (m.cancelMode === 'new_only' || m.cancelMode === 'off') ? m.cancelMode : 'pickup_before';   // [v7 #30]
   o.cancelCutoffMin = [10,20,30,40,60].includes(Number(m.cancelCutoffMin)) ? Number(m.cancelCutoffMin) : 30;   // [v7 #30]
+  o.smsAuthEnabled = !!m.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF (기본 OFF)
   o.reserveRadiusKm = clampNum(m.reserveRadiusKm, 1, 100, 20);
   o.reserveRemindMin = Math.round(clampNum(m.reserveRemindMin, 5, 600, 60));
   o.ownerPin = /^\d{4}$/.test(String(m.ownerPin || '')) ? String(m.ownerPin) : '0000';
@@ -1869,12 +1933,19 @@ function computeNextOpen(now){
   }
   return null;
 }
-function holidayStatusAt(now){
+function holidayStatusAt(now, hoursOverride){
   const ts = (now == null) ? Date.now() : (typeof now === 'number' ? now : new Date(now).getTime());
-  const d = new Date(ts);
-  const hr = normalizeHours(state.store.hours);
+  const d0 = new Date(ts);
+  const hr = normalizeHours(hoursOverride || state.store.hours);
   const h = normalizeHoliday(state.store.holiday);
-  const key = dateKeyOf(ts);
+  // [v9 #32] 자정 넘김 영업: 새벽 마감 전(예: 01:00 전 00:30)은 전날(영업 시작일) 기준으로 휴무 판정 (월요일 00:30 = 일요일 영업 중)
+  let d = d0;
+  const oM = timeToMin(hr.openTime), cM = timeToMin(hr.closeTime);
+  if(oM != null && cM != null && cM < oM){
+    const mins0 = d0.getHours() * 60 + d0.getMinutes();
+    if(mins0 < cM) d = new Date(d0.getFullYear(), d0.getMonth(), d0.getDate() - 1);
+  }
+  const key = dateKeyOf(d.getTime());
   const byRegular = hr.closedDays.includes(d.getDay());
   const inSingle = h.singleDates.includes(key);
   const inRange = !!(h.rangeStart && h.rangeEnd && key >= h.rangeStart && key <= h.rangeEnd);
@@ -2261,6 +2332,8 @@ const ui = {
   tablePicker: false,
   geo: { status:'idle', distance:null, sim:false },
   phoneSubmitted: false,
+  myHistory: [],              // [v9 #35] 내 폰 저장 번호로 조회한 최근 주문 이력
+  myHistorySig: '',
   addChoice: null,            // 담기 직후 [더 담기] / [바로 주문] 선택 바
   tabletFilter: 'all',        // 전체 | new | cooking | ready | done
   expandedCards: new Set(),   // 조리 중·픽업 대기 카드 중 펼친 것 (기본 1줄 접힘)
@@ -2334,7 +2407,7 @@ function getCustomerStats(order){
     phoneNorm: pn,
     total: h ? (h.totalOrders || 0) : 0,
     month: h && h.monthly ? (h.monthly[monthKeyNow()] || 0) : 0,
-    noshow: h ? (h.noshowCount || 0) : 0
+    noshow: noshowCountForPhone(pn)   // [v9 #34] 기존 주문 DB(mackan_orders) 노쇼 + 누적 이력
   };
 }
 function ensureHistoryBucket(phoneNorm){
@@ -2355,6 +2428,18 @@ function isBulkCart(){
 function orderHasPhone(order){
   const pn = order.phoneNorm || normalizePhone(order.phone);
   return !!pn;
+}
+function orderRiskBadgesHTML(o){   // [v9 #34] 장난·노쇼 방지 — 태블릿 카드 상단 경고 배지
+  const out = [];
+  if(!o) return '';
+  if(orderHasPhone(o)){
+    const st = getCustomerStats(o);
+    if(st.total === 0) out.push('<span class="risk-badge first" data-badge="first-verify">🆕 첫 주문 · 확인 권장</span>');
+    if(st.noshow === 1) out.push('<span class="risk-badge noshow" data-badge="noshow1">⚠️ 노쇼 1회 이력</span>');
+    else if(st.noshow >= 2) out.push(`<span class="risk-badge noshow" data-badge="noshow2">⚠️ 노쇼 ${st.noshow}회 이력 · 주문 주의</span>`);
+  }
+  if((Number(o.total) || 0) >= 50000) out.push('<span class="risk-badge high" data-badge="high-amount">💰 고액(5만+) · 확인 권장</span>');
+  return out.join('');
 }
 function customerBadgesHTML(order){
   const out = [];
@@ -2712,6 +2797,7 @@ function cartRemove(key){
   if(i >= 0){ ui.cart.splice(i,1); renderCustomer(); }
 }
 function addRegularLine(menu, sel, qty){
+  if(!businessStatus().open){ toast(closedOrderMessage()); return false; }   // [v9 #32] 영업 마감 시 담기·주문 차단 (메뉴 구경은 유지)
   if(!isDineIn() && menu.takeout === false){ toast('홀 전용 메뉴예요. 홀(매장) 주문으로 전환하면 담을 수 있어요.'); return false; }
   if(ui.cart.some(l => l.immediate)){
     toast('즉시 수령 주문은 단독으로 결제해요. 장바구니를 비우고 담아 주세요.');
@@ -2726,6 +2812,7 @@ function addRegularLine(menu, sel, qty){
   return true;
 }
 function quickAddMenu(menuId){
+  if(!businessStatus().open){ toast(closedOrderMessage()); return; }   // [v9 #32] 영업 마감 시 담기 차단
   const m = findMenu(menuId);
   if(!m) return;
   if(!isDineIn() && m.takeout === false){ toast('홀 전용 메뉴예요. 홀(매장) 주문으로 전환하면 담을 수 있어요.'); return; }
@@ -2737,6 +2824,7 @@ function quickAddMenu(menuId){
   }
 }
 function addQuickToCart(qsId){
+  if(!businessStatus().open){ toast(closedOrderMessage()); return; }   // [v9 #32] 영업 마감 시 담기 차단
   const qs = state.quickSales.find(q => q.id === qsId && q.remaining > 0);
   if(!qs){ toast('이미 판매 완료된 즉시 수령 상품이에요.'); return; }
   if(ui.cart.some(l => !l.immediate)){
@@ -2763,7 +2851,7 @@ async function submitOrder(){
   hidePhoneError();
   ui.phoneSubmitted = true;
   if(!businessStatus().open){
-    const msg = `지금은 영업 준비 중입니다 (${hoursSummary()})`;
+    const msg = closedOrderMessage();   // [v9 #32] 마감 · 주문 불가 / 준비 중 문구
     showPhoneError(msg); toast('⏳ ' + msg); return;
   }
   if(!ui.cart.length){ showPhoneError('메뉴를 먼저 담아 주세요.'); toast('메뉴를 먼저 담아 주세요.'); return; }
@@ -2784,6 +2872,32 @@ async function submitOrder(){
     phoneInput.focus();
     renderCart();
     return;
+  }
+  // [v9 #34] 장난·노쇼 방지 (포장 주문)
+  if(!dinein && digits){
+    // ② 노쇼 2회 이상 → 앱 주문 제한
+    if(noshowCountForPhone(digits) >= NOSHOW_BLOCK_COUNT){
+      showPhoneError(NOSHOW_BLOCK_MSG);
+      toast('🚫 ' + NOSHOW_BLOCK_MSG);
+      renderCart();
+      return;
+    }
+    // ③ 연속 중복 주문 쿨다운 (같은 번호/같은 기기 · 3분)
+    const gd = orderGuardCheck(digits, Date.now());
+    if(gd.blocked){
+      const gmsg = `방금 주문하신 내역이 있어요. 연속 주문은 ${Math.ceil(gd.remainMs / 1000)}초 뒤에 다시 시도해 주세요. 급하면 매장으로 전화(${state.store.phone}) 주세요.`;
+      showPhoneError(gmsg);
+      toast('⏳ ' + gmsg);
+      renderCart();
+      return;
+    }
+    // ④ 첫 주문 SMS 인증 (사장님 설정 ON일 때만 · 이 기기에서 인증 완료한 번호는 생략)
+    if(smsAuthEnabled() && !isPhoneVerified(digits)){
+      ui.modal = { type:'smsAuth', phoneNorm: digits, phoneRaw: phoneRaw, last4, code:'', error:'' };
+      renderModal();
+      toast('📱 첫 주문 본인 확인 · 인증번호를 입력해 주세요.');
+      return;
+    }
   }
   // 즉시 수령 재고 · 품절 최종 확인 (중복 판매 방지)
   for(const l of ui.cart){
@@ -2839,6 +2953,7 @@ async function submitOrder(){
   state.receiptView = { orderId: order.id, kind:'auto', seq: prevSeq + 1 };
   addMyOrder(order.id);
   if(digits) saveLastPhone(phoneRaw); // 마지막 주문자 연락처 저장 (다음 진입 시 자동 채우기)
+  if(!dinein) saveOrderGuard({ at: now, phoneNorm: digits, last4: last4 });   // [v9 #34] 연속 주문 쿨다운 기준 시각 (이 기기)
   ui.cart = [];
   hideAddChoice();
   ui.phoneSubmitted = false;
@@ -2849,6 +2964,7 @@ async function submitOrder(){
   pushState();
   handleNewOrderEffects(order);
   renderAll();
+  if(cloud.started) cloudEnqueue(cloudFetchMyHistory);   // [v9 #35] 내 번호 기준 최근 주문 이력 새로고침
 }
 function showPhoneError(msg){
   const el = document.getElementById('phoneError');
@@ -2876,17 +2992,18 @@ function updatePhoneUI(){
     if(!ui.phoneSubmitted) hidePhoneError();
     return;
   }
-  if(isValidMobilePhone(raw)){
+  const pcode = phoneCheck(raw);   // [v9 #34] 형식 + 가짜 패턴 함께 검사
+  if(pcode.ok){
     chip.classList.remove('hidden');
     chip.classList.remove('empty');
     chip.textContent = `${extractLast4(raw)}님`;
     hidePhoneError();
   } else {
-    // 잘못된 형식: 옆 배지 숨김 + 인라인 안내 (주문 버튼은 renderCart 에서 잠금)
+    // 잘못된 형식·가짜 패턴: 옆 배지 숨김 + 인라인 안내 (주문 버튼은 renderCart 에서 잠금)
     chip.classList.add('hidden');
     chip.classList.remove('empty');
     chip.textContent = '번호 확인';
-    showPhoneError(PHONE_GUIDE_MSG);
+    showPhoneError(pcode.msg || PHONE_GUIDE_MSG);
   }
 }
 function updatePhoneChip(){ updatePhoneUI(); }
@@ -3080,6 +3197,7 @@ function simulateGeo(meters){
 }
 function runGeoEntry(){
   if(ui.tableLocked) return;
+  if(!businessStatus().open) return;   // [v9 #32] 영업 마감 중에는 진입 팝업 없이 메뉴만 구경
   ui.entryPopup = null;
   ui.tablePicker = false;
   ui.geo = { status:'checking', distance:null, sim:false };
@@ -3130,7 +3248,8 @@ function renderEntryOverlay(){
   if(!overlay) return;
   const radius = state.store.gpsRadiusM;
   let html = '';
-  if(ui.tablePicker){
+  if(!businessStatus().open){ /* [v9 #32] 영업 마감 중에는 진입·테이블 선택 팝업 숨김 (메뉴 구경만) */ }
+  else if(ui.tablePicker){
     const n = Math.max(1, Number(state.store.tableCount) || 12);
     const btns = Array.from({ length:n }, (_,i) => i + 1).map(i => `<button class="table-btn ${ui.tableNumber === i ? 'on' : ''}" data-action="pick-table" data-table="${i}" type="button" aria-pressed="${ui.tableNumber === i ? 'true' : 'false'}">${i}번</button>`).join('');
     html = `<div class="popup-card table-card" id="tablePickerBox" role="dialog" aria-modal="true" aria-label="테이블 번호 선택">
@@ -3244,20 +3363,34 @@ function renderCustomer(){
   const badge = document.getElementById('hoursBadge');
   const hb = document.getElementById('hoursBanner');
   if(bs.open){
-    if(hb){ hb.classList.add('hidden'); hb.textContent = ''; }
+    if(hb){ hb.classList.add('hidden'); hb.textContent = ''; if(hb.classList.contains('is-closed')) hb.classList.remove('is-closed'); }
     if(badge){ badge.className = 'badge open'; badge.textContent = bs.forced === 'open' ? '🟢 영업 중 (강제 열기)' : '🟢 영업 중'; }
   } else if(bs.holiday){
     if(hb){
       hb.classList.remove('hidden');
+      if(hb.classList.contains('is-closed')) hb.classList.remove('is-closed');
       hb.innerHTML = `🔴 오늘은 휴무입니다 (${esc(holidayTypeLabel(bs.hstat.type))})<br><span>${esc(bs.hstat.nextOpen ? '다음 오픈: ' + fmtDateTime(bs.hstat.nextOpen) : '영업 재개 일정은 매장으로 문의해 주세요')}</span>`;
     }
     if(badge){ badge.className = 'badge closed'; badge.textContent = '🔴 휴무'; }
   } else {
-    if(hb){
-      hb.classList.remove('hidden');
-      hb.innerHTML = `⏳ 현재 영업 준비 중입니다 (${esc(hs)})<br><span>전화 주문 ${esc(store.phone)} · 아래 메뉴는 미리 구경해 주세요</span>`;
+    const biH = businessPhaseFrom(state.store.hours, Date.now());   // [v9 #32] 영업 마감 / 오픈 전 구분
+    if(biH.phase === 'after_close' || biH.phase === 'forced_closed'){
+      if(hb){
+        hb.classList.remove('hidden');
+        if(!hb.classList.contains('is-closed')) hb.classList.add('is-closed');
+        const nx = biH.nextOpen ? `다음 오픈: ${fmtDateTime(biH.nextOpen)}` : '영업 재개 일정은 매장으로 문의해 주세요';
+        hb.innerHTML = `🔴 영업 마감 · 주문 불가<br><span>${biH.phase === 'forced_closed' ? '사장님이 영업을 마감했어요' : esc(hs)} · ${esc(nx)} · 메뉴는 미리 구경해 보세요</span>`;
+      }
+      if(badge){ badge.className = 'badge closed'; badge.textContent = '🔴 영업 마감'; }
+    } else {
+      if(hb){
+        hb.classList.remove('hidden');
+        if(hb.classList.contains('is-closed')) hb.classList.remove('is-closed');
+        const nx2 = biH.nextOpen ? `다음 오픈: ${fmtDateTime(biH.nextOpen)} · ` : '';
+        hb.innerHTML = `⏳ 현재 영업 준비 중입니다 (${esc(hs)})<br><span>${esc(nx2)}전화 주문 ${esc(store.phone)} · 아래 메뉴는 미리 구경해 주세요</span>`;
+      }
+      if(badge){ badge.className = 'badge closed'; badge.textContent = '⏳ 영업 준비 중'; }
     }
-    if(badge){ badge.className = 'badge closed'; badge.textContent = '⏳ 영업 준비 중'; }
   }
   // 하단 가게 정보
   const fa = document.getElementById('footerAddress'); if(fa) fa.textContent = store.address;
@@ -3301,6 +3434,7 @@ function renderCustomer(){
     dn.classList.toggle('hidden', !showDrink);
     if(showDrink) dn.textContent = '💡 음료·주류 가격은 [예상가]입니다. 사장님 확인 후 [🍽 메뉴 관리]에서 수정해 주세요.';
   }
+  renderReorderCard();   // [v9 #35] 내 폰 번호 기반 다시 주문하기 카드 (포장 메뉴 맨 위)
   renderFeaturedSet();
   renderMenuList();
   updatePhoneUI();
@@ -3430,10 +3564,16 @@ function renderCart(){
   const pinput = document.getElementById('phoneInput');
   const pcheck = phoneCheck(pinput ? pinput.value : '');
   if(closed){
+    const biC = businessPhaseFrom(state.store.hours, Date.now());   // [v9 #32] 마감 / 준비 중 구분
     btn.classList.add('locked');
-    btn.textContent = `⏳ 영업 준비 중입니다 (${hoursSummary()})`;
+    const clTxt = (biC.phase === 'after_close' || biC.phase === 'forced_closed')
+      ? `🔴 영업 마감 · 주문 불가 (${hoursSummary()})`
+      : `⏳ 영업 준비 중입니다 (${hoursSummary()})`;   // 휴무·오픈 전은 기존 문구 유지 (v5 H-11)
+    if(btn.dataset.closedPhase !== biC.phase) btn.dataset.closedPhase = biC.phase;
+    btn.textContent = clTxt;
     btn.disabled = true;
   } else {
+    if(btn.dataset.closedPhase) delete btn.dataset.closedPhase;
     btn.classList.remove('locked');
     const actionWord = isQ ? '바로 수령 주문하기' : (dinein ? '홀 주문하기' : '포장 주문하기');
     btn.textContent = total > 0
@@ -3833,7 +3973,12 @@ function renderTablet(){
   const hc = document.getElementById('hoursControl');
   if(hc) hc.classList.toggle('closed', !bs.open);
   const nowEl = document.getElementById('shopOpenNow');
-  if(nowEl) nowEl.textContent = bs.open ? (bs.forced === 'open' ? '영업 중 (강제)' : '영업 중') : (bs.forced === 'closed' ? '영업 마감 (강제)' : '영업 준비 중');
+  if(nowEl){
+    if(bs.open) nowEl.textContent = bs.forced === 'open' ? '영업 중 (강제)' : '영업 중';
+    else if(bs.forced === 'closed') nowEl.textContent = '영업 마감 (강제)';
+    else if(bs.holiday) nowEl.textContent = '휴무';
+    else nowEl.textContent = businessPhaseFrom(state.store.hours, Date.now()).phase === 'after_close' ? '영업 마감' : '영업 준비 중';   // [v9 #32]
+  }
   const schedEl = document.getElementById('hoursSchedText');
   if(schedEl) schedEl.textContent = `${hoursSummary()}${bs.mode === 'auto' ? ' · 자동 시간표' : ''}`;
   document.querySelectorAll('#hoursModeBtns [data-action="hours-mode"]').forEach(b => {
@@ -4028,11 +4173,13 @@ function collapsedCardHTML(o){
       ? `<button class="btn green co-mini-action" data-action="picked" data-order-id="${esc(o.id)}" type="button">🍽 서빙 완료</button>`
       : `<button class="btn green co-mini-action" data-action="picked" data-order-id="${esc(o.id)}" type="button">✅ 수령 완료</button>`;
   }
+  const cRisk = orderRiskBadgesHTML(o);   // [v9 #34] 접힌 카드에도 첫 주문·고액·노쇼 경고 유지
   return `<article class="card-order ${o.status} type-${isHall ? 'dinein' : 'takeout'} collapsed" data-collapsed="1" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}">
     <div class="co-collapsed-row">
       <button class="co-sum-btn" data-action="toggle-card" data-order-id="${esc(o.id)}" type="button" aria-expanded="false" title="눌러서 상세 보기">
         <span class="co-sum-top">${stageBadgeHTML(o)}${typeTag}<b class="co-num">#${o.no}</b>${o.note ? ' <span class="co-sum-note" data-note-badge="1">● 메모</span>' : ''}</span>
         <span class="co-sum-line"><b>${esc(who)}</b>${ptime} · ${esc(firstText)}</span>
+        ${cRisk ? `<span class="co-risk-inline" data-risk-badges="1">${cRisk}</span>` : ''}
         ${tableSumBadgeHTML(o)}
       </button>
       ${actionBtn}
@@ -4117,9 +4264,11 @@ function orderCardHTML(o){
     : `<div class="co-cust"><b>${esc(o.last4)}님</b><span>${esc(maskPhone(o.phone))}</span></div>`;
   const collapsible = (o.status === 'cooking' || o.status === 'ready');
   const collapseBtn = collapsible ? `<button class="co-collapse-btn" data-action="toggle-card" data-order-id="${esc(o.id)}" type="button" aria-expanded="true" title="1줄 요약으로 접기">▲ 접기</button>` : '';
+  const oRisk = orderRiskBadgesHTML(o);   // [v9 #34] 첫 주문 · 고액(5만+) · 노쇼 이력 경고 배지
   return `<article class="card-order ${cls} type-${isHall ? 'dinein' : 'takeout'}" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}">
     <div class="co-top"><div class="co-num">#${o.no}<small>${isHall ? '홀' : '포장'}</small></div>${stageBadgeHTML(o)}${chip}${collapseBtn}</div>
     ${typeBanner}
+    ${oRisk ? `<div class="co-risk-badges" data-risk-badges="1">${oRisk}</div>` : ''}
     ${custLine}
     <div class="co-table-sum-row">${tableSumBadgeHTML(o)}</div>
     <div class="co-badges">${customerBadgesHTML(o)}</div>
@@ -4292,6 +4441,7 @@ function renderModal(){
   else if(t === 'ownerBackup') renderOwnerBackupModal();
   else if(t === 'reservations') renderReservationsModal();
   else if(t === 'noticeHoliday') renderNoticeHolidayModal();
+  else if(t === 'smsAuth') renderSmsAuthModal();   // [v9 #34] 첫 주문 본인 확인 모달
   else if(t === 'todaySetup') renderTodaySetupModal();
   else if(t === 'paydayAlert') renderPaydayAlertModal();
   else if(t === 'todayResAlert') renderTodayResAlertModal();
@@ -5243,7 +5393,8 @@ function openNoticeHolidayModal(){
     annOn: !!a.on, annText: a.text || '',
     resRadiusKm: state.shopMeta.reserveRadiusKm, resRemindMin: state.shopMeta.reserveRemindMin,
     printTiming: (state.shopMeta.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept'),
-    cancelMode: cancelPolicy().mode, cancelCutoffMin: cancelPolicy().cutoffMin, error:'' };   // [v7 #30]
+    cancelMode: cancelPolicy().mode, cancelCutoffMin: cancelPolicy().cutoffMin,
+    smsAuthEnabled: !!state.shopMeta.smsAuthEnabled, error:'' };   // [v7 #30] · [v9 #34] SMS 인증
   renderModal();
 }
 function renderNoticeHolidayModal(){
@@ -5262,6 +5413,15 @@ function renderNoticeHolidayModal(){
           </div>
           <div class="sh-days"><span>① 정기 휴무</span>${DAYS.map(d => `<label class="sh-day"><input type="checkbox" class="nh-day-box" data-day="${d}" ${md.closedDays.includes(d) ? 'checked' : ''}>${WEEK_LABELS[d]}</label>`).join('')}</div>
           <div class="sh-hint">기본: <b>매주 월요일</b> 정기 휴무 · 화~일 16:00~23:30</div>
+        </div>
+        <div class="nh-sec" id="nhCloseTimeSection" data-close-time-settings="1"><h4>🕘 영업 마감시간 설정</h4>
+          <div class="wc-btns" id="nhCloseChips">
+            ${CLOSE_TIME_CHIPS.map(t => `<button class="wc-chip close-chip ${md.closeTime === t ? 'on' : ''}" data-action="nh-close-chip" data-time="${t}" type="button" aria-pressed="${md.closeTime === t ? 'true' : 'false'}">${t}</button>`).join('')}
+          </div>
+          <div class="sh-row">
+            <label>마감시간 직접 입력 (시간 탭) <input id="nhCloseTime" data-close-time-manual="1" type="time" value="${esc(md.closeTime)}"></label>
+          </div>
+          <div class="sh-hint">빠른 선택: 밤 11시~새벽 1시 30분 단위 · 직접 입력은 시간 탭으로 골라요. <b>00:00~04:00</b> 은 다음 날 새벽 마감으로 자동 처리되고, 마감 시간이 지나면 고객 화면은 <b>메뉴만 구경</b>할 수 있고 주문은 막혀요.</div>
         </div>
         <div class="nh-sec"><h4>🔴 휴무 일정 (② 당일만 · ③ 복수 일정 · ④ 기간 휴무)</h4>
           <div class="nh-2btn">
@@ -5315,6 +5475,13 @@ function renderNoticeHolidayModal(){
           </div>
           <div class="sh-hint">현재 설정: <b id="nhCancelSummary">${esc(cancelPolicySummary({ mode: md.cancelMode, cutoffMin: Number(md.cancelCutoffMin) }))}</b> · 기본: 접수 전 + 픽업 예상 시간 30분 전까지<br>취소 불가일 때 고객 화면에는 버튼 비활성 + 안내 문구만 표시됩니다.</div>
         </div>
+        <div class="nh-sec" id="nhSmsAuthSection" data-sms-auth-settings="1"><h4>📱 첫 주문 SMS 인증 (장난 주문 방지)</h4>
+          <div class="nh-2btn" id="nhSmsAuthRow">
+            <button class="${!md.smsAuthEnabled ? 'on' : ''}" data-action="nh-sms-auth" data-on="0" type="button" aria-pressed="${!md.smsAuthEnabled ? 'true' : 'false'}">비적용 (OFF · 기본)</button>
+            <button class="${md.smsAuthEnabled ? 'on' : ''}" data-action="nh-sms-auth" data-on="1" type="button" aria-pressed="${md.smsAuthEnabled ? 'true' : 'false'}">적용 (ON)</button>
+          </div>
+          <div class="sh-hint">적용하면 이 기기에서 그 번호로 <b>첫 주문</b>할 때 4자리 인증번호를 확인한 뒤 주문돼요. 시연 모드 테스트 번호: <b>1234</b> · 정식 오픈 후 실제 문자 발송으로 연동합니다.</div>
+        </div>
         ${md.error ? `<div class="rv-err" id="nhError">${esc(md.error)}</div>` : ''}
         <div class="ann-actions">
           <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
@@ -5341,6 +5508,7 @@ function saveNoticeHoliday(){
   state.store.holiday = normalizeHoliday({ singleDates: md.singleDates, rangeStart: md.rangeStart, rangeEnd: md.rangeEnd, message: md.message });
   state.announcement = { on: !!md.annOn, text: annText, updatedAt: Date.now() };
   state.shopMeta.printTiming = md.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept';
+  state.shopMeta.smsAuthEnabled = !!md.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF
   state.shopMeta.cancelMode = CANCEL_MODES.includes(md.cancelMode) ? md.cancelMode : 'pickup_before';   // [v7 #30]
   state.shopMeta.cancelCutoffMin = CANCEL_CUTOFF_OPTIONS.includes(Number(md.cancelCutoffMin)) ? Number(md.cancelCutoffMin) : CANCEL_DEFAULT_CUTOFF;
   ui.modal = null;
@@ -5550,6 +5718,7 @@ function openShopConfig(){
     phone: s.phone, address: s.address, landmark: s.landmark, placeUrl: s.placeUrl, pickupNote: s.pickupNote || '',
     gpsLat: s.gpsLat, gpsLng: s.gpsLng, gpsRadiusM: s.gpsRadiusM, tableCount: s.tableCount,
     cancelMode: cp.mode, cancelCutoffMin: cp.cutoffMin,
+    smsAuthEnabled: !!state.shopMeta.smsAuthEnabled,   // [v9 #34]
     origins: (s.origins || []).map(o => ({ items:o.items || '', origin:o.origin || '' }))
   } };
   renderModal();
@@ -5558,13 +5727,14 @@ function renderShopModal(){
   const md = ui.modal;
   const d = md.draft;
   const bs = businessStatusFrom(d, Date.now());
+  const bi = businessPhaseFrom(d, Date.now());   // [v9 #32] 마감/준비 구분
   const DAYS = [1,2,3,4,5,6,0]; // 월요일부터 표시
   mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
     <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="영업 설정 · 가게 정보">
       <div class="modal-head"><h3>🏪 영업 설정 · 가게 정보</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
       <div class="modal-body">
         <div class="sh-status ${bs.open ? '' : 'closed'}" id="shStatusPreview">
-          <b>${bs.open ? '🟢 지금 고객 화면: 영업 중 (주문 가능)' : '⏳ 지금 고객 화면: 영업 준비 중 (주문 잠금)'}</b>
+          <b>${bs.open ? '🟢 지금 고객 화면: 영업 중 (주문 가능)' : ((bi.phase === 'after_close' || bi.phase === 'forced_closed') ? '🔴 지금 고객 화면: 영업 마감 · 주문 불가' : '⏳ 지금 고객 화면: 영업 준비 중 (주문 잠금)')}</b>
           <span>${esc(hoursSummaryFrom(d))}${bs.forced === 'open' ? ' · 강제 열기 중' : (bs.forced === 'closed' ? ' · 강제 마감 중' : ' · 자동 시간표 적용 중')}</span>
         </div>
         <div class="sh-section">
@@ -5580,6 +5750,24 @@ function renderShopModal(){
           </div>
           <div class="sh-days"><span>휴무일</span>${DAYS.map(i => `<label class="sh-day"><input type="checkbox" class="sh-day-box" data-day="${i}" ${d.closedDays.includes(i) ? 'checked' : ''}>${WEEK_LABELS[i]}</label>`).join('')}</div>
           <div class="sh-hint">자동 모드에서는 위 영업시간·휴무일 기준으로 고객 화면에 <b>영업 중 / 영업 준비 중(주문 잠금)</b>이 자동 표시됩니다. 시연·테스트 때는 <b>강제 열기/닫기</b>를 쓰세요.</div>
+        </div>
+        <div class="sh-section" id="shCloseTimeSection" data-close-time-settings="1">
+          <h4>🕘 영업 마감시간 설정</h4>
+          <div class="wc-btns" id="shCloseChips">
+            ${CLOSE_TIME_CHIPS.map(t => `<button class="wc-chip close-chip ${d.closeTime === t ? 'on' : ''}" data-action="sh-close-chip" data-time="${t}" type="button" aria-pressed="${d.closeTime === t ? 'true' : 'false'}">${t}</button>`).join('')}
+          </div>
+          <div class="sh-row">
+            <label>마감시간 직접 입력 (시간 탭) <input id="shCloseTime" data-close-time-manual="1" type="time" value="${esc(d.closeTime)}"></label>
+          </div>
+          <div class="sh-hint">빠른 선택: 밤 11시~새벽 1시 30분 단위 · 직접 입력은 시간 탭으로 골라요. <b>00:00~04:00</b> 은 다음 날 새벽 마감으로 자동 처리되고, 마감 시간이 지나면 고객 화면은 <b>메뉴만 구경</b>할 수 있고 주문은 막혀요.</div>
+        </div>
+        <div class="sh-section" id="shSmsAuthSection" data-sms-auth-settings="1">
+          <h4>📱 첫 주문 SMS 인증 (장난 주문 방지)</h4>
+          <div class="sh-mode-row" id="shSmsAuthRow">
+            <button class="sh-mode ${!d.smsAuthEnabled ? 'on' : ''}" data-action="sh-sms-auth" data-on="0" type="button" aria-pressed="${!d.smsAuthEnabled ? 'true' : 'false'}">비적용 (OFF · 기본)</button>
+            <button class="sh-mode ${d.smsAuthEnabled ? 'on' : ''}" data-action="sh-sms-auth" data-on="1" type="button" aria-pressed="${d.smsAuthEnabled ? 'true' : 'false'}">적용 (ON)</button>
+          </div>
+          <div class="sh-hint">적용하면 이 기기에서 그 번호로 <b>첫 주문</b>할 때 4자리 인증번호를 확인한 뒤 주문돼요. 시연 모드 테스트 번호: <b>1234</b> · 정식 오픈 후 실제 문자 발송으로 연동합니다. (선결제는 비용 문제로 제외)</div>
         </div>
         <div class="sh-section">
           <h4>🪑 홀 주문 · 테이블 · GPS 위치 확인</h4>
@@ -5670,6 +5858,7 @@ function saveShopConfig(){
   state.store.origins = origins;
   state.shopMeta.cancelMode = CANCEL_MODES.includes(d.cancelMode) ? d.cancelMode : 'pickup_before';   // [v7 #30]
   state.shopMeta.cancelCutoffMin = CANCEL_CUTOFF_OPTIONS.includes(Number(d.cancelCutoffMin)) ? Number(d.cancelCutoffMin) : CANCEL_DEFAULT_CUTOFF;
+  state.shopMeta.smsAuthEnabled = !!d.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF
   ui.modal = null;
   pushState();
   renderModal();
@@ -6775,6 +6964,7 @@ async function cloudInitialLoad(){
   if(changed){ renderAll(); renderModalIfNeeded(); }
   // DB 메뉴가 비어 있으면 기본 메뉴 시드 + 밀린 로컬 변경 push
   await cloudPushNow();
+  await cloudFetchMyHistory();   // [v9 #35] 내 폰에 저장된 본인 번호의 최근 주문 이력 (24시간 밖 지난 주문도 다시 주문용으로 조회)
   maybeShowTabletOpenPopups();   // [v5 #19/#20] 태블릿 오픈 시 하루 1회 오늘 기본 세팅 · 단체 예약 알림
 }
 async function cloudPollOnce(){
@@ -6864,6 +7054,8 @@ function handleClick(e){
     case 'sh-save': saveShopConfig(); break;
     case 'sh-cancel-mode': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.cancelMode = CANCEL_MODES.includes(el.dataset.mode) ? el.dataset.mode : 'pickup_before'; ui.modal.error = ''; renderModal(); } break;
     case 'sh-cancel-cutoff': if(ui.modal && ui.modal.type === 'shop'){ const m = Number(el.dataset.min); if(CANCEL_CUTOFF_OPTIONS.includes(m)) ui.modal.draft.cancelCutoffMin = m; ui.modal.error = ''; renderModal(); } break;
+    case 'sh-close-chip': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.closeTime = el.dataset.time; ui.modal.error = ''; renderModal(); } break;   // [v9 #32]
+    case 'sh-sms-auth': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.smsAuthEnabled = el.dataset.on === '1'; ui.modal.error = ''; renderModal(); } break;   // [v9 #34]
     case 'demo-clear-orders': demoClearOrders(); break;
     case 'photo-on': setPhotoPopup(true); break;
     case 'photo-off': setPhotoPopup(false); break;
@@ -6879,11 +7071,15 @@ function handleClick(e){
     case 'cart-inc': cartAdjust(el.dataset.key, 1); break;
     case 'cart-del': cartRemove(el.dataset.key); break;
     case 'submit-order': submitOrder(); break;
+    case 'sms-auth-confirm': confirmSmsAuth(); break;   // [v9 #34] 첫 주문 SMS 인증 확인
+    case 'reorder-recent': reorderFromOrder(orderId); break;   // [v9 #35] 최근 주문 다시 담기
+    case 'reorder-frequent': reorderFrequent(el.dataset.menuId); break;   // [v9 #35] 자주 시킨 메뉴 다시 담기
     case 'open-cancel-order': openCancelOrderModal(orderId); break;
     case 'cancel-order-confirm': cancelOrderByCustomer(orderId); break;
     case 'popup-accept-close': closeAcceptPopup(orderId); break;
     case 'popup-notice-close': closeNoticePopup(); break;
     case 'switch-order-type':
+      if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32] 영업 마감 중에는 주문 유형 전환(주문 시작) 차단 · 메뉴 구경은 유지
       if(el.dataset.type === 'DINE_IN'){
         if(ui.tableLocked && ui.tableNumber){ setOrderType('DINE_IN'); toast(`🪑 홀 주문 · 테이블 ${ui.tableNumber}번 고정`); break; }
         ui.orderType = 'DINE_IN';
@@ -6905,13 +7101,15 @@ function handleClick(e){
       if(inp){ inp.value = ''; }
       ui.phoneSubmitted = false;
       clearLastPhone();
+      if(ui.myHistory && ui.myHistory.length){ ui.myHistory = []; ui.myHistorySig = ''; }   // [v9 #35] 저장 번호를 지우면 다시 주문하기 이력도 비움
       updatePhoneUI();
-      renderCart();
+      renderCustomer();
       toast('연락처를 지웠어요.');
       if(inp) inp.focus();
       break;
     }
     case 'geo-choose-dinein':
+      if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32]
       ui.orderType = 'DINE_IN';
       ui.entryPopup = null;
       ui.phoneSubmitted = false;
@@ -6921,6 +7119,7 @@ function handleClick(e){
       renderAll();
       break;
     case 'geo-choose-takeout':
+      if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32]
       ui.orderType = 'TAKEOUT';
       ui.entryPopup = null;
       ui.tablePicker = false;
@@ -6932,6 +7131,7 @@ function handleClick(e){
       scrollToTakeoutMenu();   // [v6 #25] 팝업이 닫히면 포장 메뉴 섹션으로 부드럽게 자동 스크롤
       break;
     case 'pick-table': {
+      if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32]
       const tno = Number(el.dataset.table);
       if(Number.isInteger(tno) && tno >= 1){
         ui.tableNumber = tno; ui.orderType = 'DINE_IN'; ui.tablePicker = false; ui.entryPopup = null;
@@ -7070,6 +7270,8 @@ function handleClick(e){
     case 'nh-print-timing': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.printTiming = el.dataset.timing === 'on_arrival' ? 'on_arrival' : 'after_accept'; renderModal(); } break;
     case 'nh-cancel-mode': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.cancelMode = CANCEL_MODES.includes(el.dataset.mode) ? el.dataset.mode : 'pickup_before'; renderModal(); } break;
     case 'nh-cancel-cutoff': if(ui.modal && ui.modal.type === 'noticeHoliday'){ const m = Number(el.dataset.min); if(CANCEL_CUTOFF_OPTIONS.includes(m)) ui.modal.cancelCutoffMin = m; renderModal(); } break;
+    case 'nh-close-chip': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.closeTime = el.dataset.time; ui.modal.error = ''; renderModal(); } break;   // [v9 #32]
+    case 'nh-sms-auth': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.smsAuthEnabled = el.dataset.on === '1'; ui.modal.error = ''; renderModal(); } break;   // [v9 #34]
     case 'nh-save': saveNoticeHoliday(); break;
     case 'open-today-setup': ui.modal = { type:'todaySetup', error:'' }; renderModal(); break;
     case 'setup-wait': if(isValidPickup(Number(el.dataset.wait))){ state.waitMinutes = Number(el.dataset.wait); pushState(); renderModal(); toast(`⏱ 기본 대기 시간을 ${el.dataset.wait}분으로 설정했어요.`); } break;
@@ -7107,7 +7309,7 @@ document.addEventListener('input', (e) => {
   if(ui.modal && ui.modal.type === 'shop' && ui.modal.draft){
     const d = ui.modal.draft;
     if(t.id === 'shOpen') d.openTime = t.value;
-    else if(t.id === 'shClose') d.closeTime = t.value;
+    else if(t.id === 'shClose' || t.id === 'shCloseTime') d.closeTime = t.value;   // [v9 #32]
     else if(t.id === 'shPhone') d.phone = t.value;
     else if(t.id === 'shAddress') d.address = t.value;
     else if(t.id === 'shLandmark') d.landmark = t.value;
@@ -7151,7 +7353,7 @@ document.addEventListener('input', (e) => {
   }
   if(ui.modal && ui.modal.type === 'noticeHoliday'){
     if(t.id === 'nhOpen') ui.modal.openTime = t.value;
-    else if(t.id === 'nhClose') ui.modal.closeTime = t.value;
+    else if(t.id === 'nhClose' || t.id === 'nhCloseTime') ui.modal.closeTime = t.value;   // [v9 #32]
     else if(t.id === 'nhRangeStart') ui.modal.rangeStart = t.value;
     else if(t.id === 'nhRangeEnd') ui.modal.rangeEnd = t.value;
     else if(t.id === 'nhMessage') ui.modal.message = t.value;
@@ -7160,6 +7362,7 @@ document.addEventListener('input', (e) => {
     else if(t.id === 'nhResRemind') ui.modal.resRemindMin = t.value;
     return;
   }
+  if(ui.modal && ui.modal.type === 'smsAuth' && t.id === 'smsAuthCode'){ ui.modal.code = t.value; if(ui.modal.error){ ui.modal.error = ''; } return; }   // [v9 #34] 타이핑 중 재렌더 없음
   if(ui.modal && ui.modal.type === 'ownerPin' && t.id === 'ownerPinInput'){ ui.modal.pin = t.value; return; }
   if(t.id === 'setupNoticeText'){ ui.setupNoticeDraft = t.value; return; }
 });
@@ -7239,7 +7442,9 @@ document.addEventListener('change', async (e) => {
   if(ui.modal && ui.modal.type === 'noticeHoliday'){
     if(t.id === 'nhRangeStart'){ ui.modal.rangeStart = t.value; renderModal(); return; }
     if(t.id === 'nhRangeEnd'){ ui.modal.rangeEnd = t.value; renderModal(); return; }
+    if(t.id === 'nhCloseTime' || t.id === 'nhClose'){ ui.modal.closeTime = t.value; ui.modal.error = ''; renderModal(); return; }   // [v9 #32] 시간 탭 선택 → 칩 강조 동기화
   }
+  if(ui.modal && ui.modal.type === 'shop' && ui.modal.draft && (t.id === 'shCloseTime' || t.id === 'shClose')){ ui.modal.draft.closeTime = t.value; ui.modal.error = ''; renderModal(); return; }   // [v9 #32]
   if(ui.modal && ui.modal.type === 'bulk'){
     if(t.classList && t.classList.contains('bulk-menu')){ const i = Number(t.dataset.row); if(ui.modal.rows[i]) ui.modal.rows[i].menuId = t.value; renderModal(); return; }
     if(t.classList && t.classList.contains('bulk-qty')){ const i = Number(t.dataset.row); if(ui.modal.rows[i]) ui.modal.rows[i].qty = t.value; renderModal(); return; }
@@ -7270,6 +7475,286 @@ document.addEventListener('keydown', (e) => {
 document.addEventListener('toggle', (e) => {
   if(e.target && e.target.id === 'pickedDetails') ui.pickedOpen = e.target.open;
 }, true);
+
+/* ═══════════════════════════════════════════════════════════════
+   [v9] #32 영업 마감시간 · #34 장난·노쇼 방지 · #35 다시 주문하기
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── [v9 #32] 영업 단계 (open / before_open / after_close / forced_closed / holiday) ── */
+const CLOSE_TIME_CHIPS = ['23:00','23:30','00:00','00:30','01:00'];   // 30분 단위 · 밤 11시~새벽 1시 (기본 23:30)
+function businessPhaseFrom(hours, now){
+  const ts = (now == null) ? Date.now() : (typeof now === 'number' ? now : new Date(now).getTime());
+  const hr = normalizeHours(hours);
+  const bs = businessStatusFrom(hr, ts);
+  if(bs.open) return { open:true, phase:'open', nextOpen:null, holiday:false };
+  if(bs.holiday) return { open:false, phase:'holiday', nextOpen:(bs.hstat && bs.hstat.nextOpen) || computeNextOpen(ts), holiday:true };
+  if(bs.mode === 'closed') return { open:false, phase:'forced_closed', nextOpen:computeNextOpen(ts), holiday:false };
+  const d = new Date(ts);
+  const o = timeToMin(hr.openTime), c = timeToMin(hr.closeTime);
+  const mins = d.getHours() * 60 + d.getMinutes();
+  let phase = 'before_open';
+  if(o != null && c != null && o !== c){
+    if(c > o){ if(mins >= c) phase = 'after_close'; }
+    else if(mins >= c && mins < Math.min(o, c + 360)) phase = 'after_close';   // 자정 넘김 영업분은 새벽 c시에 마감 (마감 직후 6시간까지 '영업 마감', 그 뒤부터 오픈 전까지 '영업 준비 중')
+  }
+  return { open:false, phase, nextOpen:computeNextOpen(ts), holiday:false };
+}
+function businessPhase(now){ return businessPhaseFrom(state.store.hours, now); }
+function closedOrderMessage(now){
+  const bi = businessPhaseFrom(state.store.hours, now);
+  const nx = bi.nextOpen ? ` · 다음 오픈: ${fmtDateTime(bi.nextOpen)}` : '';
+  if(bi.phase === 'after_close' || bi.phase === 'forced_closed') return `지금은 영업 마감 · 주문 불가 (${hoursSummary()})${nx}`;
+  return `지금은 영업 준비 중입니다 (${hoursSummary()})${nx}`;   // 휴무·오픈 전 문구 유지 (v5 H-11)
+}
+
+/* ── [v9 #34] 장난·노쇼 방지 — 노쇼 이력 · 연속 주문 쿨다운 · 첫 주문 SMS 인증 ── */
+const NOSHOW_BLOCK_COUNT = 2;
+const NOSHOW_BLOCK_MSG = '이전 미수령 이력이 있어 앱 주문이 제한되었어요. 매장으로 문의해 주세요.';
+function noshowCountForPhone(pn){
+  pn = normalizePhone(pn);
+  if(!pn) return 0;
+  const hist = (state.customerHistory || {})[pn];
+  const hc = hist ? (Number(hist.noshowCount) || 0) : 0;
+  const oc = (state.orders || []).filter(o => o && o.status === 'noshow' && !isReservationOrder(o) && (o.phoneNorm || normalizePhone(o.phone)) === pn).length;
+  return Math.max(hc, oc);   // 기존 주문 DB(mackan_orders)의 노쇼 + 누적 이력
+}
+const ORDER_GUARD_KEY = 'chicken_order_guard_v1';
+const ORDER_GUARD_DEFAULT_MS = 3 * 60 * 1000;
+let orderGuardMs = ORDER_GUARD_DEFAULT_MS;
+function loadOrderGuard(){
+  try{ const o = JSON.parse(localStorage.getItem(ORDER_GUARD_KEY) || 'null'); return (o && typeof o === 'object') ? o : null; }catch(e){ return null; }
+}
+function saveOrderGuard(o){ try{ localStorage.setItem(ORDER_GUARD_KEY, JSON.stringify(o)); }catch(e){} }
+function clearOrderGuard(){ try{ localStorage.removeItem(ORDER_GUARD_KEY); }catch(e){} }
+function orderGuardCheck(pn, now){
+  const ts = (now == null) ? Date.now() : now;
+  if(!(orderGuardMs > 0)) return { blocked:false };
+  const g = loadOrderGuard();
+  if(g && g.at && (ts - g.at) >= 0 && (ts - g.at) < orderGuardMs){
+    return { blocked:true, reason:'device', remainMs: orderGuardMs - (ts - g.at), lastAt:g.at, last4:g.last4 || '' };
+  }
+  if(pn){
+    const hit = (state.orders || []).find(o => o && o.orderType === 'TAKEOUT' && !isReservationOrder(o) && o.status !== 'cancelled' && (o.phoneNorm || normalizePhone(o.phone)) === pn && o.createdAt && (ts - o.createdAt) >= 0 && (ts - o.createdAt) < orderGuardMs);
+    if(hit) return { blocked:true, reason:'phone', remainMs: orderGuardMs - (ts - hit.createdAt), lastAt:hit.createdAt, last4:hit.last4 || '' };
+  }
+  return { blocked:false };
+}
+const SMS_AUTH_KEY = 'chicken_sms_auth_v1';
+const SMS_DEMO_CODE = '1234';
+function loadSmsVerified(){
+  try{ const o = JSON.parse(localStorage.getItem(SMS_AUTH_KEY) || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; }catch(e){ return {}; }
+}
+function isPhoneVerified(pn){ return !!(pn && loadSmsVerified()[pn]); }
+function markPhoneVerified(pn){
+  if(!pn) return;
+  const m = loadSmsVerified(); m[pn] = Date.now();
+  try{ localStorage.setItem(SMS_AUTH_KEY, JSON.stringify(m)); }catch(e){}
+}
+function clearPhoneVerified(pn){
+  const m = loadSmsVerified();
+  if(pn) delete m[pn]; else Object.keys(m).forEach(k => delete m[k]);
+  try{ localStorage.setItem(SMS_AUTH_KEY, JSON.stringify(m)); }catch(e){}
+}
+function smsAuthEnabled(){ return !!(state.shopMeta && state.shopMeta.smsAuthEnabled); }
+function renderSmsAuthModal(){
+  const md = ui.modal;
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card sms-auth-card" role="dialog" aria-modal="true" aria-label="첫 주문 본인 확인">
+      <div class="modal-head"><h3>📱 첫 주문 본인 확인</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="md-desc" style="margin-top:0">${esc(md.last4 || '')}님 번호로 첫 주문을 확인해요. 아래 인증번호를 입력하면 주문이 접수됩니다.</div>
+        <div class="sms-demo-note" id="smsAuthDemoNote">시연 모드에서는 테스트 번호 1234를 입력해 주세요 · 정식 오픈 후 실제 문자로 발송됩니다</div>
+        <label class="sms-code-label" for="smsAuthCode">인증번호 4자리</label>
+        <input class="sms-code-input" id="smsAuthCode" type="text" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="1234" value="${esc(md.code || '')}">
+        <div class="field-error${md.error ? '' : ' hidden'}" id="smsAuthError">${esc(md.error || '')}</div>
+        <div class="ann-actions">
+          <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
+          <button class="mm-save" id="smsAuthConfirmBtn" data-action="sms-auth-confirm" type="button">인증 확인</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function confirmSmsAuth(){
+  const md = ui.modal;
+  if(!md || md.type !== 'smsAuth') return false;
+  const inp = document.getElementById('smsAuthCode');
+  const code = String((inp ? inp.value : md.code) || '').trim();
+  md.code = code;
+  if(code !== SMS_DEMO_CODE){
+    md.error = '인증번호가 일치하지 않아요. 다시 확인해 주세요.';
+    renderModal();
+    return false;
+  }
+  markPhoneVerified(md.phoneNorm);
+  ui.modal = null;
+  renderModal();
+  toast('📱 본인 확인 완료 · 주문을 접수할게요.');
+  submitOrder();
+  return true;
+}
+
+/* ── [v9 #35] 내 폰 번호 기반 최근 주문 / 단골 메뉴 1탭 재주문 ──
+   · 개인정보 보호: 입력칸 값이 아니라 '내 폰에 저장된 본인 번호(loadLastPhone())' 기준으로만 조회·표시 */
+function myReorderHistory(){
+  const lp = loadLastPhone();
+  const pn = normalizePhone(lp);
+  if(!pn) return null;
+  const map = new Map();
+  (state.orders || []).forEach(o => { if(o && (o.phoneNorm || normalizePhone(o.phone)) === pn) map.set(o.id, o); });
+  (ui.myHistory || []).forEach(o => { if(o && (o.phoneNorm || normalizePhone(o.phone)) === pn && !map.has(o.id)) map.set(o.id, o); });
+  const list = Array.from(map.values()).filter(o => o.orderType !== 'DINE_IN' && !isReservationOrder(o)
+    && o.status !== 'cancelled' && o.status !== 'noshow' && Array.isArray(o.items) && o.items.length);
+  list.sort((a,b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+  return { phoneNorm: pn, last4: pn.slice(-4), list };
+}
+function reorderItemOk(it){
+  if(!it || it.immediate) return null;
+  const m = findMenu(it.menuId);
+  if(!m || m.soldOut || m.takeout === false) return null;
+  return m;
+}
+function reorderItemLabel(it){
+  const m = findMenu(it.menuId);
+  const base = (m && m.name) || it.name || '메뉴';
+  const opts = (it.options || []).map(o => String((o && o.label) || '').replace(/\s*변경$/,'').trim())
+    .filter(l => l && l.indexOf('기본') < 0);
+  return `${base}${opts.length ? '(' + opts.slice(0,2).join('/') + ')' : ''} × ${it.qty}`;
+}
+function reorderFrequentPick(list, latest){
+  const counts = {}, recentAt = {}, names = {};
+  list.forEach(o => {
+    const seen = new Set();
+    (o.items || []).forEach(it => {
+      if(!it || !it.menuId || seen.has(it.menuId)) return;
+      seen.add(it.menuId);
+      counts[it.menuId] = (counts[it.menuId] || 0) + 1;
+      if(!recentAt[it.menuId] || (Number(o.createdAt) || 0) > recentAt[it.menuId]){ recentAt[it.menuId] = Number(o.createdAt) || 0; names[it.menuId] = it.name || ''; }
+    });
+  });
+  const latestIds = new Set(((latest && latest.items) || []).map(it => it && it.menuId).filter(Boolean));
+  const cands = Object.keys(counts).filter(id => counts[id] >= 2);
+  if(!cands.length) return null;
+  const others = cands.filter(id => !latestIds.has(id));
+  const pool = others.length ? others : cands;
+  pool.sort((a,b) => (counts[b] - counts[a]) || (recentAt[b] - recentAt[a]));
+  const id = pool[0];
+  return { menuId:id, count: counts[id], name: names[id] || (findMenu(id) && findMenu(id).name) || '' };
+}
+function renderReorderCard(){
+  const el = document.getElementById('reorderCard');
+  if(!el) return;
+  const h = (!isDineIn()) ? myReorderHistory() : null;
+  if(!h || !h.list.length){
+    if(!el.classList.contains('hidden')) el.classList.add('hidden');
+    if(el.innerHTML) el.innerHTML = '';
+    if(el.dataset.renderKey) el.dataset.renderKey = '';
+    return;
+  }
+  const open = businessStatus().open;
+  const latest = h.list[0];
+  const freq = reorderFrequentPick(h.list, latest);
+  const latestItems = latest.items || [];
+  const okCount = latestItems.filter(it => !!reorderItemOk(it)).length;
+  const exNames = latestItems.filter(it => !reorderItemOk(it)).map(it => (it.name || (findMenu(it.menuId) && findMenu(it.menuId).name) || '메뉴'));
+  const latestState = okCount === 0 ? 'off' : (exNames.length ? 'partial' : 'on');
+  const dd = new Date(Number(latest.createdAt) || Date.now());
+  const latestWhen = `${pad2(dd.getMonth()+1)}/${pad2(dd.getDate())} 포장`;
+  const latestText = latestItems.map(reorderItemLabel).join(' · ');
+  let freqHtml = '';
+  if(freq){
+    const fm = findMenu(freq.menuId);
+    const fok = !!(fm && !fm.soldOut && fm.takeout !== false);
+    freqHtml = `<div class="reorder-item frequent" data-reorder-item="frequent" data-menu-id="${esc(freq.menuId)}" data-available="${fok ? '1' : '0'}">
+      <div class="reorder-info">
+        <div class="reorder-tag">자주 시킨 메뉴 · ${freq.count}회</div>
+        <div class="reorder-name">${esc(freq.name || (fm && fm.name) || '메뉴')}</div>
+        ${fok ? (fm ? `<div class="reorder-total">${Number(fm.price).toLocaleString()}원</div>` : '') : '<div class="reorder-sub">현재 품절 · 제외 안내</div>'}
+      </div>
+      <button class="reorder-btn ${(!fok || !open) ? 'off' : ''}" data-action="reorder-frequent" data-menu-id="${esc(freq.menuId)}" type="button" ${(!fok || !open) ? 'disabled' : ''}>${fok ? '다시 담기' : '품절'}</button>
+    </div>`;
+  }
+  const reasonTxt = latestState === 'off' ? '현재 품절 · 제외 안내' : (latestState === 'partial' ? `현재 품절 · 제외 안내: ${exNames.join(', ')}` : '');
+  const html = `<div class="reorder-card" id="reorderCardBox" data-reorder-card="1" data-phone-last4="${esc(h.last4)}">
+    <div class="reorder-head">
+      <div class="reorder-title">🔁 다시 주문하기</div>
+      <div class="reorder-mine">내 번호 ${esc(h.last4)}님</div>
+    </div>
+    <div class="reorder-item recent" data-reorder-item="recent" data-order-id="${esc(latest.id)}" data-available="${latestState}">
+      <div class="reorder-info">
+        <div class="reorder-tag">가장 최근 · ${esc(latestWhen)}</div>
+        <div class="reorder-name">${esc(latestText)}</div>
+        <div class="reorder-total">${Number(latest.total || 0).toLocaleString()}원</div>
+        ${reasonTxt ? `<div class="reorder-sub">${esc(reasonTxt)}</div>` : ''}
+      </div>
+      <button class="reorder-btn ${(latestState === 'off' || !open) ? 'off' : ''}" data-action="reorder-recent" data-order-id="${esc(latest.id)}" type="button" ${(latestState === 'off' || !open) ? 'disabled' : ''}>${latestState === 'off' ? '품절' : '다시 담기'}</button>
+    </div>
+    ${freqHtml}
+    <div class="reorder-note">내 폰에 저장된 본인 번호의 주문만 보여요 (개인정보 보호)</div>
+  </div>`;
+  const fm2 = freq ? findMenu(freq.menuId) : null;
+  const key = [open ? 1 : 0, h.last4, latest.id, latestState, exNames.join(','), freq ? (freq.menuId + ':' + freq.count + ':' + (fm2 ? ((fm2.soldOut ? 's' : 'a') + (fm2.takeout === false ? 'd' : '') + ':' + fm2.price) : 'x')) : ''].join('|');
+  if(el.dataset.renderKey === key && el.firstElementChild) return;
+  if(el.classList.contains('hidden')) el.classList.remove('hidden');
+  el.innerHTML = html;
+  el.dataset.renderKey = key;
+}
+function reorderBlockedToast(){
+  if(!businessStatus().open){ toast(closedOrderMessage()); return true; }   // [v9 #32] 영업 마감 중에는 다시 담기 차단
+  return false;
+}
+function reorderFromOrder(orderId){
+  if(reorderBlockedToast()) return false;
+  const h = myReorderHistory();
+  const o = h && h.list.find(x => x.id === orderId);
+  if(!o) return false;
+  if(ui.cart.some(l => l.immediate)){ toast('즉시 수령 주문은 단독으로 결제해요. 장바구니를 비우고 담아 주세요.'); return false; }
+  const added = [], excluded = [];
+  (o.items || []).forEach(it => {
+    const m = reorderItemOk(it);
+    if(!m){ excluded.push((it && it.name) || '메뉴'); return; }
+    const opts = (it.options || []).map(op => ({ label:String((op && op.label) || ''), price:Number(op && op.price) || 0 }));
+    const unit = Number(m.price) + opts.reduce((s,op) => s + op.price, 0);
+    const qty = Math.max(1, Number(it.qty) || 1);
+    const key = m.id + '|re|' + opts.map(op => op.label).join(',');
+    const ex = ui.cart.find(l => l.key === key && !l.immediate);
+    if(ex){ ex.qty += qty; ex.unitPrice = unit; ex.basePrice = Number(m.price); }
+    else ui.cart.push({ key, menuId:m.id, category:m.category || '', name:m.name, basePrice:Number(m.price), unitPrice:unit, qty, options:opts, immediate:false, quickSaleId:null });
+    added.push(`${m.name} × ${qty}`);
+  });
+  if(!added.length){ toast('지금은 다시 담을 수 있는 메뉴가 없어요 · ' + excluded.join(', ')); return false; }
+  renderCustomer();
+  const firstIt = (o.items || []).find(it => !!reorderItemOk(it));
+  const firstM = firstIt ? findMenu(firstIt.menuId) : null;
+  if(firstM && ui.mode === 'customer') showAddChoice(firstM, Math.max(1, Number(firstIt.qty) || 1));
+  toast(excluded.length ? `🔁 다시 담기 완료 · 품절 제외: ${excluded.join(', ')}` : '🔁 다시 주문 · 장바구니에 담았어요');
+  try{ const cb = document.getElementById('cartBox'); if(cb) cb.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
+  return true;
+}
+function reorderFrequent(menuId){
+  if(reorderBlockedToast()) return false;
+  const m = findMenu(menuId);
+  if(!m || m.soldOut || m.takeout === false){ toast('지금은 품절이라 다시 담을 수 없어요.'); return false; }
+  if(ui.cart.some(l => l.immediate)){ toast('즉시 수령 주문은 단독으로 결제해요. 장바구니를 비우고 담아 주세요.'); return false; }
+  quickAddMenu(menuId);
+  return true;
+}
+async function cloudFetchMyHistory(){
+  const lp = loadLastPhone();
+  const pn = normalizePhone(lp);
+  if(!pn){
+    if(ui.myHistory && ui.myHistory.length){ ui.myHistory = []; ui.myHistorySig = ''; renderReorderCard(); }
+    return false;
+  }
+  try{
+    const rows = await sbFetch('mackan_orders?select=*&phone=eq.' + encodeURIComponent(formatPhoneInput(lp)) + '&order=created_at.desc&limit=30');
+    const arr = (Array.isArray(rows) ? rows : []).map(r => orderFromRow(r, findOrder(r.id) || null))
+      .filter(o => o && (o.phoneNorm || normalizePhone(o.phone)) === pn);
+    const sig = JSON.stringify(arr.map(o => [o.id, o.status, o.total, (o.items || []).length]));
+    if(sig !== ui.myHistorySig){ ui.myHistory = arr; ui.myHistorySig = sig; renderReorderCard(); }
+    return true;
+  }catch(e){ return false; }
+}
 
 /* ═══════════════════════════════════════════════════════════════
    초기화
@@ -7315,7 +7800,7 @@ function init(){
   updatePhoneUI();
   renderModal();
   // 일반 QR 진입(테이블 파라미터 없음) + 고객 화면이면 GPS 위치 확인 분기 실행
-  if(startMode === 'customer' && !ui.tableLocked && !businessStatus().holiday) runGeoEntry();   // [v5 #18] 휴무 중에는 휴무 팝업만
+  if(startMode === 'customer' && !ui.tableLocked && !businessStatus().holiday && businessStatus().open) runGeoEntry();   // [v5 #18] 휴무 중에는 휴무 팝업만 · [v9 #32] 마감 중에는 메뉴 구경만
   // 영업시간 경계(16:00 / 23:30 / 자정)를 넘기면 고객 화면을 자동으로 다시 그려요
   let lastOpen = businessStatus().open;
   setInterval(() => {
@@ -7325,6 +7810,7 @@ function init(){
         lastOpen = cur;
         renderCustomer();
         renderTablet();
+        if(cur && ui.mode === 'customer' && !ui.tableLocked && !ui.entryPopup && !ui.tablePicker && !ui.tableNumber && !ui.modal) runGeoEntry();   // [v9 #32] 오픈되면 진입 안내 재개
       }
     }catch(e){}
   }, 30000);
@@ -7386,6 +7872,10 @@ window.__chickenTest = {
   hasAdapterMethod: (m) => !!(PaymentAdapters[m] && typeof PaymentAdapters[m].requestPayment === 'function' && typeof PaymentAdapters[m].verifyPayment === 'function' && typeof PaymentAdapters[m].cancelPayment === 'function'),
   businessStatus: (ts) => deepClone(businessStatus(ts)),
   businessStatusFrom: (hours, ts) => deepClone(businessStatusFrom(hours, ts)),
+  businessPhase: (ts) => deepClone(businessPhase(ts)),
+  businessPhaseFrom: (hours, ts) => deepClone(businessPhaseFrom(hours, ts)),
+  closeTimeChips: () => CLOSE_TIME_CHIPS.slice(),
+  closedOrderMessage: (ts) => closedOrderMessage(ts),
   scheduleOpenAt: (ts, hours) => scheduleOpenAt(ts, hours),
   hoursSummary: () => hoursSummary(),
   hoursSummaryFrom: (h) => hoursSummaryFrom(h),
@@ -7401,6 +7891,18 @@ window.__chickenTest = {
   cancelState: (orderId) => deepClone(cancelOrderState(findOrder(orderId), Date.now())),
   cancelHint: (orderId) => cancelHintText(cancelOrderState(findOrder(orderId), Date.now())),
   cancelOrder: (orderId) => cancelOrderByCustomer(orderId),
+  isFakePhone,
+  phoneCheck: (v) => phoneCheck(v),
+  noshowCount: (pn) => noshowCountForPhone(pn),
+  orderGuard: () => ({ ms: orderGuardMs, last: loadOrderGuard(), check: (pn) => orderGuardCheck(pn, Date.now()) }),
+  setOrderGuardMs: (ms) => { orderGuardMs = Math.max(0, Number(ms) || 0); return orderGuardMs; },
+  clearOrderGuard: () => { clearOrderGuard(); return true; },
+  smsAuth: () => ({ enabled: smsAuthEnabled(), verified: loadSmsVerified() }),
+  setSmsVerified: (pn) => { markPhoneVerified(pn); return loadSmsVerified(); },
+  clearSmsVerified: (pn) => { clearPhoneVerified(pn); return loadSmsVerified(); },
+  myHistory: () => deepClone(ui.myHistory || []),
+  reorderHistory: () => deepClone(myReorderHistory()),
+  refreshMyHistory: () => cloudFetchMyHistory(),
   stockLow: () => deepClone(stockLowItems()),
   autoPrintCount: () => ui.autoPrintCount || 0,
   backInfo: () => ({ armed: ui.backArmed, exitArmAt: ui.exitArmAt, exitAllowed: ui.backExitAllowed, overlay: topOverlayKind() }),
