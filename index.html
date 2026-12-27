@@ -901,6 +901,37 @@
     backdrop-filter: none !important;
     will-change: auto !important;
   }
+
+  /* ══ [v7 #29] 주방 영수증 수기 결제 체크 칸 — 큰 글씨 + 굵은 검정 빈 동그라미 (80mm 감열지 흑백 고대비) ══ */
+  .r-pay-check{display:flex; justify-content:space-between; align-items:center; gap:10px; margin:8px 0 6px; padding:8px 7px; border:3px solid #000; border-radius:10px; background:#fff; color:#000; break-inside:avoid; page-break-inside:avoid;}
+  .r-pay-opt{display:inline-flex; align-items:baseline; gap:4px; font-size:30px; font-weight:900; line-height:1.05; letter-spacing:-1px; color:#000; white-space:nowrap;}
+  .r-pay-circ{font-size:36px; font-weight:900; line-height:1; -webkit-text-stroke:1.6px #000; text-shadow:0.5px 0 0 #000, -0.5px 0 0 #000;}
+  @media print{
+    #printRoot .r-pay-check{margin:10px 0 8px; padding:9px 6px; border-width:4px; border-radius:12px;}
+    #printRoot .r-pay-opt{font-size:34px;}
+    #printRoot .r-pay-circ{font-size:40px; -webkit-text-stroke:1.8px #000;}
+  }
+  /* ══ [v7 #30] 고객 주문 현황 [주문 취소] 버튼 · 비활성 안내 · 취소됨 상태 ══ */
+  .my-order.status-cancelled{border-color:#fca5a5; background:#fef2f2; opacity:.9;}
+  .status-cancelled .mo-badge{color:#b91c1c;}
+  .mo-cancel-row{margin-top:9px; padding-top:8px; border-top:1px dashed #cbd5e1; display:flex; flex-direction:column; gap:5px; align-items:stretch;}
+  .mo-cancel-btn{width:100%; min-height:44px; border-radius:10px; border:1.5px solid #dc2626; background:#fff; color:#b91c1c; font-size:14px; font-weight:900; padding:8px 10px; cursor:pointer;}
+  .mo-cancel-btn:active{background:#fef2f2;}
+  .mo-cancel-btn[disabled]{border-color:#cbd5e1; background:#e5e7eb; color:#64748b; cursor:not-allowed; opacity:.85;}
+  .mo-cancel-note{font-size:11.5px; font-weight:800; color:#b91c1c; text-align:center; line-height:1.4; overflow-wrap:anywhere;}
+  .cancel-confirm-msg{font-size:17px; font-weight:900; color:#0f172a; text-align:center; margin:4px 0 8px; line-height:1.4;}
+  .cancel-confirm-info{font-size:12.5px; font-weight:800; color:#475569; text-align:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 10px; margin-bottom:8px; overflow-wrap:anywhere;}
+  .cancel-confirm-sub{font-size:12px; font-weight:700; color:#64748b; text-align:center;}
+  .mm-save.cancel-danger{background:#dc2626;}
+  /* ══ [v7 #30] 태블릿 취소됨 배지 · 취소 알림 배너 ══ */
+  .stage-badge.stage-cancelled{background:#fee2e2; color:#991b1b; border-color:#f87171;}
+  .done-row.cancelled{border-left-color:#b91c1c; background:#fef2f2;}
+  .cancel-notice-bar{border:1.5px solid #fca5a5; background:#fef2f2; border-radius:12px; padding:8px 11px; margin-bottom:8px;}
+  .cancel-notice-bar.hidden{display:none;}
+  .cnb-head{font-size:12.5px; font-weight:900; color:#991b1b; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .cnb-head small{font-size:10.5px; font-weight:700; color:#b91c1c;}
+  .cnb-list{display:flex; flex-direction:column; gap:4px; margin-top:5px;}
+  .cnb-item{font-size:12px; font-weight:800; color:#7f1d1d; background:#fff; border:1px solid #fecaca; border-radius:8px; padding:5px 8px; overflow-wrap:anywhere;}
 </style>
 </head>
 <body>
@@ -1283,6 +1314,7 @@
           <span class="sim" id="cloudBadgeTablet">⏳ 연결 중… · Supabase</span>
         </div>
         <div id="tableTotalBar" class="table-total-bar hidden" aria-live="polite"></div>
+        <div id="cancelNoticeBar" class="cancel-notice-bar hidden" aria-live="polite" data-cancel-notice="1"></div>
         <div class="tab-filter-bar" id="tabFilterBar">
           <div class="tf-chips" id="statusFilterChips" role="group" aria-label="주문 상태 필터"></div>
           <div class="tf-actions">
@@ -1416,6 +1448,10 @@ const HOLIDAY_PRESETS = [
   { key:'soldout', label:'재료 소진 마감', text:'오늘 준비한 치킨이 모두 소진되어 일찍 마감합니다. 찾아주셔서 감사합니다!' }
 ];
 const V5_DRINK_IDS = ['cola500','cola125','cider500','cider125','draft500','bottlebeer','soju'];
+/* [v7 #30] 고객 주문 취소 조건 — 기본: 접수 전 + 픽업 예상 시간 30분 전까지 */
+const CANCEL_MODES = ['pickup_before','new_only','off'];
+const CANCEL_CUTOFF_OPTIONS = [10,20,30,40,60];
+const CANCEL_DEFAULT_CUTOFF = 30;
 
 /* ═══════════════════════════════════════════════════════════════
    결제 계층 (추후 PG 연동용 분리 설계)
@@ -1742,6 +1778,8 @@ function defaultShopMeta(){
     v: 1,
     drinksSeeded: false,
     printTiming: 'after_accept',   // [v5 #21] after_accept(기본) | on_arrival
+    cancelMode: 'pickup_before',   // [v7 #30] pickup_before(기본) | new_only | off
+    cancelCutoffMin: 30,           // [v7 #30] 픽업 예상 시간 N분 전까지 (10/20/30/40/60)
     reserveRadiusKm: 20,           // [v5 #10] 매장 예약 GPS 허용 반경(km)
     reserveRemindMin: 60,          // [v5 #10] 도착 N분 전 태블릿 알림
     ownerPin: '0000',
@@ -1768,6 +1806,8 @@ function normalizeShopMeta(m){
   o.v = 1;
   o.drinksSeeded = !!m.drinksSeeded;
   o.printTiming = m.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept';
+  o.cancelMode = (m.cancelMode === 'new_only' || m.cancelMode === 'off') ? m.cancelMode : 'pickup_before';   // [v7 #30]
+  o.cancelCutoffMin = [10,20,30,40,60].includes(Number(m.cancelCutoffMin)) ? Number(m.cancelCutoffMin) : 30;   // [v7 #30]
   o.reserveRadiusKm = clampNum(m.reserveRadiusKm, 1, 100, 20);
   o.reserveRemindMin = Math.round(clampNum(m.reserveRemindMin, 5, 600, 60));
   o.ownerPin = /^\d{4}$/.test(String(m.ownerPin || '')) ? String(m.ownerPin) : '0000';
@@ -1883,10 +1923,145 @@ function deductStockForOrder(o){
   o.stockDeducted = true;
   return true;
 }
+/* ═══════════════════════════════════════════════════════════════
+   [v7 #30] 주문 취소 정책 · 재고 1회 복구 · 고객 취소 처리
+   - 기본: '접수 전(new)' 무조건 가능 + '접수 후(cooking)' 는 픽업 예상 시간 N분 전(기본 30분)까지
+   - ready(조리 완료) · 남은 시간 부족 · pickupAt 없음 → 불가(버튼 비활성 + 안내 문구만 · 전화 안내 없음)
+   - 취소 시 cancelled / cancelledAt / cancelledBy:'customer' 기록 + 재고 복구(1회만 · 멱등)
+   ═══════════════════════════════════════════════════════════════ */
+function cancelPolicy(){
+  const sm = state.shopMeta || {};
+  const mode = CANCEL_MODES.includes(sm.cancelMode) ? sm.cancelMode : 'pickup_before';
+  const cm = Number(sm.cancelCutoffMin);
+  const cutoffMin = CANCEL_CUTOFF_OPTIONS.includes(cm) ? cm : CANCEL_DEFAULT_CUTOFF;
+  return { mode, cutoffMin };
+}
+function cancelPolicySummary(pol){
+  pol = pol || cancelPolicy();
+  if(pol.mode === 'new_only') return '접수 전만 가능';
+  if(pol.mode === 'off') return '고객 앱 취소 비허용';
+  return `접수 전 + 픽업 ${pol.cutoffMin}분 전까지`;
+}
+function cancelUnavailableMessage(pol){
+  pol = pol || cancelPolicy();
+  if(pol.mode === 'off') return '앱에서는 주문을 취소할 수 없어요.';
+  if(pol.mode === 'new_only') return '취소 가능 시간이 지났어요. (접수 전까지)';
+  return `취소 가능 시간이 지났어요. (픽업 ${pol.cutoffMin}분 전까지)`;
+}
+function cancelOrderState(o, now){
+  const pol = cancelPolicy();
+  const ts = (now == null) ? Date.now() : now;
+  if(!o || !['new','cooking','ready'].includes(o.status)) return { active:false, allowed:false, reason:'', policy:pol };
+  if(pol.mode === 'off') return { active:true, allowed:false, reason: cancelUnavailableMessage(pol), policy:pol };
+  if(o.status === 'new') return { active:true, allowed:true, reason:'', policy:pol };
+  if(pol.mode === 'new_only') return { active:true, allowed:false, reason: cancelUnavailableMessage(pol), policy:pol };
+  if(o.status === 'ready') return { active:true, allowed:false, reason: cancelUnavailableMessage(pol), policy:pol };
+  // cooking + pickup_before: pickupAt 까지 남은 시간이 N분 이상이면 취소 가능
+  if(o.immediate || o.orderType === 'DINE_IN' || !o.pickupAt) return { active:true, allowed:false, reason: cancelUnavailableMessage(pol), policy:pol };
+  const remain = Number(o.pickupAt) - ts;
+  if(remain >= pol.cutoffMin * 60000) return { active:true, allowed:true, reason:'', policy:pol };
+  return { active:true, allowed:false, reason: cancelUnavailableMessage(pol), policy:pol };
+}
+function restoreStockForOrder(o){
+  // 이 주문으로 차감된 레시피 수량을 딱 1회만 되돌린다 (stockRestored 멱등 가드 — 다른 기기에서도 중복 복구 0)
+  if(!o || o.stockRestored || isReservationOrder(o)) return false;
+  if(!(o.stockDeducted || o.acceptedAt)) return false;   // 접수 전(new) 주문은 차감된 재고가 없다
+  const st = state.shopMeta.stock || [];
+  const inc = (id, n) => { const x = st.find(s => s.id === id); if(x) x.qty = Math.max(0, (Number(x.qty) || 0) + n); };
+  (o.items || []).forEach(it => {
+    const tg = stockLineTargets(it);
+    tg.forEach(id => inc(id, it.qty || 0));
+    const isDrink = tg.some(id => id === 'cola' || id === 'cider' || id === 'beer' || id === 'soju');
+    if(!isDrink && o.orderType !== 'DINE_IN') inc('box', it.qty || 0);
+  });
+  o.stockRestored = true;
+  return true;
+}
+function openCancelOrderModal(orderId){
+  const o = findOrder(orderId);
+  if(!o) return;
+  const st = cancelOrderState(o);
+  if(!st.allowed){ toast(st.reason || '지금은 취소할 수 없어요.'); renderAll(); return; }
+  ui.modal = { type:'cancelOrder', orderId: o.id };
+  renderModal();
+}
+function renderCancelOrderModal(){
+  const md = ui.modal;
+  const o = md ? findOrder(md.orderId) : null;
+  if(!o){ ui.modal = null; closeModalRoot(); return; }
+  const isHall = o.orderType === 'DINE_IN';
+  const itemsTxt = (o.items || []).map(it => `${it.name} × ${it.qty}`).slice(0, 3).join(', ') + ((o.items || []).length > 3 ? ' 외' : '');
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card cancel-modal" id="cancelOrderModal" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+      <div class="modal-head"><h3 id="cancelModalTitle">주문 취소</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="cancel-confirm-msg" id="cancelConfirmMsg">주문을 취소하시겠어요?</div>
+        <div class="cancel-confirm-info" id="cancelConfirmInfo">#${o.no} ${isHall ? `홀 · 테이블 ${esc(o.tableNumber)}번` : '포장'} · ${esc(itemsTxt)} · ${Number(o.total || 0).toLocaleString()}원</div>
+        <div class="cancel-confirm-sub">취소하면 되돌릴 수 없어요.</div>
+        <div class="ann-actions">
+          <button class="mm-cancel" id="cancelOrderCloseBtn" data-action="close-modal" type="button">닫기</button>
+          <button class="mm-save cancel-danger" id="cancelOrderYesBtn" data-action="cancel-order-confirm" data-order-id="${esc(o.id)}" type="button">주문 취소</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function cancelOrderByCustomer(orderId){
+  const o = findOrder(orderId);
+  if(!o) return false;
+  const st = cancelOrderState(o, Date.now());
+  if(!st.allowed){
+    ui.modal = null;
+    renderModal();
+    toast(st.reason || '지금은 취소할 수 없어요.');
+    renderAll();
+    return false;
+  }
+  const now = Date.now();
+  o.status = 'cancelled';
+  o.cancelledAt = now;
+  o.cancelledBy = 'customer';
+  const restored = restoreStockForOrder(o);
+  if(ui.openTimePanels) ui.openTimePanels.delete(o.id);
+  if(ui.expandedCards) ui.expandedCards.delete(o.id);
+  ui.modal = null;
+  pushState();
+  toast(`⛔ #${o.no} 주문을 취소했어요.${restored ? ' 사용 재고를 되돌렸어요.' : ''}`);
+  return true;
+}
+function handleCancelOrderEffects(order){
+  const ownerVisible = (ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt');
+  if(!ownerVisible || !order) return;
+  if(state.soundOn){
+    if(playDingDong()) ui.soundCount++;
+    toast(`⛔ 띵동! #${order.no} 고객이 주문을 취소했어요 · 재고 자동 복구`, 'sound');
+  } else {
+    toast(`⛔ #${order.no} 고객이 주문을 취소했어요 · 재고 자동 복구`);
+  }
+}
+function renderCancelNoticeBar(){
+  const el = document.getElementById('cancelNoticeBar');
+  if(!el) return;
+  const now = Date.now();
+  const list = state.orders.filter(o => !isReservationOrder(o) && o.status === 'cancelled' && sameDay(o.cancelledAt || o.createdAt, now))
+    .sort((a,b) => (b.cancelledAt || 0) - (a.cancelledAt || 0));
+  if(!list.length){
+    if(!el.classList.contains('hidden')) el.classList.add('hidden');
+    if(el.innerHTML) el.innerHTML = '';
+    return;
+  }
+  if(el.classList.contains('hidden')) el.classList.remove('hidden');
+  el.innerHTML = `<div class="cnb-head">⛔ 주문 취소 알림 <small>고객 앱에서 취소한 주문 · 매출·통계에서 제외</small></div>
+    <div class="cnb-list">${list.slice(0, 4).map(o => {
+      const isHall = o.orderType === 'DINE_IN';
+      const items = (o.items || []).map(it => `${it.name} × ${it.qty}`).join(' · ');
+      return `<div class="cnb-item" data-order-no="${o.no}" data-order-id="${esc(o.id)}">⛔ <b>#${o.no}</b> 취소됨 · ${isHall ? `홀 · 테이블 ${esc(o.tableNumber)}번` : esc(o.last4) + '님'} · ${esc(items)} · ${Number(o.total || 0).toLocaleString()}원 · ${fmtTime(o.cancelledAt)} 고객 취소${o.stockRestored ? ' · 재고 복구' : ''}</div>`;
+    }).join('')}</div>`;
+}
 function isMonthTs(ts, ref){ const a = new Date(ts), b = new Date(ref); return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth(); }
 function salesStats(now){
   const ts = (now == null) ? Date.now() : now;
-  const kitchen = state.orders.filter(o => !isReservationOrder(o) && o.status !== 'noshow');
+  const kitchen = state.orders.filter(o => !isReservationOrder(o) && o.status !== 'noshow' && o.status !== 'cancelled');   // [v7 #30] 취소 주문은 매출·인기 메뉴 통계에서 제외
   const today = kitchen.filter(o => sameDay(o.createdAt, ts));
   const month = kitchen.filter(o => isMonthTs(o.createdAt, ts));
   const sum = arr => arr.reduce((s,o) => s + (Number(o.total) || 0), 0);
@@ -3309,6 +3484,10 @@ function renderMyOrders(){
       } else if(o.status === 'noshow'){
         badge = '종료됨';
         status = `🚫 #${o.no} 주문이 종료되었어요`;
+      } else if(o.status === 'cancelled'){
+        badge = '주문 취소됨';   // [v7 #30]
+        status = `🚫 #${o.no} 주문이 취소되었어요`;
+        sub = `${fmtTime(o.cancelledAt)} 취소 완료${o.cancelledBy === 'customer' ? ' · 고객 취소' : ''}`;
       } else {
         badge = '서빙 완료';
         status = `🙏 #${o.no} 서빙 완료 · 맛있게 드세요!`;
@@ -3334,15 +3513,29 @@ function renderMyOrders(){
     } else if(o.status === 'noshow'){
       badge = '노쇼 기록됨';
       status = `🚫 #${o.no} 픽업되지 않았어요 (노쇼 처리)`;
+    } else if(o.status === 'cancelled'){
+      badge = '주문 취소됨';   // [v7 #30]
+      status = `🚫 #${o.no} 주문이 취소되었어요`;
+      sub = `${fmtTime(o.cancelledAt)} 취소 완료${o.cancelledBy === 'customer' ? ' · 고객 취소' : ''}`;
     } else {
       badge = '수령 완료';
       status = `🙏 #${o.no} 수령 완료 · 맛있게 드세요!`;
+    }
+    // [v7 #30] 진행 중 주문(new/cooking/ready)에 [주문 취소] 버튼 항상 표시 — 가능하면 활성, 아니면 disabled + 안내 문구만
+    let cancelRow = '';
+    if(!isReservationOrder(o) && ['new','cooking','ready'].includes(o.status)){
+      const cs = cancelOrderState(o);
+      cancelRow = `<div class="mo-cancel-row" data-cancel-row="1" data-cancel-allowed="${cs.allowed ? '1' : '0'}" data-cancel-mode="${esc(cs.policy.mode)}" data-cancel-cutoff="${cs.policy.cutoffMin}">
+        <button class="mo-cancel-btn" id="cancelOrderBtn-${esc(o.id)}" data-action="open-cancel-order" data-order-id="${esc(o.id)}" type="button"${cs.allowed ? '' : ' disabled aria-disabled="true"'}>주문 취소</button>
+        ${cs.allowed ? '' : `<div class="mo-cancel-note" data-cancel-note="1">${esc(cs.reason)}</div>`}
+      </div>`;
     }
     return `<div class="my-order status-${o.status}${isHall ? ' hall' : ''}" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}" id="myOrder-${esc(o.id)}">
       <div class="mo-head"><span class="mo-no">#${o.no} ${isHall ? `홀 · 테이블 ${o.tableNumber}번` : '포장'}</span><span class="mo-badge">${badge}</span></div>
       <div class="mo-items">${items}</div>
       <div class="mo-status">${status}</div>
       ${sub ? `<div class="mo-sub">${sub}</div>` : ''}
+      ${cancelRow}
       ${isBulkOrder(o) ? '<div class="mo-bulk">🚨 대량 주문은 매장 확인 후 조리됩니다</div>' : ''}
     </div>`;
   }).join('');
@@ -3674,12 +3867,15 @@ function renderTablet(){
   const today = Date.now();
   const kitchenOrders = state.orders.filter(o => !isReservationOrder(o)); // [v5] 매장 예약·대량 주문은 주방 접수판에서 분리
   const tOrders = kitchenOrders.filter(o => sameDay(o.createdAt, today));
-  const todayTotal = tOrders.filter(o => o.status !== 'noshow').reduce((s,o) => s + (o.total || 0), 0);
+  const tCancelled = tOrders.filter(o => o.status === 'cancelled');   // [v7 #30] 고객 취소 주문
+  const tValidOrders = tOrders.filter(o => o.status !== 'noshow' && o.status !== 'cancelled');   // [v7 #30] 취소·노쇼는 매출·건수에서 제외
+  const todayTotal = tValidOrders.reduce((s,o) => s + (o.total || 0), 0);
   const activeCount = kitchenOrders.filter(o => ['new','cooking','ready'].includes(o.status)).length;
-  document.getElementById('statCount').textContent = tOrders.length;
+  document.getElementById('statCount').textContent = tValidOrders.length;
   document.getElementById('statSales').textContent = todayTotal.toLocaleString() + '원';
   document.getElementById('statActive').textContent = activeCount;
   renderTableTotalBar();   // #7 🪑 테이블별 합계 요약 바 (미결제 홀 주문이 있을 때만 노출)
+  renderCancelNoticeBar();   // [v7 #30] 고객 취소 주문 배너 (취소됨 배지 · 재고 복구 · 매출 제외)
 
   const colNew = kitchenOrders.filter(o => o.status === 'new').sort((a,b) => b.createdAt - a.createdAt);
   const colCook = kitchenOrders.filter(o => o.status === 'cooking').sort((a,b) => (a.acceptedAt || 0) - (b.acceptedAt || 0));
@@ -3699,7 +3895,8 @@ function renderTablet(){
 
   const picked = kitchenOrders.filter(o => o.status === 'picked').sort((a,b) => (b.pickedAt || 0) - (a.pickedAt || 0));
   const noshowOrders = kitchenOrders.filter(o => o.status === 'noshow').sort((a,b) => (b.noshowAt || 0) - (a.noshowAt || 0));
-  const finished = picked.concat(noshowOrders).sort((a,b) => ((b.pickedAt || b.noshowAt || 0) - (a.pickedAt || a.noshowAt || 0)));
+  const cancelledOrders = kitchenOrders.filter(o => o.status === 'cancelled').sort((a,b) => (b.cancelledAt || 0) - (a.cancelledAt || 0));   // [v7 #30]
+  const finished = picked.concat(noshowOrders, cancelledOrders).sort((a,b) => ((b.pickedAt || b.noshowAt || b.cancelledAt || 0) - (a.pickedAt || a.noshowAt || a.cancelledAt || 0)));
   // [4] 상태 필터 칩 (전체 | 미접수 | 조리중 | 픽업대기 | 완료) + 완료 목록
   const tFilter = ui.tabletFilter || 'all';
   const filterChips = [
@@ -3719,10 +3916,15 @@ function renderTablet(){
     doneBody.innerHTML = finished.length ? finished.slice(0, 40).map(o => {
       const isHallDone = o.orderType === 'DINE_IN';
       const isNs = o.status === 'noshow';
-      return `<div class="done-row ${isNs ? 'noshow' : 'picked'}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHallDone ? 'DINE_IN' : 'TAKEOUT'}">
+      const isCancel = o.status === 'cancelled';   // [v7 #30] 고객 취소 주문 — 완료 목록에 취소됨 배지로 보관
+      const rowCls = isNs ? 'noshow' : (isCancel ? 'cancelled' : 'picked');
+      const metaTxt = isNs ? '🚫 ' + fmtTime(o.noshowAt) + ' 노쇼'
+        : (isCancel ? `⛔ ${fmtTime(o.cancelledAt)} 고객 취소${o.stockRestored ? ' · 재고 복구' : ''}`
+          : (isHallDone ? '🍽 ' : '✅ ') + fmtTime(o.pickedAt) + (isHallDone ? ' 서빙 완료' : ' 수령 완료'));
+      return `<div class="done-row ${rowCls}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHallDone ? 'DINE_IN' : 'TAKEOUT'}">
         <span class="done-who">${stageBadgeHTML(o)} <b>#${o.no}</b> ${isHallDone ? `홀 · 테이블 ${esc(o.tableNumber)}번` : esc(o.last4) + '님'}</span>
         <span class="done-items">${esc((o.items[0] ? o.items[0].name + ' × ' + o.items[0].qty : '') + (o.items.length > 1 ? ` 외 ${o.items.length - 1}건` : ''))}</span>
-        <span class="done-meta">${o.total.toLocaleString()}원 · ${isNs ? '🚫 ' + fmtTime(o.noshowAt) + ' 노쇼' : (isHallDone ? '🍽 ' : '✅ ') + fmtTime(o.pickedAt) + (isHallDone ? ' 서빙 완료' : ' 수령 완료')}</span>
+        <span class="done-meta">${o.total.toLocaleString()}원 · ${metaTxt}</span>
       </div>`;
     }).join('') : '<div class="empty-col">완료된 주문이 없어요</div>';
   }
@@ -3731,17 +3933,18 @@ function renderTablet(){
   pd.classList.toggle('hidden', finished.length === 0);
   if(finished.length){
     pd.open = !!ui.pickedOpen;
-    pd.querySelector('summary').textContent = noshowOrders.length
-      ? `수령 완료 ${picked.length}건 · 노쇼 ${noshowOrders.length}건 보기`
-      : `수령 완료 ${picked.length}건 보기`;
+    const finParts = [`수령 완료 ${picked.length}건`];   // [v7 #30] 취소 건수도 함께 표시
+    if(noshowOrders.length) finParts.push(`노쇼 ${noshowOrders.length}건`);
+    if(cancelledOrders.length) finParts.push(`취소 ${cancelledOrders.length}건`);
+    pd.querySelector('summary').textContent = finParts.join(' · ') + ' 보기';
     document.getElementById('pickedBody').innerHTML = finished.slice(0,12).map(o =>
       o.status === 'noshow'
         ? `<div class="picked-row" data-order-no="${o.no}" data-status="noshow"><span>#${o.no} · ${esc(o.last4)}님 · ${o.total.toLocaleString()}원${o.immediate ? ' · ⚡즉시' : ''}</span><span style="color:#b91c1c">🚫 ${fmtTime(o.noshowAt)} 노쇼</span></div>`
         : `<div class="picked-row" data-order-no="${o.no}" data-status="picked" data-order-type="${o.orderType === 'DINE_IN' ? 'DINE_IN' : 'TAKEOUT'}"><span>#${o.no} · ${o.orderType === 'DINE_IN' ? `테이블 ${entSafe(o.tableNumber)}번` : esc(o.last4) + '님'} · ${o.total.toLocaleString()}원${o.immediate ? ' · ⚡즉시' : ''}</span><span>${fmtTime(o.pickedAt)} ${o.orderType === 'DINE_IN' ? '서빙 완료' : '수령 완료'}</span></div>`
     ).join('');
   }
-  const hallToday = tOrders.filter(o => o.orderType === 'DINE_IN').length;
-  document.getElementById('footStats').textContent = `오늘 주문 ${tOrders.length}건 (포장 ${tOrders.length - hallToday} · 홀 ${hallToday}) · 매출 합계 ${todayTotal.toLocaleString()}원 · 진행 중 ${activeCount}건`;
+  const hallToday = tValidOrders.filter(o => o.orderType === 'DINE_IN').length;
+  document.getElementById('footStats').textContent = `오늘 주문 ${tValidOrders.length}건 (포장 ${tValidOrders.length - hallToday} · 홀 ${hallToday}) · 매출 합계 ${todayTotal.toLocaleString()}원 · 진행 중 ${activeCount}건${tCancelled.length ? ` · 취소 ${tCancelled.length}건` : ''}`;
 }
 function timePanelHTML(o, ctx){
   const cur = ctx === 'new' ? effectiveMinutes(o) : o.pickupMinutes;
@@ -3790,6 +3993,7 @@ function stageBadgeHTML(o){
   if(o.status === 'ready') return `<span class="stage-badge stage-ready" data-stage="ready">🟢 ${isHall ? '서빙 대기' : '픽업 대기'}</span>`;
   if(o.status === 'picked') return `<span class="stage-badge stage-picked" data-stage="picked">⚪ ${isHall ? '서빙 완료' : '수령 완료'}</span>`;
   if(o.status === 'noshow') return '<span class="stage-badge stage-noshow" data-stage="noshow">🍷 노쇼</span>';
+  if(o.status === 'cancelled') return '<span class="stage-badge stage-cancelled" data-stage="cancelled">⛔ 취소됨</span>';   // [v7 #30]
   return '';
 }
 /* [3] 접힌 1줄 요약 카드 — 오른쪽 핵심 액션 버튼은 펴지 않고도 바로 작동 */
@@ -3951,7 +4155,8 @@ function receiptHTML(order, kind, flash, withId){
   const statusLine = order.status === 'ready'
     ? `<div class="r-statusline">${isHall ? '✅ 조리 완료 · 서빙 대기' : '✅ 조리 완료 · 픽업 대기'}</div>`
     : (order.status === 'picked' ? `<div class="r-statusline">${isHall ? '서빙 완료' : '수령 완료'} ${fmtTime(order.pickedAt)}</div>`
-      : (order.status === 'noshow' ? `<div class="r-statusline" style="color:#b91c1c">🚫 노쇼 처리됨 ${fmtTime(order.noshowAt)}</div>` : ''));
+      : (order.status === 'noshow' ? `<div class="r-statusline" style="color:#b91c1c">🚫 노쇼 처리됨 ${fmtTime(order.noshowAt)}</div>`
+        : (order.status === 'cancelled' ? `<div class="r-statusline" style="color:#b91c1c">⛔ 고객 취소 ${fmtTime(order.cancelledAt)}</div>` : '')));
   const subText = kind === 'reprint' ? '재인쇄' : '자동출력';
   const topBlock = isHall
     ? `<div class="r-hall-box" data-hall-box="1"><div class="hb-main">[홀 · 테이블 ${esc(order.tableNumber)}번]</div><div class="hb-sub">🪑 테이블로 서빙</div><div class="hb-no">주문 #${order.no}</div></div>`
@@ -3975,6 +4180,7 @@ function receiptHTML(order, kind, flash, withId){
     <div class="r-dash"></div>
     <div class="r-total"><span>합계</span><span>${order.total.toLocaleString()}원</span></div>
     <div class="r-pay ${paymentClass(pay)}">결제: ${esc(paymentLabel(pay))}</div>
+    <div class="r-pay-check" data-pay-check="1" aria-label="결제 확인 (○ 결제 / ○ 미결제 · 펜으로 동그라미)"><span class="r-pay-opt"><span class="r-pay-circ">○</span> 결제</span>    <span class="r-pay-opt"><span class="r-pay-circ">○</span> 미결제</span></div>
     ${statusLine}
     <div class="r-shop">${esc(state.store.name)} · ${esc(state.store.phone)}<br>${esc(state.store.address)}<br>${esc(state.store.landmark)}</div>
     <div class="r-foot">${footLine}<br>수수료 0원 · 매장 직주문</div>
@@ -4054,6 +4260,7 @@ function renderModal(){
   else if(t === 'announce') renderAnnounceModal();
   else if(t === 'quick') renderQuickModal();
   else if(t === 'receipt') renderReceiptModal();
+  else if(t === 'cancelOrder') renderCancelOrderModal();   // [v7 #30] 주문 취소 확인 모달 (앱 안 모달 · 네이티브 confirm/alert 미사용)
   else if(t === 'origins') renderOriginsModal();
   else if(t === 'shop') renderShopModal();
   else if(t === 'tableTotal') renderTableTotalModal();
@@ -4961,7 +5168,8 @@ function openNoticeHolidayModal(){
     singleDates: h.singleDates.slice(), rangeStart: h.rangeStart, rangeEnd: h.rangeEnd, message: h.message || '',
     annOn: !!a.on, annText: a.text || '',
     resRadiusKm: state.shopMeta.reserveRadiusKm, resRemindMin: state.shopMeta.reserveRemindMin,
-    printTiming: (state.shopMeta.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept'), error:'' };
+    printTiming: (state.shopMeta.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept'),
+    cancelMode: cancelPolicy().mode, cancelCutoffMin: cancelPolicy().cutoffMin, error:'' };   // [v7 #30]
   renderModal();
 }
 function renderNoticeHolidayModal(){
@@ -5022,6 +5230,17 @@ function renderNoticeHolidayModal(){
             <button class="${md.printTiming === 'on_arrival' ? 'on' : ''}" data-action="nh-print-timing" data-timing="on_arrival" type="button">2. 주문 도착 즉시 인쇄<br><small>새 주문 도착하자마자 인쇄</small></button>
           </div>
         </div>
+        <div class="nh-sec" id="nhCancelSection" data-cancel-settings="1"><h4>⛔ 주문 취소 조건 설정</h4>
+          <div class="nh-2btn" id="nhCancelModeRow">
+            <button class="${md.cancelMode === 'pickup_before' ? 'on' : ''}" data-action="nh-cancel-mode" data-mode="pickup_before" type="button" aria-pressed="${md.cancelMode === 'pickup_before' ? 'true' : 'false'}">1. 접수 전 + 픽업 예상 시간 N분 전까지<br><small>기본값 · 접수 후에도 픽업 N분 전이면 취소 가능</small></button>
+            <button class="${md.cancelMode === 'new_only' ? 'on' : ''}" data-action="nh-cancel-mode" data-mode="new_only" type="button" aria-pressed="${md.cancelMode === 'new_only' ? 'true' : 'false'}">2. 접수 전만 가능<br><small>사장님이 접수하면 취소 불가</small></button>
+            <button class="${md.cancelMode === 'off' ? 'on' : ''}" data-action="nh-cancel-mode" data-mode="off" type="button" aria-pressed="${md.cancelMode === 'off' ? 'true' : 'false'}">3. 고객 앱 취소 비허용<br><small>고객 화면 취소 버튼 비활성</small></button>
+          </div>
+          <div class="wc-btns" id="nhCancelCutoffRow" style="margin-top:8px">
+            ${CANCEL_CUTOFF_OPTIONS.map(m => `<button class="wc-chip ${Number(md.cancelCutoffMin) === m ? 'on' : ''}" data-action="nh-cancel-cutoff" data-min="${m}" type="button" aria-pressed="${Number(md.cancelCutoffMin) === m ? 'true' : 'false'}">${m}분 전</button>`).join('')}
+          </div>
+          <div class="sh-hint">현재 설정: <b id="nhCancelSummary">${esc(cancelPolicySummary({ mode: md.cancelMode, cutoffMin: Number(md.cancelCutoffMin) }))}</b> · 기본: 접수 전 + 픽업 예상 시간 30분 전까지<br>취소 불가일 때 고객 화면에는 버튼 비활성 + 안내 문구만 표시됩니다.</div>
+        </div>
         ${md.error ? `<div class="rv-err" id="nhError">${esc(md.error)}</div>` : ''}
         <div class="ann-actions">
           <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
@@ -5048,6 +5267,8 @@ function saveNoticeHoliday(){
   state.store.holiday = normalizeHoliday({ singleDates: md.singleDates, rangeStart: md.rangeStart, rangeEnd: md.rangeEnd, message: md.message });
   state.announcement = { on: !!md.annOn, text: annText, updatedAt: Date.now() };
   state.shopMeta.printTiming = md.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept';
+  state.shopMeta.cancelMode = CANCEL_MODES.includes(md.cancelMode) ? md.cancelMode : 'pickup_before';   // [v7 #30]
+  state.shopMeta.cancelCutoffMin = CANCEL_CUTOFF_OPTIONS.includes(Number(md.cancelCutoffMin)) ? Number(md.cancelCutoffMin) : CANCEL_DEFAULT_CUTOFF;
   ui.modal = null;
   ui.holidayAcked = false;
   pushState();
@@ -5249,10 +5470,12 @@ function renderOriginsModal(){
 function openShopConfig(){
   const s = state.store;
   const hr = normalizeHours(s.hours);
+  const cp = cancelPolicy();   // [v7 #30] 취소 조건 설정
   ui.modal = { type:'shop', error:'', draft: {
     mode: hr.mode, openTime: hr.openTime, closeTime: hr.closeTime, closedDays: hr.closedDays.slice(),
     phone: s.phone, address: s.address, landmark: s.landmark, placeUrl: s.placeUrl, pickupNote: s.pickupNote || '',
     gpsLat: s.gpsLat, gpsLng: s.gpsLng, gpsRadiusM: s.gpsRadiusM, tableCount: s.tableCount,
+    cancelMode: cp.mode, cancelCutoffMin: cp.cutoffMin,
     origins: (s.origins || []).map(o => ({ items:o.items || '', origin:o.origin || '' }))
   } };
   renderModal();
@@ -5316,6 +5539,18 @@ function renderShopModal(){
           <button class="mm-btn" data-action="sh-origin-add" type="button">＋ 원산지 행 추가</button>
           <div class="sh-hint">공개 정보 기준입니다. 실제와 다르면 여기서 고쳐 주세요.</div>
         </div>
+        <div class="sh-section" id="shCancelSection" data-cancel-settings="1">
+          <h4>⛔ 주문 취소 조건 설정</h4>
+          <div class="sh-mode-row" id="shCancelModeRow">
+            <button class="sh-mode ${d.cancelMode === 'pickup_before' ? 'on' : ''}" data-action="sh-cancel-mode" data-mode="pickup_before" type="button" aria-pressed="${d.cancelMode === 'pickup_before' ? 'true' : 'false'}">1. 접수 전 + 픽업 예상 시간 N분 전까지</button>
+            <button class="sh-mode ${d.cancelMode === 'new_only' ? 'on' : ''}" data-action="sh-cancel-mode" data-mode="new_only" type="button" aria-pressed="${d.cancelMode === 'new_only' ? 'true' : 'false'}">2. 접수 전만 가능</button>
+            <button class="sh-mode ${d.cancelMode === 'off' ? 'on' : ''}" data-action="sh-cancel-mode" data-mode="off" type="button" aria-pressed="${d.cancelMode === 'off' ? 'true' : 'false'}">3. 고객 앱 취소 비허용</button>
+          </div>
+          <div class="wc-btns" id="shCancelCutoffRow" style="margin-top:2px">
+            ${CANCEL_CUTOFF_OPTIONS.map(m => `<button class="wc-chip ${Number(d.cancelCutoffMin) === m ? 'on' : ''}" data-action="sh-cancel-cutoff" data-min="${m}" type="button" aria-pressed="${Number(d.cancelCutoffMin) === m ? 'true' : 'false'}">${m}분 전</button>`).join('')}
+          </div>
+          <div class="sh-hint">고객 앱 [주문 취소] 버튼 기준 · 현재: <b id="shCancelSummary">${esc(cancelPolicySummary({ mode: d.cancelMode, cutoffMin: Number(d.cancelCutoffMin) }))}</b><br>기본: 접수 전 + 픽업 예상 시간 30분 전까지 · 조리 완료(픽업 대기)는 취소 불가</div>
+        </div>
         ${md.error ? `<div class="mm-error" id="shError">${esc(md.error)}</div>` : ''}
         <div class="ann-actions">
           <button class="mm-btn" data-action="demo-clear-orders" type="button" style="margin-right:auto;font-size:11px;opacity:.8">🧹 테스트 주문 비우기 (시연용)</button>
@@ -5359,6 +5594,8 @@ function saveShopConfig(){
   state.store.gpsLat = gpsLat;
   state.store.gpsLng = gpsLng;
   state.store.origins = origins;
+  state.shopMeta.cancelMode = CANCEL_MODES.includes(d.cancelMode) ? d.cancelMode : 'pickup_before';   // [v7 #30]
+  state.shopMeta.cancelCutoffMin = CANCEL_CUTOFF_OPTIONS.includes(Number(d.cancelCutoffMin)) ? Number(d.cancelCutoffMin) : CANCEL_DEFAULT_CUTOFF;
   ui.modal = null;
   pushState();
   renderModal();
@@ -5816,8 +6053,8 @@ const SB_POLL_MS = 2500;            // 2.5초 스마트 폴링
 const SB_TIMEOUT_MS = 8000;         // 요청 타임아웃(모바일 회선 대비)
 const SB_ORDERS_WINDOW_MS = 24 * 60 * 60 * 1000; // 최근 24시간 주문만 동기화
 
-const DB_TO_LOCAL_STATUS = { NEW:'new', ACCEPTED:'cooking', COOKING:'cooking', READY:'ready', COMPLETED:'picked', NOSHOW:'noshow', CANCELLED:'noshow' };
-const LOCAL_TO_DB_STATUS = { new:'NEW', cooking:'ACCEPTED', ready:'READY', picked:'COMPLETED', noshow:'NOSHOW' };
+const DB_TO_LOCAL_STATUS = { NEW:'new', ACCEPTED:'cooking', COOKING:'cooking', READY:'ready', COMPLETED:'picked', NOSHOW:'noshow', CANCELLED:'cancelled' };   // [v7 #30] 고객 취소 전용 상태
+const LOCAL_TO_DB_STATUS = { new:'NEW', cooking:'ACCEPTED', ready:'READY', picked:'COMPLETED', noshow:'NOSHOW', cancelled:'CANCELLED' };
 const DB_TO_LOCAL_MODE = { AUTO:'auto', FORCE_OPEN:'open', FORCE_CLOSED:'closed' };
 const LOCAL_TO_DB_MODE = { auto:'AUTO', open:'FORCE_OPEN', closed:'FORCE_CLOSED' };
 
@@ -6054,7 +6291,8 @@ function dbMs(v){ if(!v) return null; const t = (typeof v === 'number') ? v : Da
 function msIso(v){ if(!v) return null; const t = (typeof v === 'number') ? v : Date.parse(v); return Number.isFinite(t) ? new Date(t).toISOString() : null; }
 
 function orderToRow(o){
-  const tl = { acceptedAt: msIso(o.acceptedAt), readyAt: msIso(o.readyAt), pickedAt: msIso(o.pickedAt), noshowAt: msIso(o.noshowAt), cookStartedAt: msIso(o.cookStartedAt), stockDeducted: !!o.stockDeducted };
+  const tl = { acceptedAt: msIso(o.acceptedAt), readyAt: msIso(o.readyAt), pickedAt: msIso(o.pickedAt), noshowAt: msIso(o.noshowAt), cookStartedAt: msIso(o.cookStartedAt), stockDeducted: !!o.stockDeducted,
+    cancelledAt: msIso(o.cancelledAt), cancelledBy: o.cancelledBy || null, stockRestored: !!o.stockRestored };   // [v7 #30] 취소 시각·취소 주체·재고 1회 복구 멱등 플래그
   const pay = normPayment(o.payment, o.total);
   return {
     id: String(o.id),
@@ -6114,6 +6352,9 @@ function orderFromRow(row, prev){
     readyAt: (status === 'ready' || status === 'picked') ? tlAt('readyAt', updatedAt) : (dbMs(tl.readyAt) || null),
     pickedAt: (status === 'picked') ? tlAt('pickedAt', updatedAt) : (dbMs(tl.pickedAt) || null),
     noshowAt: (status === 'noshow') ? tlAt('noshowAt', updatedAt) : (dbMs(tl.noshowAt) || null),
+    cancelledAt: (status === 'cancelled') ? tlAt('cancelledAt', updatedAt) : (dbMs(tl.cancelledAt) || null),   // [v7 #30]
+    cancelledBy: tl.cancelledBy ? String(tl.cancelledBy) : ((status === 'cancelled') ? 'customer' : null),
+    stockRestored: !!tl.stockRestored,   // [v7 #30] 재고 복구 멱등 플래그 (다른 기기 중복 복구 방지)
     pickupMinutes: waitMin,
     pickupAt,
     pendingMinutes: (prev && status === 'new' && prev.pendingMinutes != null) ? prev.pendingMinutes : null,
@@ -6129,6 +6370,7 @@ function mergeRemoteOrders(rows, initial){
   state.orders.forEach(o => byId.set(o.id, o));
   let changed = false;
   const fresh = [];
+  const cancelledFresh = [];   // [v7 #30] 다른 기기(고객)에서 취소된 주문 → 사장님 태블릿 알림
   for(const row of (rows || [])){
     if(!row || !row.id) continue;
     const id = String(row.id);
@@ -6153,10 +6395,12 @@ function mergeRemoteOrders(rows, initial){
       } else if(known != null){
         if(remoteSig !== known && localSig === known){
           // 다른 기기에서 바뀐 상태 → 이 기기 반영 (접수 팝업·시간 변경 재팝업 자동 노출)
+          const prevStatus = prev.status;
           Object.assign(prev, mapped);
           cloud.orderSigs[id] = remoteSig;
           changed = true;
           if(mapped.status === 'new' && ownerScreenVisible() && !fresh.some(x => x.id === id)) fresh.push(prev);
+          if(prevStatus !== 'cancelled' && mapped.status === 'cancelled' && ownerScreenVisible() && !cancelledFresh.some(x => x.id === id)) cancelledFresh.push(prev);   // [v7 #30]
         }
       }
       // known == null: 이 기기에서 방금 만든 주문이 아직 INSERT 되기 전 → 건드리지 않는다
@@ -6181,7 +6425,7 @@ function mergeRemoteOrders(rows, initial){
   if(cloud.maxOrderNo > 0){
     state.nextOrderNo = Math.max(Number(state.nextOrderNo) || 101, cloud.maxOrderNo + 1);
   }
-  return { changed, fresh };
+  return { changed, fresh, cancelledFresh };
 }
 
 /* ── 가게 설정 (mackan_store_settings · id='main') ── */
@@ -6477,6 +6721,9 @@ async function cloudPollOnce(){
       res.fresh.forEach(o => handleNewOrderEffects(o));
       renderPhonePopup();
     }
+    if(res.cancelledFresh && res.cancelledFresh.length){   // [v7 #30] 고객 취소 → 태블릿 띵동 알림
+      res.cancelledFresh.forEach(o => handleCancelOrderEffects(o));
+    }
     await cloudPushNow();   // 밀린 로컬 변경 재시도 포함
     if(!ui.modal) checkReservationReminders();   // [v5 #10] 도착 N분 전 예약 확인 팝업
   }catch(err){
@@ -6541,6 +6788,8 @@ function handleClick(e){
     case 'sh-origin-add': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.origins.push({ items:'', origin:'' }); renderModal(); } break;
     case 'sh-origin-del': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.origins.splice(Number(el.dataset.idx), 1); renderModal(); } break;
     case 'sh-save': saveShopConfig(); break;
+    case 'sh-cancel-mode': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.cancelMode = CANCEL_MODES.includes(el.dataset.mode) ? el.dataset.mode : 'pickup_before'; ui.modal.error = ''; renderModal(); } break;
+    case 'sh-cancel-cutoff': if(ui.modal && ui.modal.type === 'shop'){ const m = Number(el.dataset.min); if(CANCEL_CUTOFF_OPTIONS.includes(m)) ui.modal.draft.cancelCutoffMin = m; ui.modal.error = ''; renderModal(); } break;
     case 'demo-clear-orders': demoClearOrders(); break;
     case 'photo-on': setPhotoPopup(true); break;
     case 'photo-off': setPhotoPopup(false); break;
@@ -6556,6 +6805,8 @@ function handleClick(e){
     case 'cart-inc': cartAdjust(el.dataset.key, 1); break;
     case 'cart-del': cartRemove(el.dataset.key); break;
     case 'submit-order': submitOrder(); break;
+    case 'open-cancel-order': openCancelOrderModal(orderId); break;
+    case 'cancel-order-confirm': cancelOrderByCustomer(orderId); break;
     case 'popup-accept-close': closeAcceptPopup(orderId); break;
     case 'popup-notice-close': closeNoticePopup(); break;
     case 'switch-order-type':
@@ -6743,6 +6994,8 @@ function handleClick(e){
     case 'nh-preset': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.message = el.dataset.text; ui.modal.error = ''; renderModal(); } break;
     case 'nh-ann-toggle': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.annOn = !ui.modal.annOn; renderModal(); } break;
     case 'nh-print-timing': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.printTiming = el.dataset.timing === 'on_arrival' ? 'on_arrival' : 'after_accept'; renderModal(); } break;
+    case 'nh-cancel-mode': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.cancelMode = CANCEL_MODES.includes(el.dataset.mode) ? el.dataset.mode : 'pickup_before'; renderModal(); } break;
+    case 'nh-cancel-cutoff': if(ui.modal && ui.modal.type === 'noticeHoliday'){ const m = Number(el.dataset.min); if(CANCEL_CUTOFF_OPTIONS.includes(m)) ui.modal.cancelCutoffMin = m; renderModal(); } break;
     case 'nh-save': saveNoticeHoliday(); break;
     case 'open-today-setup': ui.modal = { type:'todaySetup', error:'' }; renderModal(); break;
     case 'setup-wait': if(isValidPickup(Number(el.dataset.wait))){ state.waitMinutes = Number(el.dataset.wait); pushState(); renderModal(); toast(`⏱ 기본 대기 시간을 ${el.dataset.wait}분으로 설정했어요.`); } break;
@@ -7070,6 +7323,9 @@ window.__chickenTest = {
   holidayStatus: (ts) => deepClone(holidayStatusAt(ts)),
   nextOpen: (ts) => computeNextOpen(ts),
   printTiming: () => state.shopMeta.printTiming,
+  cancelPolicy: () => deepClone(cancelPolicy()),
+  cancelState: (orderId) => deepClone(cancelOrderState(findOrder(orderId), Date.now())),
+  cancelOrder: (orderId) => cancelOrderByCustomer(orderId),
   stockLow: () => deepClone(stockLowItems()),
   autoPrintCount: () => ui.autoPrintCount || 0,
   backInfo: () => ({ armed: ui.backArmed, exitArmAt: ui.exitArmAt, exitAllowed: ui.backExitAllowed, overlay: topOverlayKind() }),
