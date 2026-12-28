@@ -967,6 +967,52 @@
   .sms-demo-note{font-size:12px; font-weight:800; color:#92400e; background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:8px 10px; margin:8px 0 10px; line-height:1.45;}
   .sms-code-label{display:block; font-size:12px; font-weight:900; color:#334155; margin-bottom:4px;}
   .sms-code-input{width:100%; border:1.5px solid #cbd5e1; border-radius:10px; padding:11px 12px; font-size:20px; font-weight:900; letter-spacing:6px; text-align:center;}
+  /* ══ [v10 #36] 치킨 포장 할인 (포장 메뉴 안내 띠 · 배지 · 취소선 → 할인가 · 장바구니 할인 줄) ══ */
+  .takeout-discount-banner{background:#fff7ed; color:#c2410c; border:2px solid #fdba74; border-radius:12px; padding:9px 11px; font-size:13.5px; font-weight:900; text-align:center; margin:0 0 8px; letter-spacing:-.01em;}
+  .takeout-discount-banner.hidden{display:none;}
+  .menu-flags{position:absolute; top:6px; left:6px; display:flex; flex-direction:column; align-items:flex-start; gap:3px; z-index:2;}
+  .menu-flags .menu-badge{position:static;}
+  .takeout-disc-badge{display:inline-block; background:#ea580c; color:#fff; font-size:10px; font-weight:900; padding:2px 6px; border-radius:6px; white-space:nowrap; box-shadow:0 1px 4px rgba(234,88,12,.35);}
+  .fr-disc-badge{display:inline-block; background:#ea580c; color:#fff; font-size:9.5px; font-weight:900; padding:1px 5px; border-radius:5px; white-space:nowrap;}
+  .menu-price-orig, .md-price-orig, .reorder-total s{font-size:11px; font-weight:700; color:#94a3b8; text-decoration:line-through; margin-right:3px;}
+  .menu-price-sale{font-size:17px; font-weight:900; color:#ea580c; letter-spacing:-.01em;}
+  .md-price-sale{font-size:20px; font-weight:900; color:#ea580c;}
+  .md-disc-note{margin:6px 0 0; font-size:11.5px; font-weight:900; color:#c2410c; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:6px 9px; text-align:center;}
+  .cart-breakdown{border-top:1px dashed #e2e8f0; margin-top:8px; padding-top:6px; display:flex; flex-direction:column; gap:3px;}
+  .cart-breakdown.hidden{display:none;}
+  .cb-row{display:flex; justify-content:space-between; align-items:center; font-size:12px; font-weight:800; color:#475569;}
+  .cb-row.cb-discount{color:#c2410c; font-weight:900;}
+  .mo-discount{margin-top:5px; font-size:11px; font-weight:900; color:#c2410c; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:5px 8px; line-height:1.35; overflow-wrap:anywhere;}
+  .co-discount{display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:6px; padding:5px 8px; border-radius:8px; background:#fff7ed; border:1px solid #fdba74; color:#9a3412; font-size:11.5px; font-weight:900;}
+  .co-sum-disc{display:inline-block; background:#ffedd5; color:#c2410c; border:1px solid #fdba74; border-radius:6px; padding:1px 6px; font-size:10.5px; font-weight:900; white-space:nowrap;}
+  .r-discount-wrap .r-row{font-weight:900;}
+  .r-row.r-discount-row{color:#9a3412;}
+  /* ══ [v10 #37] 메뉴별 고객 화면 노출 / 비노출(숨김) 토글 ══ */
+  .mm-row.mm-hidden-row{background:#f8fafc; opacity:.82;}
+  .mm-row.mm-hidden-row .mm-name{color:#94a3b8; text-decoration:line-through;}
+  .mm-btn.hidden-on{background:#475569; border-color:#475569; color:#fff;}
+  .mm-btn.hidden-off{background:#f1f5f9; border-color:#cbd5e1; color:#334155;}
+  /* ══ [v10 #38] 사장님 전용 테이블 변경 승인 모달 ══ */
+  .co-table-change{white-space:nowrap;}
+  .tc-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:7px; margin:10px 0;}
+  .tc-btn{border:1.5px solid #cbd5e1; background:#fff; color:#334155; border-radius:10px; padding:12px 6px; min-height:44px; font-size:14px; font-weight:900;}
+  .tc-btn.on{background:#0d9488; border-color:#0d9488; color:#fff;}
+  .tc-btn:disabled{opacity:.5;}
+  /* ══ [v10 #39] 공통 QR 테이블 선택 오선택 방지 안내 + QR 관리 모달 ══ */
+  .table-pick-warn{font-size:16px; font-weight:900; color:#b91c1c; background:#fef2f2; border:2px solid #fca5a5; border-radius:12px; padding:10px 12px; margin:6px 0 10px; line-height:1.35; word-break:keep-all;}
+  .qr-main-card{background:#f0fdfa; border:2.5px solid #14b8a6; border-radius:16px; padding:14px 14px 12px;}
+  .qr-main-badge{display:inline-block; background:#0d9488; color:#fff; font-size:12px; font-weight:900; padding:4px 10px; border-radius:999px; margin-bottom:8px;}
+  .qr-main-title{font-size:17px; font-weight:900; color:#0f172a; margin-bottom:8px; letter-spacing:-.02em;}
+  .qr-main-title b{color:#0f766e;}
+  .qr-url-box{display:flex; gap:6px; align-items:stretch; margin-bottom:8px;}
+  .qr-url-input{flex:1; min-width:0; border:1.5px solid #99f6e4; border-radius:9px; padding:9px 10px; font-size:12.5px; font-weight:800; color:#115e59; background:#fff;}
+  .qr-preview-link{display:inline-flex; align-items:center; justify-content:center; background:#fff; border:1.5px solid #14b8a6; color:#0f766e; border-radius:9px; padding:10px 12px; font-size:12.5px; font-weight:900; text-decoration:none; min-height:40px;}
+  .qr-legacy{margin-top:12px; font-size:12px; font-weight:800; color:#475569;}
+  .qr-legacy summary{cursor:pointer; font-weight:900; color:#334155; padding:6px 0;}
+  .qr-legacy-list{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px;}
+  .qr-legacy-list code{background:#f1f5f9; border:1px solid #e2e8f0; border-radius:6px; padding:2px 6px; font-size:11px; color:#334155; overflow-wrap:anywhere;}
+  .qr-table-plate{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px;}
+  .qr-table-plate span{display:inline-block; border:2px solid #0d9488; border-radius:8px; padding:6px 12px; font-size:14px; font-weight:900; color:#0f766e; background:#fff;}
 </style>
 </head>
 <body>
@@ -1255,13 +1301,18 @@
           </div>
         </div>
         <div class="menu-head"><h3 id="menuTitle">포장 메뉴</h3><span class="menu-mode-hint" id="menuModeHint"></span></div>
+        <div id="takeoutDiscountBanner" class="takeout-discount-banner hidden" data-takeout-discount-banner="1"></div>   <!-- [v10 #36] 포장 메뉴 맨 위 치킨 포장 할인 안내 띠 -->
         <div class="cat-chips" id="catChips"></div>
         <div class="notice-banner hidden" id="drinkPriceNote" style="border-radius:10px;margin-bottom:8px;"></div>
         <div id="menuList" class="menu-grid"></div>
         <div class="cart-box" id="cartBox">
           <div class="cart-head"><h3>🛒 장바구니</h3><span class="cart-count" id="cartCount"></span></div>
           <div id="cartList"></div>
-          <div class="cart-total"><span>합계</span><strong id="cartTotal">0원</strong></div>
+          <div id="cartBreakdown" class="cart-breakdown hidden" data-cart-breakdown="1">   <!-- [v10 #36] 정가 소계 · 포장 할인 · 최종 결제금액 -->
+            <div class="cb-row"><span>정가 소계</span><span id="cartSubtotal">0원</span></div>
+            <div class="cb-row cb-discount" id="cartDiscountRow"><span id="cartDiscountLabel">포장 할인(치킨 0마리)</span><span id="cartDiscountAmt">-0원</span></div>
+          </div>
+          <div class="cart-total"><span id="cartTotalLabel">합계</span><strong id="cartTotal">0원</strong></div>
         </div>
         <div class="form-box">
           <label for="phoneInput" id="phoneLabel">주문자 연락처 <span id="phoneReqStar" style="color:#c2410c">*</span></label>
@@ -1320,6 +1371,7 @@
               <button class="pill-btn" id="todaySetupBtn" data-action="open-today-setup" type="button">📋 오늘 세팅</button>
               <button class="pill-btn" id="shopConfigBtn" data-action="open-shopconfig" type="button">🏪 영업 설정</button>
               <button class="pill-btn" id="menuManageBtn" data-action="open-menumanage" type="button">🍽 메뉴 관리·품절</button>
+              <button class="pill-btn" id="qrManageBtn" data-action="open-qr" type="button">📱 QR 관리</button>
             </div>
           </div>
         </div>
@@ -1468,7 +1520,7 @@ const BULK_CHICKEN_QTY = 3;       // 대량 주문 기준 ①: 치킨류 3마리
 const BULK_ORDER_TOTAL = 60000;   // 대량 주문 기준 ②: 주문 합계 60,000원 이상
 const DEFAULT_QUICK_MEMO = '오주문 취소 · 방금 튀김';
 const DEFAULT_IMG_IDS = new Set(['fried','banban','yangnyeom','ganjang','hot','cheeseball','fries','cola','cider','beer','soju','default','anju','cutlet','peach','soup']);
-const DEFAULT_CATEGORIES = ['세트','치킨','안주·사이드','음료·주류','홀 전용'];
+const DEFAULT_CATEGORIES = ['세트','치킨','안주·사이드','추가 옵션','음료·주류','홀 전용'];   // [v10 #40] '추가 옵션' (양념소스·땅콩·사리 추가)
 const HOURS_MODES = ['auto','open','closed'];
 const QUICK_META_ID = '__quick_sales__'; // #8 즉시 수령 동기화용 mackan_menu_items 예약 행 (메뉴 아님 · 항상 숨김)
 const SHOP_META_ID = '__shop_meta__';   // [v5] 재고·휴무·인쇄시점·직원·지출 등 확장 설정 동기화용 예약 행 (항상 숨김)
@@ -1488,6 +1540,38 @@ const V5_DRINK_IDS = ['cola500','cola125','cider500','cider125','draft500','bott
 const CANCEL_MODES = ['pickup_before','new_only','off'];
 const CANCEL_CUTOFF_OPTIONS = [10,20,30,40,60];
 const CANCEL_DEFAULT_CUTOFF = 30;
+/* [v10 #36] 치킨 포장 할인 금액 설정 (포장 주문 · 치킨 단품 1마리당) */
+const TAKEOUT_DISCOUNT_OPTIONS = [0, 1000, 2000, 3000];
+const TAKEOUT_DISCOUNT_DEFAULT = 2000;
+/* [v10 #40] 실물 매장 메뉴판(2026-12-28 사진) 기준 1회 마이그레이션 대상 행 */
+const V10_BOARD_ROWS = {
+  fried:        { name:'후라이드치킨',        price:17000, desc:'국내산 · 바삭하게 튀겨낸 옛날식 후라이드치킨 (뼈)', badge:'' },
+  yangnyeom:    { name:'양념치킨',            price:18000, desc:'국내산 · 달콤새콤 수제 양념 소스 치킨 (뼈)', badge:'인기' },
+  banban:       { name:'반반치킨',            price:18000, desc:'국내산 · 후라이드 반 + 양념 반, 한 마리로 두 가지 맛 (뼈)', badge:'' },
+  dakgangjeong: { name:'뼈가 있는 닭강정',    price:19000, desc:'국내산 · 바삭한 뼈 있는 닭강정', badge:'' },
+  golbaengi:    { name:'골뱅이무침+사리',     price:19000, desc:'새콤달콤 골뱅이무침 + 사리', badge:'' },
+  morae:        { name:'닭모래주머니튀김',    price:11000, desc:'국내산 · 쫄깃바삭 닭모래주머니튀김', badge:'' },
+  ojingeo:      { name:'오징어땅콩',          price:14000, desc:'국내산 · 쫄깃한 오징어와 고소한 땅콩', badge:'' },
+  meoktae:      { name:'먹태',                price:13000, desc:'러시아산 · 불향 가득 촉촉한 먹태', badge:'' },
+  hanchi:       { name:'한치땅콩',            price:12000, desc:'베트남산 · 한치와 땅콩을 버무린 안주', badge:'' },
+  nogari:       { name:'노가리',              price:10000, desc:'중국산 · 고소하고 담백한 노가리', badge:'' },
+  jwipo:        { name:'쥐포땅콩',            price:8000,  desc:'베트남산 · 달콤쫄깃 쥐포와 땅콩', badge:'' },
+  hwangdo:      { name:'황도',                price:8000,  desc:'달콤한 황도 통조림 (후식)', badge:'' },
+  cola500:      { name:'콜라 500ml',          price:2000,  desc:'시원한 콜라 500ml', badge:'' },
+  cola125:      { name:'콜라 1.25L',          price:3000,  desc:'콜라 1.25L (PET)', badge:'' },
+  cider500:     { name:'사이다 500ml',        price:2000,  desc:'사이다 500ml', badge:'' },
+  cider125:     { name:'사이다 1.25L',        price:3000,  desc:'사이다 1.25L (PET)', badge:'' },
+  draft500:     { name:'카스 생맥주 500cc',   price:4000,  desc:'시원한 카스 생맥주 500cc (홀 전용)', badge:'추천' },
+  draft2000:    { name:'카스 생맥주 2000cc',  price:12000, desc:'카스 생맥주 2000cc (홀 전용)', badge:'' },
+  bottlebeer:   { name:'카스 / 한맥 / 맥주',  price:4500,  desc:'병맥주 — 카스 · 한맥 · 맥주 (홀 전용)', badge:'' },
+  cass0:        { name:'카스0.00 (논알콜)',   price:4000,  desc:'논알콜 맥주 카스0.00 (홀 전용)', badge:'' },
+  soju:         { name:'소주 (처음처럼/새로)', price:4500, desc:'소주 — 처음처럼 · 새로 (홀 전용)', badge:'' },
+  cheongha:     { name:'청하',                price:5000,  desc:'청하 (홀 전용)', badge:'' },
+  add_sauce:    { name:'양념소스 추가',       price:500,   desc:'치킨에 곁들이는 양념소스 추가', badge:'' },
+  add_peanut:   { name:'땅콩추가',            price:2000,  desc:'안주류에 곁들이는 땅콩 추가', badge:'' },
+  add_sari:     { name:'사리추가',            price:2000,  desc:'골뱅이무침에 곁들이는 사리 추가', badge:'' }
+};
+const V10_BOARD_NEW_IDS = ['draft2000','cass0','cheongha','add_sauce','add_peanut','add_sari'];
 
 /* ═══════════════════════════════════════════════════════════════
    결제 계층 (추후 PG 연동용 분리 설계)
@@ -1559,7 +1643,7 @@ function paymentClass(payment){
    기본 가게 · 메뉴 데이터
    ═══════════════════════════════════════════════════════════════ */
 function defaultStore(){
-  const baseMenu = { badge:'', photo:null, soldOut:false, takeout:true, featured:false, boneEnabled:false, boneExtra:0, spiceEnabled:false, addonEnabled:false, extraGroups:[] };
+  const baseMenu = { badge:'', photo:null, soldOut:false, takeout:true, featured:false, hidden:false, boneEnabled:false, boneExtra:0, spiceEnabled:false, addonEnabled:false, extraGroups:[] };
   const mk = (o) => Object.assign({}, baseMenu, o);
   return {
     name: '맥칸치킨',
@@ -1576,9 +1660,10 @@ function defaultStore(){
     hours: { mode:'auto', openTime:'16:00', closeTime:'23:30', closedDays:[1] }, // 화~일 16:00~23:30 · 매주 월요일 정기 휴무
     holiday: { singleDates: [], rangeStart: '', rangeEnd: '', message: '' },
     origins: [
-      { items:'후라이드치킨, 양념치킨, 반반치킨, 닭강정(뼈), 모래주머니튀김, 오징어땅콩', origin:'국내산' },
+      { items:'후라이드치킨, 양념치킨, 반반치킨, 뼈가 있는 닭강정, 닭모래주머니튀김, 오징어땅콩', origin:'국내산' },
       { items:'한치땅콩, 쥐포땅콩', origin:'베트남산' },
-      { items:'노가리', origin:'중국산' }
+      { items:'노가리', origin:'중국산' },
+      { items:'먹태', origin:'러시아산' }
     ],
     menuCategories: DEFAULT_CATEGORIES.slice(),
     paymentMethod: 'ONSITE', // 추후 설정에서 BANK_TRANSFER / CARD_PG 등으로 전환 가능한 자리
@@ -1591,29 +1676,36 @@ function defaultStore(){
     menus: [
       /* 추천 세트 */
       mk({ id:'set_yang_gol', category:'세트', name:'양념치킨 + 골뱅이사리 세트', desc:'양념치킨과 골뱅이무침의 환상 조합', price:37000, badge:'추천 세트', img:'yangnyeom', featured:true }),
-      /* 치킨 (포장 가능) */
-      mk({ id:'fried', category:'치킨', name:'후라이드치킨', desc:'바삭하게 튀겨낸 옛날식 후라이드치킨 (뼈)', price:17000, img:'fried' }),
-      mk({ id:'yangnyeom', category:'치킨', name:'양념치킨', desc:'달콤새콤 수제 양념 소스 치킨 (뼈)', price:18000, badge:'인기', img:'yangnyeom' }),
-      mk({ id:'banban', category:'치킨', name:'반반치킨', desc:'후라이드 반 + 양념 반, 한 마리로 두 가지 맛 (뼈)', price:18000, img:'banban' }),
-      mk({ id:'dakgangjeong', category:'치킨', name:'닭강정 (뼈)', desc:'바삭한 뼈 있는 닭강정', price:19000, img:'ganjang' }),
+      /* 치킨 (포장 가능 · [v10 #40] 실물 메뉴판 기준 / 포장 시 1마리당 -2,000원) */
+      mk({ id:'fried', category:'치킨', name:'후라이드치킨', desc:'국내산 · 바삭하게 튀겨낸 옛날식 후라이드치킨 (뼈)', price:17000, img:'fried' }),
+      mk({ id:'yangnyeom', category:'치킨', name:'양념치킨', desc:'국내산 · 달콤새콤 수제 양념 소스 치킨 (뼈)', price:18000, badge:'인기', img:'yangnyeom' }),
+      mk({ id:'banban', category:'치킨', name:'반반치킨', desc:'국내산 · 후라이드 반 + 양념 반, 한 마리로 두 가지 맛 (뼈)', price:18000, img:'banban' }),
+      mk({ id:'dakgangjeong', category:'치킨', name:'뼈가 있는 닭강정', desc:'국내산 · 바삭한 뼈 있는 닭강정', price:19000, img:'ganjang' }),
       /* 안주·사이드 (포장 가능) */
-      mk({ id:'golbaengi', category:'안주·사이드', name:'골뱅이사리', desc:'새콤달콤 골뱅이무침 (골뱅이사리)', price:19000, img:'anju' }),
-      mk({ id:'morae', category:'안주·사이드', name:'모래주머니튀김', desc:'쫄깃바삭 모래주머니튀김', price:11000, img:'cheeseball' }),
-      mk({ id:'ojingeo', category:'안주·사이드', name:'오징어땅콩', desc:'쫄깃한 오징어와 고소한 땅콩', price:14000, img:'anju' }),
-      mk({ id:'meoktae', category:'안주·사이드', name:'먹태', desc:'불향 가득 촉촉한 먹태', price:13000, img:'anju' }),
-      mk({ id:'hanchi', category:'안주·사이드', name:'한치땅콩', desc:'한치와 땅콩을 버무린 안주', price:12000, img:'anju' }),
-      mk({ id:'nogari', category:'안주·사이드', name:'노가리', desc:'고소하고 담백한 노가리', price:10000, img:'anju' }),
+      mk({ id:'golbaengi', category:'안주·사이드', name:'골뱅이무침+사리', desc:'새콤달콤 골뱅이무침 + 사리', price:19000, img:'anju' }),
+      mk({ id:'morae', category:'안주·사이드', name:'닭모래주머니튀김', desc:'국내산 · 쫄깃바삭 닭모래주머니튀김', price:11000, img:'cheeseball' }),
+      mk({ id:'ojingeo', category:'안주·사이드', name:'오징어땅콩', desc:'국내산 · 쫄깃한 오징어와 고소한 땅콩', price:14000, img:'anju' }),
+      mk({ id:'meoktae', category:'안주·사이드', name:'먹태', desc:'러시아산 · 불향 가득 촉촉한 먹태', price:13000, img:'anju' }),
+      mk({ id:'hanchi', category:'안주·사이드', name:'한치땅콩', desc:'베트남산 · 한치와 땅콩을 버무린 안주', price:12000, img:'anju' }),
+      mk({ id:'nogari', category:'안주·사이드', name:'노가리', desc:'중국산 · 고소하고 담백한 노가리', price:10000, img:'anju' }),
       mk({ id:'donkatsu', category:'안주·사이드', name:'돈까스', desc:'바삭한 수제 돈까스', price:8000, img:'cutlet' }),
-      mk({ id:'jwipo', category:'안주·사이드', name:'쥐포땅콩', desc:'달콤쫄깃 쥐포와 땅콩', price:8000, img:'anju' }),
+      mk({ id:'jwipo', category:'안주·사이드', name:'쥐포땅콩', desc:'베트남산 · 달콤쫄깃 쥐포와 땅콩', price:8000, img:'anju' }),
       mk({ id:'hwangdo', category:'안주·사이드', name:'황도', desc:'달콤한 황도 통조림 (후식)', price:8000, img:'peach' }),
-      /* 음료·주류 ([예상가] — 사장님 확인 후 메뉴 관리에서 수정) */
-      mk({ id:'cola500', category:'음료·주류', name:'콜라 500ml', desc:'[예상가] 사장님 확인 후 메뉴 관리에서 수정', price:2000, img:'cola' }),
-      mk({ id:'cola125', category:'음료·주류', name:'콜라 1.25L', desc:'[예상가] 사장님 확인 후 메뉴 관리에서 수정', price:3000, img:'cola' }),
-      mk({ id:'cider500', category:'음료·주류', name:'사이다 500ml', desc:'[예상가] 사장님 확인 후 메뉴 관리에서 수정', price:2000, img:'cider' }),
-      mk({ id:'cider125', category:'음료·주류', name:'사이다 1.25L', desc:'[예상가] 사장님 확인 후 메뉴 관리에서 수정', price:3000, img:'cider' }),
-      mk({ id:'draft500', category:'음료·주류', name:'생맥주 500cc', desc:'[예상가] 홀 전용 · 사장님 확인 후 메뉴 관리에서 수정', price:5000, img:'beer', takeout:false }),
-      mk({ id:'bottlebeer', category:'음료·주류', name:'병맥주', desc:'[예상가] 홀 전용 · 사장님 확인 후 메뉴 관리에서 수정', price:5000, img:'beer', takeout:false }),
-      mk({ id:'soju', category:'음료·주류', name:'소주', desc:'[예상가] 홀 전용 · 사장님 확인 후 메뉴 관리에서 수정', price:5000, img:'soju', takeout:false }),
+      /* 추가 옵션 ([v10 #40] 실물 메뉴판 — 양념소스 추가 500 · 땅콩추가 2,000 · 사리추가 2,000) */
+      mk({ id:'add_sauce', category:'추가 옵션', name:'양념소스 추가', desc:'치킨에 곁들이는 양념소스 추가', price:500, img:'default' }),
+      mk({ id:'add_peanut', category:'추가 옵션', name:'땅콩추가', desc:'안주류에 곁들이는 땅콩 추가', price:2000, img:'default' }),
+      mk({ id:'add_sari', category:'추가 옵션', name:'사리추가', desc:'골뱅이무침에 곁들이는 사리 추가', price:2000, img:'default' }),
+      /* 음료·주류 ([v10 #40] 실물 메뉴판 가격 확정) */
+      mk({ id:'cola500', category:'음료·주류', name:'콜라 500ml', desc:'시원한 콜라 500ml', price:2000, img:'cola' }),
+      mk({ id:'cola125', category:'음료·주류', name:'콜라 1.25L', desc:'콜라 1.25L (PET)', price:3000, img:'cola' }),
+      mk({ id:'cider500', category:'음료·주류', name:'사이다 500ml', desc:'사이다 500ml', price:2000, img:'cider' }),
+      mk({ id:'cider125', category:'음료·주류', name:'사이다 1.25L', desc:'사이다 1.25L (PET)', price:3000, img:'cider' }),
+      mk({ id:'draft500', category:'음료·주류', name:'카스 생맥주 500cc', desc:'시원한 카스 생맥주 500cc (홀 전용)', price:4000, badge:'추천', img:'beer', takeout:false }),
+      mk({ id:'draft2000', category:'음료·주류', name:'카스 생맥주 2000cc', desc:'카스 생맥주 2000cc (홀 전용)', price:12000, img:'beer', takeout:false }),
+      mk({ id:'bottlebeer', category:'음료·주류', name:'카스 / 한맥 / 맥주', desc:'병맥주 — 카스 · 한맥 · 맥주 (홀 전용)', price:4500, img:'beer', takeout:false }),
+      mk({ id:'cass0', category:'음료·주류', name:'카스0.00 (논알콜)', desc:'논알콜 맥주 카스0.00 (홀 전용)', price:4000, img:'beer', takeout:false }),
+      mk({ id:'soju', category:'음료·주류', name:'소주 (처음처럼/새로)', desc:'소주 — 처음처럼 · 새로 (홀 전용)', price:4500, img:'soju', takeout:false }),
+      mk({ id:'cheongha', category:'음료·주류', name:'청하', desc:'청하 (홀 전용)', price:5000, img:'soju', takeout:false }),
       /* 홀 전용 (포장 불가) */
       mk({ id:'odeongtang', category:'홀 전용', name:'냄비오뎅탕', desc:'뜨끈한 냄비 오뎅탕 (홀 전용)', price:12000, img:'soup', takeout:false }),
       mk({ id:'beondaegitang', category:'홀 전용', name:'번데기탕', desc:'얼큰한 번데기탕 (홀 전용)', price:8000, img:'soup', takeout:false }),
@@ -1643,11 +1735,11 @@ function normalizeState(s){
   out.store = Object.assign({}, base.store, (s.store && typeof s.store === 'object') ? s.store : {});
   if(!Array.isArray(out.store.menus)) out.store.menus = base.store.menus;
   out.store.menus = out.store.menus.map(m => Object.assign(
-    { id:'m'+Math.random().toString(36).slice(2,8), category:'치킨', name:'메뉴', desc:'', price:0, badge:'', img:'default', photo:null, soldOut:false, takeout:true, featured:false, boneEnabled:false, boneExtra:0, spiceEnabled:false, addonEnabled:false, extraGroups:[] },
+    { id:'m'+Math.random().toString(36).slice(2,8), category:'치킨', name:'메뉴', desc:'', price:0, badge:'', img:'default', photo:null, soldOut:false, takeout:true, featured:false, hidden:false, boneEnabled:false, boneExtra:0, spiceEnabled:false, addonEnabled:false, extraGroups:[] },
     m || {}
   ));
   out.store.menus = out.store.menus.filter(m => m && !isQuickMetaId(m.id)); // #8 예약 행은 메뉴 목록에서 항상 제외
-  out.store.menus.forEach(m => { if(m.takeout == null) m.takeout = true; });
+  out.store.menus.forEach(m => { if(m.takeout == null) m.takeout = true; if(m.hidden == null) m.hidden = false; });   // [v10 #37] hidden 기본값
   out.store.hours = normalizeHours(out.store.hours);
   // [v5] 실제 영업시간 정정: 이전 기본값(일요일 휴무 [0])은 한 번만 매주 월요일 휴무([1])로 옮긴다
   if(!s.__mondayFix){
@@ -1758,9 +1850,9 @@ function businessStatusFrom(hours, now){
   return { open:byHours, forced:null, byHours, mode:'auto', holiday:false };
 }
 function businessStatus(now){ return businessStatusFrom(state.store.hours, now); }
-function takeoutMenus(){ return state.store.menus.filter(m => !isQuickMetaId(m.id) && m.takeout !== false); }
+function takeoutMenus(){ return state.store.menus.filter(m => !isQuickMetaId(m.id) && !m.hidden && m.takeout !== false); }   // [v10 #37] 비노출(숨김) 제외
 function isDineIn(){ return ui.orderType === 'DINE_IN'; }
-function visibleMenus(){ const all = state.store.menus.filter(m => !isQuickMetaId(m.id)); return isDineIn() ? all : takeoutMenus(); }
+function visibleMenus(){ const all = state.store.menus.filter(m => !isQuickMetaId(m.id) && !m.hidden); return isDineIn() ? all : takeoutMenus(); }   // [v10 #37] 비노출(숨김) 제외
 function isValidMobilePhone(v){
   const d = String(v || '').replace(/\D/g, '');
   return /^010\d{7,8}$/.test(d); // 010으로 시작하는 10~11자리 휴대폰 전체 번호
@@ -1846,6 +1938,8 @@ function defaultShopMeta(){
     cancelMode: 'pickup_before',   // [v7 #30] pickup_before(기본) | new_only | off
     cancelCutoffMin: 30,           // [v7 #30] 픽업 예상 시간 N분 전까지 (10/20/30/40/60)
     smsAuthEnabled: false,         // [v9 #34] 첫 주문 SMS 인증 (기본 OFF · 사장님 설정에서 ON/OFF)
+    takeoutChickenDiscount: 2000,  // [v10 #36] 치킨 포장 할인 금액 (0/1000/2000/3000 · 기본 2000)
+    menuBoardV10: false,           // [v10 #40] 실물 메뉴판 기준 1회 마이그레이션 완료 플래그
     reserveRadiusKm: 20,           // [v5 #10] 매장 예약 GPS 허용 반경(km)
     reserveRemindMin: 60,          // [v5 #10] 도착 N분 전 태블릿 알림
     ownerPin: '0000',
@@ -1875,6 +1969,8 @@ function normalizeShopMeta(m){
   o.cancelMode = (m.cancelMode === 'new_only' || m.cancelMode === 'off') ? m.cancelMode : 'pickup_before';   // [v7 #30]
   o.cancelCutoffMin = [10,20,30,40,60].includes(Number(m.cancelCutoffMin)) ? Number(m.cancelCutoffMin) : 30;   // [v7 #30]
   o.smsAuthEnabled = !!m.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF (기본 OFF)
+  o.takeoutChickenDiscount = (m.takeoutChickenDiscount != null && TAKEOUT_DISCOUNT_OPTIONS.includes(Number(m.takeoutChickenDiscount))) ? Number(m.takeoutChickenDiscount) : TAKEOUT_DISCOUNT_DEFAULT;   // [v10 #36]
+  o.menuBoardV10 = !!m.menuBoardV10;   // [v10 #40] 메뉴판 1회 마이그레이션 플래그
   o.reserveRadiusKm = clampNum(m.reserveRadiusKm, 1, 100, 20);
   o.reserveRemindMin = Math.round(clampNum(m.reserveRemindMin, 5, 600, 60));
   o.ownerPin = /^\d{4}$/.test(String(m.ownerPin || '')) ? String(m.ownerPin) : '0000';
@@ -2770,7 +2866,7 @@ function pruneCart(){
       return true;
     }
     const m = findMenu(l.menuId);
-    if(!m || m.soldOut || (!isDineIn() && m.takeout === false)){ removed.push(l.name); return false; }
+    if(!m || m.soldOut || m.hidden || (!isDineIn() && m.takeout === false)){ removed.push(l.name); return false; }   // [v10 #37] 비노출도 장바구니에서 제외
     return true;
   });
   if(removed.length) toast(`품절·포장 불가로 빠진 메뉴가 있어요: ${removed.join(', ')}`);
@@ -2798,6 +2894,7 @@ function cartRemove(key){
 }
 function addRegularLine(menu, sel, qty){
   if(!businessStatus().open){ toast(closedOrderMessage()); return false; }   // [v9 #32] 영업 마감 시 담기·주문 차단 (메뉴 구경은 유지)
+  if(menu.hidden){ toast('지금은 주문할 수 없는 메뉴예요.'); return false; }   // [v10 #37] 비노출 메뉴 차단
   if(!isDineIn() && menu.takeout === false){ toast('홀 전용 메뉴예요. 홀(매장) 주문으로 전환하면 담을 수 있어요.'); return false; }
   if(ui.cart.some(l => l.immediate)){
     toast('즉시 수령 주문은 단독으로 결제해요. 장바구니를 비우고 담아 주세요.');
@@ -2815,6 +2912,7 @@ function quickAddMenu(menuId){
   if(!businessStatus().open){ toast(closedOrderMessage()); return; }   // [v9 #32] 영업 마감 시 담기 차단
   const m = findMenu(menuId);
   if(!m) return;
+  if(m.hidden){ toast('지금은 주문할 수 없는 메뉴예요.'); return; }   // [v10 #37] 비노출 메뉴 차단
   if(!isDineIn() && m.takeout === false){ toast('홀 전용 메뉴예요. 홀(매장) 주문으로 전환하면 담을 수 있어요.'); return; }
   if(m.soldOut){ toast('품절된 메뉴예요.'); return; }
   if(addRegularLine(m, defaultSelFor(m), 1)){
@@ -2909,11 +3007,14 @@ async function submitOrder(){
       }
     } else {
       const m = findMenu(l.menuId);
-      if(!m || m.soldOut || (!dinein && m.takeout === false)){ toast(`주문할 수 없는 메뉴가 있어요: ${l.name}`); pruneCart(); renderAll(); return; }
+      if(!m || m.soldOut || m.hidden || (!dinein && m.takeout === false)){ toast(`주문할 수 없는 메뉴가 있어요: ${l.name}`); pruneCart(); renderAll(); return; }
     }
   }
   const isImmediate = ui.cart.some(l => l.immediate);
-  const total = cartTotal();
+  const subtotal = cartTotal();   // [v10 #36] 정가 소계
+  const takeoutDiscountPerUnit = isDineIn() ? 0 : takeoutDiscountSetting();
+  const takeoutDiscount = cartTakeoutDiscount();   // [v10 #36] 치킨 포장 할인 합계
+  const total = Math.max(0, subtotal - takeoutDiscount);   // [v10 #36] 최종 결제금액
   const payMethod = (state.store.paymentMethod in PaymentAdapters) ? state.store.paymentMethod : 'ONSITE';
   const payment = await requestOrderPayment(total, payMethod); // ← PaymentAdapter 진입점
   const now = Date.now();
@@ -2930,6 +3031,9 @@ async function submitOrder(){
       immediate: !!l.immediate, quickSaleId: l.quickSaleId || null
     })),
     total,
+    subtotal,
+    takeoutDiscount,
+    takeoutDiscountPerUnit: takeoutDiscount > 0 ? takeoutDiscountPerUnit : 0,
     note: (document.getElementById('noteInput').value || '').trim(),
     immediate: isImmediate,
     status: 'new',
@@ -3255,9 +3359,10 @@ function renderEntryOverlay(){
     html = `<div class="popup-card table-card" id="tablePickerBox" role="dialog" aria-modal="true" aria-label="테이블 번호 선택">
       <div class="pp-ring">🪑</div>
       <div class="pp-tag">매장 식사 · 테이블 선택</div>
+      <div class="table-pick-warn" id="tablePickWarn" data-table-pick-warn="1">앉으신 테이블 번호를 정확히 눌러 주세요 (변경은 직원 문의)</div>
       <div class="pp-title" id="tablePickerTitle">몇 번 테이블에 앉으셨나요?</div>
       <div class="table-grid" id="tableGrid">${btns}</div>
-      <div class="pp-sub">선택한 테이블 번호로 주문이 접수돼요.</div>
+      <div class="pp-sub">선택한 테이블 번호로 주문이 접수돼요 · 한 번 고르면 고정되고 변경은 직원에게 요청해 주세요.</div>
       <button class="pp-btn" id="tablePickerCancel" data-action="close-table-picker" type="button">취소</button>
     </div>`;
   } else if(ui.entryPopup){
@@ -3336,7 +3441,7 @@ function renderCustomer(){
     hallBadge.classList.toggle('hidden', !dinein);
     if(dinein){
       hallBadge.innerHTML = ui.tableNumber
-        ? `🪑 홀 주문 · 테이블 ${ui.tableNumber}번<small>${ui.tableLocked ? '테이블 QR 자동 고정' : '매장 식사 · 테이블로 서빙'}</small>`
+        ? `🪑 홀 주문 · 테이블 ${ui.tableNumber}번<small>테이블 변경은 직원에게 요청해 주세요</small>`   /* [v10 #38] 한 번 고른 테이블은 고정 · 고객 수정 불가 */
         : '🪑 홀 주문 · 테이블 선택 필요<small>아래 메뉴에서 테이블 번호를 골라 주세요</small>';
     }
   }
@@ -3432,7 +3537,19 @@ function renderCustomer(){
   if(dn){
     const showDrink = (ui.cat === '음료·주류');
     dn.classList.toggle('hidden', !showDrink);
-    if(showDrink) dn.textContent = '💡 음료·주류 가격은 [예상가]입니다. 사장님 확인 후 [🍽 메뉴 관리]에서 수정해 주세요.';
+    if(showDrink) dn.textContent = '💡 음료·주류 가격은 매장 메뉴판 기준입니다. 변경은 사장님 [🍽 메뉴 관리]에서 해 주세요.';
+  }
+  const tdb = document.getElementById('takeoutDiscountBanner');   // [v10 #36] 포장 메뉴 맨 위 치킨 포장 할인 안내 띠 (포장 · 할인액>0 일 때만)
+  if(tdb){
+    const dp = takeoutDiscountSetting();
+    if(!dinein && dp > 0){
+      if(tdb.classList.contains('hidden')) tdb.classList.remove('hidden');
+      const tmsg = `🎉 치킨 포장 시 마리당 ${dp.toLocaleString()}원 할인!`;
+      if(tdb.textContent !== tmsg) tdb.textContent = tmsg;
+    } else {
+      if(!tdb.classList.contains('hidden')) tdb.classList.add('hidden');
+      if(tdb.textContent) tdb.textContent = '';
+    }
   }
   renderReorderCard();   // [v9 #35] 내 폰 번호 기반 다시 주문하기 카드 (포장 메뉴 맨 위)
   renderFeaturedSet();
@@ -3474,17 +3591,23 @@ function renderMenuList(){
       const sold = !!m.soldOut;
       const hasOpts = getOptionGroups(m).length > 0; // [v5 #22] 옵션 유무로 문구·동작 구분
       const badge = m.badge ? `<span class="menu-badge">${esc(m.badge)}</span>` : '';
+      const discPer = takeoutDiscountPerUnitFor(m);   // [v10 #36] 포장 치킨 단품 할인 (홀·세트·안주·음료·주류 0)
+      const salePrice = Number(m.price) - discPer;
+      const discBadge = discPer > 0 ? `<span class="takeout-disc-badge" data-discount-badge="1">포장 -${discPer.toLocaleString()}원</span>` : '';
+      const priceHtml = discPer > 0
+        ? `<s class="menu-price-orig" data-orig-price="1">${Number(m.price).toLocaleString()}원</s><b class="menu-price-sale" data-sale-price="1">${salePrice.toLocaleString()}원</b>`
+        : `${Number(m.price).toLocaleString()}원`;
       const footAction = sold
         ? '<span class="menu-add-hint">품절</span>'
         : (hasOpts
           ? '<span class="menu-add-hint">옵션 선택 ›</span>'
           : `<button class="menu-add-btn" data-action="quick-add-menu" data-menu-id="${esc(m.id)}" type="button">+ 담기</button>`);
-      return `<article class="menu-card ${sold ? 'soldout' : ''}" data-action="open-menu" data-menu-id="${esc(m.id)}" role="button" tabindex="0" aria-label="${esc(m.name)} ${Number(m.price).toLocaleString()}원${sold ? ' 품절' : ''}">
-        <div class="menu-thumb">${menuThumbHTML(m)}${badge}<span class="menu-cat">${esc(m.category || '기타')}</span>${sold ? '<div class="soldout-stamp">품절</div>' : ''}</div>
+      return `<article class="menu-card ${sold ? 'soldout' : ''}${discPer > 0 ? ' has-takeout-discount' : ''}" data-action="open-menu" data-menu-id="${esc(m.id)}" data-discount="${discPer}" role="button" tabindex="0" aria-label="${esc(m.name)} ${salePrice.toLocaleString()}원${sold ? ' 품절' : ''}">
+        <div class="menu-thumb">${menuThumbHTML(m)}<div class="menu-flags">${discBadge}${badge}</div><span class="menu-cat">${esc(m.category || '기타')}</span>${sold ? '<div class="soldout-stamp">품절</div>' : ''}</div>
         <div class="menu-info">
           <div class="menu-name">${esc(m.name)}</div>
           <div class="menu-desc">${esc(m.desc || '')}</div>
-          <div class="menu-foot"><span class="menu-price">${Number(m.price).toLocaleString()}원</span>${footAction}</div>
+          <div class="menu-foot"><span class="menu-price">${priceHtml}</span>${footAction}</div>
         </div>
       </article>`;
     }).join('');
@@ -3492,9 +3615,14 @@ function renderMenuList(){
     el.className = 'fast-list';
     el.innerHTML = menus.map(m => {
       const sold = !!m.soldOut;
-      return `<div class="fast-row ${sold ? 'soldout' : ''}" data-menu-id="${esc(m.id)}">
+      const discPer = takeoutDiscountPerUnitFor(m);   // [v10 #36] 포장 치킨 단품 할인
+      const salePrice = Number(m.price) - discPer;
+      const priceHtml = discPer > 0
+        ? `<s class="menu-price-orig" data-orig-price="1">${Number(m.price).toLocaleString()}원</s> <b class="menu-price-sale" data-sale-price="1">${salePrice.toLocaleString()}원</b>`
+        : `${Number(m.price).toLocaleString()}원`;
+      return `<div class="fast-row ${sold ? 'soldout' : ''}${discPer > 0 ? ' has-takeout-discount' : ''}" data-menu-id="${esc(m.id)}" data-discount="${discPer}">
         <div class="fr-main" data-action="open-menu" data-menu-id="${esc(m.id)}" role="button" tabindex="0" aria-label="${esc(m.name)} 옵션 선택">
-          <div class="fr-name-line"><span class="fr-name">${esc(m.name)}</span><span class="fr-cat">${esc(m.category || '기타')}</span>${sold ? '<span class="fr-soldout-tag">품절</span>' : ''}<span class="fr-price">${Number(m.price).toLocaleString()}원</span></div>
+          <div class="fr-name-line"><span class="fr-name">${esc(m.name)}</span><span class="fr-cat">${esc(m.category || '기타')}</span>${sold ? '<span class="fr-soldout-tag">품절</span>' : ''}${discPer > 0 ? `<span class="fr-disc-badge" data-discount-badge="1">포장 -${discPer.toLocaleString()}원</span>` : ''}<span class="fr-price">${priceHtml}</span></div>
           <div class="fr-desc">${esc(m.desc || '')}</div>
         </div>
         <div class="fr-actions">
@@ -3554,8 +3682,24 @@ function renderCart(){
       </div>`;
     }).join('');
   }
-  const total = cartTotal();
-  document.getElementById('cartTotal').textContent = total.toLocaleString() + '원';
+  const total = cartTotal();   // [v10 #36] 정가 소계
+  const tdDisc = cartTakeoutDiscount();   // [v10 #36] 치킨 포장 할인 합계
+  const tdQty = cartTakeoutDiscountQty();
+  const payTotal = Math.max(0, total - tdDisc);   // [v10 #36] 최종 결제금액
+  const brk = document.getElementById('cartBreakdown');
+  if(brk){
+    if(tdDisc > 0){
+      if(brk.classList.contains('hidden')) brk.classList.remove('hidden');
+      document.getElementById('cartSubtotal').textContent = total.toLocaleString() + '원';
+      document.getElementById('cartDiscountLabel').textContent = `포장 할인(치킨 ${tdQty}마리)`;
+      document.getElementById('cartDiscountAmt').textContent = '-' + tdDisc.toLocaleString() + '원';
+      document.getElementById('cartTotalLabel').textContent = '최종 결제금액';
+    } else {
+      if(!brk.classList.contains('hidden')) brk.classList.add('hidden');
+      document.getElementById('cartTotalLabel').textContent = '합계';
+    }
+  }
+  document.getElementById('cartTotal').textContent = payTotal.toLocaleString() + '원';
   document.getElementById('cartCount').textContent = cartCount() ? `총 ${cartCount()}개` : '';
   const btn = document.getElementById('submitOrderBtn');
   const isQ = ui.cart.some(l => l.immediate);
@@ -3576,8 +3720,8 @@ function renderCart(){
     if(btn.dataset.closedPhase) delete btn.dataset.closedPhase;
     btn.classList.remove('locked');
     const actionWord = isQ ? '바로 수령 주문하기' : (dinein ? '홀 주문하기' : '포장 주문하기');
-    btn.textContent = total > 0
-      ? `${total.toLocaleString()}원 ${actionWord} (현장결제)`
+    btn.textContent = payTotal > 0
+      ? `${payTotal.toLocaleString()}원 ${actionWord} (현장결제)`
       : `${dinein ? '홀 주문하기' : '포장 주문하기'} (현장결제)`;
     const needTable = dinein && !(Number.isInteger(ui.tableNumber) && ui.tableNumber >= 1);
     btn.disabled = !ui.cart.length || !pcheck.ok || needTable;
@@ -3686,6 +3830,7 @@ function renderMyOrders(){
     return `<div class="my-order status-${o.status}${isHall ? ' hall' : ''}" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}" id="myOrder-${esc(o.id)}">
       <div class="mo-head"><span class="mo-no">#${o.no} ${isHall ? `홀 · 테이블 ${o.tableNumber}번` : '포장'}</span><span class="mo-badge">${badge}</span></div>
       <div class="mo-items">${items}</div>
+      ${!isHall && (Number(o.takeoutDiscount) || 0) > 0 ? `<div class="mo-discount" data-order-discount="1">정가 ${(Number(o.subtotal != null ? o.subtotal : (Number(o.total) || 0) + Number(o.takeoutDiscount))).toLocaleString()}원 · 포장 할인(치킨 ${orderDiscountQty(o)}마리) -${Number(o.takeoutDiscount).toLocaleString()}원 → 결제 ${(Number(o.total) || 0).toLocaleString()}원</div>` : ''}
       <div class="mo-status">${status}</div>
       ${sub ? `<div class="mo-sub">${sub}</div>` : ''}
       ${cancelRow}
@@ -4174,14 +4319,17 @@ function collapsedCardHTML(o){
       : `<button class="btn green co-mini-action" data-action="picked" data-order-id="${esc(o.id)}" type="button">✅ 수령 완료</button>`;
   }
   const cRisk = orderRiskBadgesHTML(o);   // [v9 #34] 접힌 카드에도 첫 주문·고액·노쇼 경고 유지
+  const cDisc = (!isHall && (Number(o.takeoutDiscount) || 0) > 0) ? `<span class="co-sum-disc" data-order-discount="1">포장 할인 -${Number(o.takeoutDiscount).toLocaleString()}원</span>` : '';   // [v10 #36]
+  const cTableBtn = (isHall && ['new','cooking','ready'].includes(o.status)) ? `<button class="btn gray co-mini-action co-table-change" data-action="open-table-change" data-order-id="${esc(o.id)}" type="button" title="테이블 번호 변경 (사장님 전용)">🪑 테이블 변경</button>` : '';   // [v10 #38]
   return `<article class="card-order ${o.status} type-${isHall ? 'dinein' : 'takeout'} collapsed" data-collapsed="1" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-status="${o.status}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}">
     <div class="co-collapsed-row">
       <button class="co-sum-btn" data-action="toggle-card" data-order-id="${esc(o.id)}" type="button" aria-expanded="false" title="눌러서 상세 보기">
-        <span class="co-sum-top">${stageBadgeHTML(o)}${typeTag}<b class="co-num">#${o.no}</b>${o.note ? ' <span class="co-sum-note" data-note-badge="1">● 메모</span>' : ''}</span>
+        <span class="co-sum-top">${stageBadgeHTML(o)}${typeTag}<b class="co-num">#${o.no}</b>${o.note ? ' <span class="co-sum-note" data-note-badge="1">● 메모</span>' : ''}${cDisc}</span>
         <span class="co-sum-line"><b>${esc(who)}</b>${ptime} · ${esc(firstText)}</span>
         ${cRisk ? `<span class="co-risk-inline" data-risk-badges="1">${cRisk}</span>` : ''}
         ${tableSumBadgeHTML(o)}
       </button>
+      ${cTableBtn}
       ${actionBtn}
       <span class="co-caret" aria-hidden="true">▼</span>
     </div>
@@ -4209,7 +4357,7 @@ function orderCardHTML(o){
       chip = `<div class="co-chip blue">🔔 자동인쇄 완료</div>`;
       actions = `<div class="co-time-row"><span class="co-time-info">🪑 홀 주문 · 테이블 <b>${esc(o.tableNumber)}번</b> · 접수하면 곧 준비 안내</span></div>
         <div class="co-btns"><button class="btn orange btn-accept" data-action="accept" data-order-id="${esc(o.id)}" type="button">접수 · 홀 주문 확인</button></div>
-        <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button></div>`;
+        <div class="co-btns secondary"><button class="btn gray btn-table-change" data-action="open-table-change" data-order-id="${esc(o.id)}" type="button">🪑 테이블 변경</button><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button></div>`;
     } else {
       const eff = effectiveMinutes(o);
       chip = `<div class="co-chip">🔔 자동인쇄 완료</div>`;
@@ -4230,7 +4378,7 @@ function orderCardHTML(o){
       chip = `<div class="co-chip blue">🔥 조리 중 · 테이블 ${esc(o.tableNumber)}번</div>`;
       actions = `<div class="co-time-row"><span>접수 ${fmtTime(o.acceptedAt)} · 테이블로 서빙${o.cookStartedAt ? ' · 조리 시작 ' + fmtTime(o.cookStartedAt) : ''}</span></div>
         <div class="co-btns">${o.cookStartedAt ? '' : `<button class="btn amber" data-action="start-cooking" data-order-id="${esc(o.id)}" type="button">🔥 조리 시작</button>`}<button class="btn blue" data-action="ready" data-order-id="${esc(o.id)}" type="button">🔥 조리 완료</button></div>
-        <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button></div>`;
+        <div class="co-btns secondary"><button class="btn gray btn-table-change" data-action="open-table-change" data-order-id="${esc(o.id)}" type="button">🪑 테이블 변경</button><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button></div>`;
     } else {
       chip = `<div class="co-chip blue">${fmtTime(o.pickupAt)} 픽업 · ${o.pickupMinutes}분</div>`;
       actions = `<div class="co-time-row"><span>접수 ${fmtTime(o.acceptedAt)} · 픽업 ${fmtTime(o.pickupAt)}${o.cookStartedAt ? ' · 조리 시작 ' + fmtTime(o.cookStartedAt) : ''}</span>
@@ -4245,7 +4393,7 @@ function orderCardHTML(o){
       chip = `<div class="co-chip green">✅ 서빙 준비 완료</div>`;
       actions = `<div class="co-time-row"><span>완료 ${fmtTime(o.readyAt)} · 테이블 ${esc(o.tableNumber)}번으로 서빙</span></div>
         <div class="co-btns"><button class="btn green" data-action="picked" data-order-id="${esc(o.id)}" type="button">🍽 서빙 완료</button></div>
-        <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button></div>`;
+        <div class="co-btns secondary"><button class="btn gray btn-table-change" data-action="open-table-change" data-order-id="${esc(o.id)}" type="button">🪑 테이블 변경</button><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button></div>`;
     } else {
       chip = o.immediate ? `<div class="co-chip quick">⚡ 즉시 수령 · 픽업 대기</div>` : `<div class="co-chip green">✅ 픽업 대기</div>`;
       actions = `<div class="co-time-row"><span>완료 ${fmtTime(o.readyAt)} · 픽업 ${fmtTime(o.pickupAt)}${o.immediate ? ' (즉시)' : ` (${o.pickupMinutes}분)`}</span></div>
@@ -4273,6 +4421,7 @@ function orderCardHTML(o){
     <div class="co-table-sum-row">${tableSumBadgeHTML(o)}</div>
     <div class="co-badges">${customerBadgesHTML(o)}</div>
     <div class="co-menu">${itemsHtml}</div>
+    ${(!isHall && (Number(o.takeoutDiscount) || 0) > 0) ? `<div class="co-discount" data-order-discount="1"><span>정가 소계 ${(Number(o.subtotal != null ? o.subtotal : (Number(o.total) || 0) + Number(o.takeoutDiscount))).toLocaleString()}원</span><span>포장 할인(치킨 ${orderDiscountQty(o)}마리) -${Number(o.takeoutDiscount).toLocaleString()}원</span></div>` : ''}
     ${o.note ? `<div class="co-note" data-note-badge="1"><span class="co-note-badge">● 메모</span><span class="co-note-text">${esc(o.note)}</span></div>` : ''}
     <div class="co-meta"><span>${fmtTime(o.createdAt)} 주문</span>·<b>${o.total.toLocaleString()}원</b><span class="pay-badge ${paymentClass(pay)}">${esc(paymentLabel(pay))}</span></div>
     ${actions}
@@ -4338,6 +4487,7 @@ function receiptHTML(order, kind, flash, withId){
     <div class="r-row" style="font-size:12px;font-weight:700;"><span>주문 ${fmtTime(order.createdAt)}</span><span>${order.acceptedAt ? '접수 ' + fmtTime(order.acceptedAt) : '접수 대기'}</span></div>
     <div class="r-dash"></div>
     ${itemsHtml}
+    ${(!isHall && (Number(order.takeoutDiscount) || 0) > 0) ? `<div class="r-discount-wrap" data-receipt-discount="1"><div class="r-row"><span>정가 소계</span><span>${(Number(order.subtotal != null ? order.subtotal : (Number(order.total) || 0) + Number(order.takeoutDiscount))).toLocaleString()}</span></div><div class="r-row r-discount-row"><span>포장 할인(치킨 ${orderDiscountQty(order)}마리)</span><span>-${Number(order.takeoutDiscount).toLocaleString()}</span></div></div>` : ''}
     ${order.note ? `<div class="r-note-wrap" data-note-emphasis="1"><div class="r-note-label"><span class="r-note-dot" aria-hidden="true"></span>요청 메모</div><div class="r-note">${esc(order.note)}</div></div>` : ''}
     <div class="r-dash"></div>
     <div class="r-total"><span>합계</span><span>${order.total.toLocaleString()}원</span></div>
@@ -4426,6 +4576,8 @@ function renderModal(){
   else if(t === 'origins') renderOriginsModal();
   else if(t === 'shop') renderShopModal();
   else if(t === 'tableTotal') renderTableTotalModal();
+  else if(t === 'tableChange') renderTableChangeModal();   // [v10 #38] 사장님 전용 테이블 변경 모달
+  else if(t === 'qr') renderQrModal();   // [v10 #39] 공통 QR 1종 관리 모달
   else if(t === 'reserve') renderReserveModal();
   else if(t === 'bulk') renderBulkModal();
   else if(t === 'reserveDone') renderReserveDoneModal();
@@ -4470,6 +4622,7 @@ function renderMenuModal(){
   const opts = selectedOptions(m, sel);
   const unit = Number(m.price) + opts.reduce((s,o) => s + o.price, 0);
   const qty = md.qty || 1;
+  const mdDiscPer = takeoutDiscountPerUnitFor(m);   // [v10 #36] 포장 치킨 할인 (popup 표시가 · 합계 일치)
   const photoTop = md.compact ? '' : `<div class="md-photo">${menuThumbHTML(m)}${m.badge ? `<span class="menu-badge" style="top:10px;left:10px">${esc(m.badge)}</span>` : ''}</div>`;
   const descHtml = md.compact ? '' : `<div class="md-desc">${esc(m.desc || '')}</div>`;
   const groupsHtml = groups.length ? groups.map(g => `<div class="md-group"><div class="md-group-title">${esc(g.title)}</div><div class="opt-chips">${g.options.map(o => {
@@ -4481,13 +4634,14 @@ function renderMenuModal(){
       <div class="modal-head"><h3>${md.compact ? '⚡ 빠른 옵션 선택' : '메뉴 상세 · 옵션 선택'}</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
       <div class="modal-body">
         ${photoTop}
-        <div class="md-title-row"><div class="md-name">${esc(m.name)}</div><div class="md-price">${Number(m.price).toLocaleString()}원</div></div>
+        <div class="md-title-row"><div class="md-name">${esc(m.name)}</div><div class="md-price">${mdDiscPer > 0 ? `<s class="md-price-orig">${Number(m.price).toLocaleString()}원</s> <b class="md-price-sale">${(Number(m.price) - mdDiscPer).toLocaleString()}원</b>` : `${Number(m.price).toLocaleString()}원`}</div></div>
         ${descHtml}
         ${groupsHtml || '<div class="md-desc">옵션 없이 바로 담을 수 있어요.</div>'}
         <div class="qty-row"><span class="md-group-title" style="margin:0">수량</span>
           <div class="qty-ctrl"><button data-action="modal-qty-dec" type="button" aria-label="수량 줄이기">−</button><span id="modalQty">${qty}</span><button data-action="modal-qty-inc" type="button" aria-label="수량 늘리기">+</button></div>
         </div>
-        <div class="md-foot"><div class="md-total" id="modalTotal">${(unit * qty).toLocaleString()}원</div><button class="md-add" data-action="modal-add" type="button">장바구니 담기</button></div>
+        ${mdDiscPer > 0 ? `<div class="md-disc-note" data-modal-discount="1">포장 치킨 할인 -${(mdDiscPer * qty).toLocaleString()}원 (1마리당 ${mdDiscPer.toLocaleString()}원)</div>` : ''}
+        <div class="md-foot"><div class="md-total" id="modalTotal">${((unit - mdDiscPer) * qty).toLocaleString()}원</div><button class="md-add" data-action="modal-add" type="button">장바구니 담기</button></div>
       </div>
     </div>
   </div>`;
@@ -4555,8 +4709,9 @@ function renderMenuManageModal(){
   const rows = menus.map((m,i) => {
     const isSold = !!m.soldOut;
     const isTakeout = m.takeout !== false;
+    const isHidden = !!m.hidden;   // [v10 #37] 고객 화면 비노출(숨김)
     const confirmDel = md.confirmDeleteId === m.id;
-    return `<div class="mm-row ${isSold ? 'soldout' : ''}" data-menu-id="${esc(m.id)}" data-takeout="${isTakeout ? '1' : '0'}">
+    return `<div class="mm-row ${isSold ? 'soldout' : ''}${isHidden ? ' mm-hidden-row' : ''}" data-menu-id="${esc(m.id)}" data-takeout="${isTakeout ? '1' : '0'}" data-hidden="${isHidden ? '1' : '0'}">
       <div class="mm-order">
         <button class="order-btn2" data-action="mm-move" data-menu-id="${esc(m.id)}" data-dir="-1" type="button" ${i === 0 ? 'disabled' : ''} aria-label="위로 이동">▲</button>
         <button class="order-btn2" data-action="mm-move" data-menu-id="${esc(m.id)}" data-dir="1" type="button" ${i === menus.length - 1 ? 'disabled' : ''} aria-label="아래로 이동">▼</button>
@@ -4564,11 +4719,12 @@ function renderMenuManageModal(){
       <div class="mm-thumb">${menuThumbHTML(m)}</div>
       <div class="mm-info">
         <div class="mm-name"><span class="mm-cat">${esc(m.category || '기타')}</span>${esc(m.name)}<span class="mm-takeout-tag ${isTakeout ? '' : 'hall'}">${isTakeout ? '포장' : '홀 전용'}</span></div>
-        <div class="mm-meta">${Number(m.price).toLocaleString()}원${m.boneEnabled ? ` · 순살 +${Number(m.boneExtra || 0).toLocaleString()}원` : ''}${m.spiceEnabled ? ' · 매운맛' : ''}${m.addonEnabled ? ' · 추가선택' : ''}${m.photo ? ' · 📷 사진' : ''}${m.featured ? ' · ⭐ 대표 세트' : ''}${isSold ? ' · <b style="color:#b91c1c">품절</b>' : ''}</div>
+        <div class="mm-meta">${Number(m.price).toLocaleString()}원${m.boneEnabled ? ` · 순살 +${Number(m.boneExtra || 0).toLocaleString()}원` : ''}${m.spiceEnabled ? ' · 매운맛' : ''}${m.addonEnabled ? ' · 추가선택' : ''}${m.photo ? ' · 📷 사진' : ''}${m.featured ? ' · ⭐ 대표 세트' : ''}${isSold ? ' · <b style="color:#b91c1c">품절</b>' : ''}${isHidden ? ' · <b style="color:#475569">비노출</b>' : ''}</div>
       </div>
       <div class="mm-btns">
         <button class="mm-btn ${isSold ? 'soldout-on' : 'soldout-off'}" data-action="mm-soldout" data-menu-id="${esc(m.id)}" type="button">${isSold ? '품절' : '판매중'}</button>
         <button class="mm-btn ${isTakeout ? 'takeout-on' : 'takeout-off'}" data-action="mm-takeout" data-menu-id="${esc(m.id)}" type="button" aria-pressed="${isTakeout ? 'true' : 'false'}" title="1탭으로 포장 가능 / 홀 전용 전환">${isTakeout ? '포장 가능' : '홀 전용'}</button>
+        <button class="mm-btn ${isHidden ? 'hidden-on' : 'hidden-off'}" data-action="mm-hidden" data-menu-id="${esc(m.id)}" type="button" aria-pressed="${isHidden ? 'true' : 'false'}" title="1탭으로 고객 화면 노출 / 비노출(숨김) 전환">${isHidden ? '비노출(숨김)' : '노출'}</button>
         <button class="mm-btn edit" data-action="mm-edit" data-menu-id="${esc(m.id)}" type="button">수정</button>
         ${confirmDel
           ? `<button class="mm-btn" data-action="mm-delete-confirm" data-menu-id="${esc(m.id)}" type="button" style="background:#dc2626;border-color:#dc2626;color:#fff">삭제 확정</button><button class="mm-btn" data-action="mm-delete-cancel" type="button">취소</button>`
@@ -4680,7 +4836,7 @@ function renderAnnounceModal(){
 }
 function renderQuickModal(){
   const md = ui.modal;
-  const menus = state.store.menus.filter(m => !isQuickMetaId(m.id)); // #8 예약 행 제외
+  const menus = state.store.menus.filter(m => !isQuickMetaId(m.id) && !m.hidden); // #8 예약 행 · [v10 #37] 비노출 제외
   const selMenu = findMenu(md.menuId) || findMenu('fried') || menus[0] || null;
   if(selMenu && md.menuId !== selMenu.id && md.menuId == null){ md.menuId = selMenu.id; md.price = String(selMenu.price); }
   const listHtml = state.quickSales.length ? state.quickSales.slice().reverse().map(q => `
@@ -5394,7 +5550,7 @@ function openNoticeHolidayModal(){
     resRadiusKm: state.shopMeta.reserveRadiusKm, resRemindMin: state.shopMeta.reserveRemindMin,
     printTiming: (state.shopMeta.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept'),
     cancelMode: cancelPolicy().mode, cancelCutoffMin: cancelPolicy().cutoffMin,
-    smsAuthEnabled: !!state.shopMeta.smsAuthEnabled, error:'' };   // [v7 #30] · [v9 #34] SMS 인증
+    smsAuthEnabled: !!state.shopMeta.smsAuthEnabled, takeoutChickenDiscount: takeoutDiscountSetting(), error:'' };   // [v7 #30] · [v9 #34] SMS 인증 · [v10 #36] 치킨 포장 할인
   renderModal();
 }
 function renderNoticeHolidayModal(){
@@ -5482,6 +5638,12 @@ function renderNoticeHolidayModal(){
           </div>
           <div class="sh-hint">적용하면 이 기기에서 그 번호로 <b>첫 주문</b>할 때 4자리 인증번호를 확인한 뒤 주문돼요. 시연 모드 테스트 번호: <b>1234</b> · 정식 오픈 후 실제 문자 발송으로 연동합니다.</div>
         </div>
+        <div class="nh-sec" id="nhTakeoutDiscountSection" data-takeout-discount-settings="1"><h4>🛍️ 치킨 포장 할인 금액</h4>
+          <div class="wc-btns" id="nhTakeoutDiscountRow" role="group" aria-label="치킨 포장 할인 금액">
+            ${TAKEOUT_DISCOUNT_OPTIONS.map(v => `<button class="wc-chip ${Number(md.takeoutChickenDiscount) === v ? 'on' : ''}" data-action="nh-takeout-discount" data-amount="${v}" type="button" aria-pressed="${Number(md.takeoutChickenDiscount) === v ? 'true' : 'false'}">${v === 0 ? '0원' : v.toLocaleString() + '원'}${v === TAKEOUT_DISCOUNT_DEFAULT ? ' (기본)' : ''}</button>`).join('')}
+          </div>
+          <div class="sh-hint">포장 주문에서 <b>치킨 단품 1마리당</b> 자동 할인 (세트·안주·음료·주류·홀 주문 제외). 현재: <b>${Number(md.takeoutChickenDiscount) === 0 ? '할인 없음' : Number(md.takeoutChickenDiscount).toLocaleString() + '원 할인'}</b></div>
+        </div>
         ${md.error ? `<div class="rv-err" id="nhError">${esc(md.error)}</div>` : ''}
         <div class="ann-actions">
           <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
@@ -5509,6 +5671,7 @@ function saveNoticeHoliday(){
   state.announcement = { on: !!md.annOn, text: annText, updatedAt: Date.now() };
   state.shopMeta.printTiming = md.printTiming === 'on_arrival' ? 'on_arrival' : 'after_accept';
   state.shopMeta.smsAuthEnabled = !!md.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF
+  state.shopMeta.takeoutChickenDiscount = (md.takeoutChickenDiscount != null && TAKEOUT_DISCOUNT_OPTIONS.includes(Number(md.takeoutChickenDiscount))) ? Number(md.takeoutChickenDiscount) : TAKEOUT_DISCOUNT_DEFAULT;   // [v10 #36]
   state.shopMeta.cancelMode = CANCEL_MODES.includes(md.cancelMode) ? md.cancelMode : 'pickup_before';   // [v7 #30]
   state.shopMeta.cancelCutoffMin = CANCEL_CUTOFF_OPTIONS.includes(Number(md.cancelCutoffMin)) ? Number(md.cancelCutoffMin) : CANCEL_DEFAULT_CUTOFF;
   ui.modal = null;
@@ -5719,6 +5882,7 @@ function openShopConfig(){
     gpsLat: s.gpsLat, gpsLng: s.gpsLng, gpsRadiusM: s.gpsRadiusM, tableCount: s.tableCount,
     cancelMode: cp.mode, cancelCutoffMin: cp.cutoffMin,
     smsAuthEnabled: !!state.shopMeta.smsAuthEnabled,   // [v9 #34]
+    takeoutChickenDiscount: takeoutDiscountSetting(),   // [v10 #36] 치킨 포장 할인 금액
     origins: (s.origins || []).map(o => ({ items:o.items || '', origin:o.origin || '' }))
   } };
   renderModal();
@@ -5769,6 +5933,13 @@ function renderShopModal(){
           </div>
           <div class="sh-hint">적용하면 이 기기에서 그 번호로 <b>첫 주문</b>할 때 4자리 인증번호를 확인한 뒤 주문돼요. 시연 모드 테스트 번호: <b>1234</b> · 정식 오픈 후 실제 문자 발송으로 연동합니다. (선결제는 비용 문제로 제외)</div>
         </div>
+        <div class="sh-section" id="shTakeoutDiscountSection" data-takeout-discount-settings="1">
+          <h4>🛍️ 치킨 포장 할인 금액</h4>
+          <div class="wc-btns" id="shTakeoutDiscountRow" role="group" aria-label="치킨 포장 할인 금액">
+            ${TAKEOUT_DISCOUNT_OPTIONS.map(v => `<button class="wc-chip ${Number(d.takeoutChickenDiscount) === v ? 'on' : ''}" data-action="sh-takeout-discount" data-amount="${v}" type="button" aria-pressed="${Number(d.takeoutChickenDiscount) === v ? 'true' : 'false'}">${v === 0 ? '0원' : v.toLocaleString() + '원'}${v === TAKEOUT_DISCOUNT_DEFAULT ? ' (기본)' : ''}</button>`).join('')}
+          </div>
+          <div class="sh-hint">포장 주문에서 <b>치킨 단품 1마리당</b> 자동 할인돼요 (세트·안주·음료·주류·홀 주문 제외). 고객 포장 메뉴에 <b>취소선 정가 → 할인가</b>와 <b>포장 -N원</b> 배지가 표시됩니다. 현재: <b id="shTakeoutDiscountSummary">${Number(d.takeoutChickenDiscount) === 0 ? '할인 없음' : Number(d.takeoutChickenDiscount).toLocaleString() + '원 할인'}</b></div>
+        </div>
         <div class="sh-section">
           <h4>🪑 홀 주문 · 테이블 · GPS 위치 확인</h4>
           <div class="sh-grid">
@@ -5777,7 +5948,7 @@ function renderShopModal(){
             <div class="mm-field"><label for="shGpsLat">가게 위도 (Latitude)</label><input id="shGpsLat" type="number" step="0.000001" value="${esc(d.gpsLat)}"></div>
             <div class="mm-field"><label for="shGpsLng">가게 경도 (Longitude)</label><input id="shGpsLng" type="number" step="0.000001" value="${esc(d.gpsLng)}"></div>
           </div>
-          <div class="sh-hint">일반 QR로 들어온 고객이 가게 반경 <b>${esc(d.gpsRadiusM)}m</b> 안이면 <b>[매장 식사 / 포장]</b> 선택 팝업, 밖이면 <b>[포장 주문]</b> 확인 팝업을 봅니다. 위치 권한 거부·실패 시에는 수동 선택 팝업으로 대체됩니다. 테이블 QR 주소는 <code>?t=번호</code> (예: <code>?t=3</code> 또는 <code>#customer?t=3</code>)입니다.</div>
+          <div class="sh-hint">일반 QR로 들어온 고객이 가게 반경 <b>${esc(d.gpsRadiusM)}m</b> 안이면 <b>[매장 식사 / 포장]</b> 선택 팝업, 밖이면 <b>[포장 주문]</b> 확인 팝업을 봅니다. 위치 권한 거부·실패 시에는 수동 선택 팝업으로 대체됩니다. <b>공통 QR 주소는 <code>?mode=hall</code></b> — 매장에 공통 QR 1장만 붙이고 손님이 테이블 번호를 골라요 (예전 테이블별 <code>?t=번호</code> 주소도 그대로 호환됩니다).</div>
         </div>
         <div class="sh-section">
           <h4>📞 연락처 · 위치 · 길찾기</h4>
@@ -5859,6 +6030,7 @@ function saveShopConfig(){
   state.shopMeta.cancelMode = CANCEL_MODES.includes(d.cancelMode) ? d.cancelMode : 'pickup_before';   // [v7 #30]
   state.shopMeta.cancelCutoffMin = CANCEL_CUTOFF_OPTIONS.includes(Number(d.cancelCutoffMin)) ? Number(d.cancelCutoffMin) : CANCEL_DEFAULT_CUTOFF;
   state.shopMeta.smsAuthEnabled = !!d.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF
+  state.shopMeta.takeoutChickenDiscount = (d.takeoutChickenDiscount != null && TAKEOUT_DISCOUNT_OPTIONS.includes(Number(d.takeoutChickenDiscount))) ? Number(d.takeoutChickenDiscount) : TAKEOUT_DISCOUNT_DEFAULT;   // [v10 #36] 치킨 포장 할인 금액
   ui.modal = null;
   pushState();
   renderModal();
@@ -5881,11 +6053,13 @@ function modeFromHash(){
   return MODES.includes(h) ? h : 'customer';
 }
 function parseEntryParams(){
-  const out = { table: null, hashMode: '', hasHash: false };
+  const out = { table: null, hashMode: '', hasHash: false, mode: '' };
   try{
     const q = new URLSearchParams(location.search || '');
     const t = q.get('t') || q.get('table');
     if(t != null) out.table = t;
+    const md = String(q.get('mode') || '').toLowerCase();   // [v10 #39] ?mode=hall → 공통 QR (테이블 번호 선택부터)
+    if(md) out.mode = md;
   }catch(e){}
   const raw = (location.hash || '').replace(/^#/, '');
   out.hasHash = !!raw;
@@ -5896,6 +6070,8 @@ function parseEntryParams(){
       const hp = new URLSearchParams(parts[1]);
       const t = hp.get('t') || hp.get('table');
       if(t != null) out.table = t;
+      const md = String(hp.get('mode') || '').toLowerCase();
+      if(md) out.mode = md;
     }catch(e){}
   }
   return out;
@@ -5963,7 +6139,7 @@ function applyWaitDirect(){
 }
 function openMenuModal(menuId){
   const m = findMenu(menuId);
-  if(!m || m.soldOut || (!isDineIn() && m.takeout === false)){
+  if(!m || m.soldOut || m.hidden || (!isDineIn() && m.takeout === false)){
     toast(!m ? '메뉴를 찾을 수 없어요.' : ((!isDineIn() && m.takeout === false) ? '홀 전용 메뉴예요. 홀(매장) 주문으로 전환하면 담을 수 있어요.' : '품절된 메뉴예요.'));
     return;
   }
@@ -5990,7 +6166,7 @@ function addFromModal(){
   const md = ui.modal;
   if(!md || md.type !== 'menu') return;
   const m = findMenu(md.menuId);
-  if(!m || m.soldOut){ ui.modal = null; renderModal(); toast('품절된 메뉴예요.'); return; }
+  if(!m || m.soldOut || m.hidden){ ui.modal = null; renderModal(); toast('품절된 메뉴예요.'); return; }
   if(!isDineIn() && m.takeout === false){ ui.modal = null; renderModal(); toast('홀 전용 메뉴예요. 홀(매장) 주문으로 전환하면 담을 수 있어요.'); return; }
   if(addRegularLine(m, md.sel, md.qty || 1)){
     const addedQty = md.qty || 1;
@@ -6073,7 +6249,7 @@ function openMenuManage(){
 function newMenuForm(){
   const md = ui.modal;
   const cat = (ui.cat !== '전체') ? ui.cat : '치킨';
-  md.form = { mode:'new', menuId:null, category: cat, name:'', price:'', desc:'', photo:null, photoChanged:false, takeout:true, boneEnabled:false, boneExtra:'2000', spiceEnabled:false, addonEnabled:false, error:'' };
+  md.form = { mode:'new', menuId:null, category: cat, name:'', price:'', desc:'', photo:null, photoChanged:false, takeout:true, hidden:false, boneEnabled:false, boneExtra:'2000', spiceEnabled:false, addonEnabled:false, error:'' };
   md.confirmDeleteId = null;
   renderModal();
   const f = document.getElementById('mmForm'); if(f) f.scrollIntoView({ block:'nearest' });
@@ -6111,7 +6287,7 @@ function saveMenuForm(){
   } else {
     const m = {
       id: 'm_' + Date.now().toString(36) + Math.random().toString(36).slice(2,5),
-      category: f.category, name, desc, price, badge:'', img:'default', photo: f.photo || null, soldOut:false, takeout: f.takeout !== false, featured:false,
+      category: f.category, name, desc, price, badge:'', img:'default', photo: f.photo || null, soldOut:false, takeout: f.takeout !== false, featured:false, hidden:false,
       boneEnabled: !!f.boneEnabled, boneExtra: boneExtra || 0, spiceEnabled: !!f.spiceEnabled, addonEnabled: !!f.addonEnabled, extraGroups:[]
     };
     state.store.menus.push(m);
@@ -6145,6 +6321,7 @@ function toggleMenuTakeout(id){
   pushState();
   toast(m.takeout ? `‘${m.name}’ 포장 가능 — 고객 포장 화면에 보여요.` : `‘${m.name}’ 홀 전용 — 고객 포장 화면에서 숨겨요.`);
 }
+/* [v10 #37] toggleMenuHidden 은 아래 [v10] 헬퍼 구역에 정의 (pushState → v8.1 스크롤 유지 헬퍼 그대로 작동) */
 function setHoursMode(mode){
   if(!HOURS_MODES.includes(mode)) return;
   state.store.hours = normalizeHours(Object.assign({}, state.store.hours, { mode }));
@@ -6556,7 +6733,10 @@ function msIso(v){ if(!v) return null; const t = (typeof v === 'number') ? v : D
 function orderToRow(o){
   const tl = { acceptedAt: msIso(o.acceptedAt), readyAt: msIso(o.readyAt), pickedAt: msIso(o.pickedAt), noshowAt: msIso(o.noshowAt), cookStartedAt: msIso(o.cookStartedAt), stockDeducted: !!o.stockDeducted,
     cancelledAt: msIso(o.cancelledAt), cancelledBy: o.cancelledBy || null, stockRestored: !!o.stockRestored };   // [v7 #30] 취소 시각·취소 주체·재고 1회 복구 멱등 플래그
+  if(o.tableChangedAt) tl.tableChangedAt = msIso(o.tableChangedAt);   // [v10 #38] 사장님 테이블 변경 시각 (변경된 주문에만 기록 → 기존 주문 시그니처 무변경)
   const pay = normPayment(o.payment, o.total);
+  const td = Number(o.takeoutDiscount) || 0;   // [v10 #36] 치킨 포장 할인 (0원이면 payment_json 키를 넣지 않아 기존 주문 시그니처 유지)
+  const payDisc = td > 0 ? { subtotal: Number(o.subtotal != null ? o.subtotal : ((Number(o.total) || 0) + td)), takeoutDiscount: td, takeoutDiscountPerUnit: Number(o.takeoutDiscountPerUnit) || 0 } : {};
   return {
     id: String(o.id),
     order_no: Number(o.no) || 0,
@@ -6573,7 +6753,7 @@ function orderToRow(o){
     pickup_at: msIso(o.pickupAt),
     time_changed_count: Number(o.notifySeq) || 0,
     printed_at: null,
-    payment_json: Object.assign({}, pay, { timeline: tl }, o.reservation ? { reservation: o.reservation } : {}),
+    payment_json: Object.assign({}, pay, { timeline: tl }, payDisc, o.reservation ? { reservation: o.reservation } : {}),
     is_bulk: isBulkOrder({ items: o.items || [], total: o.total })
   };
 }
@@ -6623,7 +6803,11 @@ function orderFromRow(row, prev){
     pendingMinutes: (prev && status === 'new' && prev.pendingMinutes != null) ? prev.pendingMinutes : null,
     notifySeq: Number(row.time_changed_count) || 0,
     reprints: prev ? (prev.reprints || 0) : 0,
-    payment: normPayment(payRaw, Number(row.total_price) || 0)
+    payment: normPayment(payRaw, Number(row.total_price) || 0),
+    subtotal: payRaw.subtotal != null ? Number(payRaw.subtotal) : ((Number(row.total_price) || 0) + (Number(payRaw.takeoutDiscount) || 0)),   // [v10 #36]
+    takeoutDiscount: Number(payRaw.takeoutDiscount) || 0,   // [v10 #36]
+    takeoutDiscountPerUnit: Number(payRaw.takeoutDiscountPerUnit) || 0,   // [v10 #36]
+    tableChangedAt: dbMs(tl.tableChangedAt)   // [v10 #38]
   };
 }
 
@@ -6787,6 +6971,7 @@ function canonMenu(m, idx){
     spiceEnabled: !!m.spiceEnabled, addonEnabled: !!m.addonEnabled,
     extraGroups: canonExtraGroups(m.extraGroups),
     photo,
+    hidden: !!m.hidden,   // [v10 #37] 고객 화면 비노출(숨김)
     sort_order: Number.isInteger(idx) ? idx : (Number(m.sort_order) || 0)
   };
 }
@@ -6799,6 +6984,7 @@ function menuRowToLocal(row){
     soldOut: !!row.sold_out, takeout: !row.dine_in_only, featured: !!row.is_recommended,
     boneEnabled: !!opt.boneEnabled, boneExtra: Number(opt.boneExtra) || 0, spiceEnabled: !!opt.spiceEnabled,
     addonEnabled: !!opt.addonEnabled, extraGroups: canonExtraGroups(opt.extraGroups),
+    hidden: !!opt.hidden,   // [v10 #37]
     sort_order: Number(row.sort_order) || 0
   };
 }
@@ -6815,7 +7001,7 @@ function menuRowFromLocal(m, idx){
     id: c.id, name: c.name, category: c.category, price: c.price, description: c.description,
     dine_in_only: c.dine_in_only, sold_out: c.sold_out, is_recommended: c.is_recommended,
     image_url: c.photo,
-    options_json: { v: 1, badge: c.badge, img: c.img, boneEnabled: c.boneEnabled, boneExtra: c.boneExtra, spiceEnabled: c.spiceEnabled, addonEnabled: c.addonEnabled, extraGroups: c.extraGroups },
+    options_json: { v: 1, badge: c.badge, img: c.img, boneEnabled: c.boneEnabled, boneExtra: c.boneExtra, spiceEnabled: c.spiceEnabled, addonEnabled: c.addonEnabled, extraGroups: c.extraGroups, hidden: c.hidden },
     sort_order: c.sort_order
   };
 }
@@ -6956,6 +7142,7 @@ async function cloudInitialLoad(){
   if(applyQuickSalesRow(all.mRows, true)) changed = true;
   if(applyShopMetaRow(all.mRows, true)) changed = true;
   if(migrateV5Drinks()) changed = true;   // [v5 #13] 음료·주류 7종 1회 추가 → 다음 push 에서 DB에 upsert
+  if(migrateV10MenuBoard()) changed = true;   // [v10 #40] 실물 메뉴판 기준 가격·신규 주류·추가옵션·원산지 1회 반영 → 다음 push 에서 DB에 upsert
   const res = mergeRemoteOrders(Array.isArray(all.oRows) ? all.oRows : [], true);
   if(res.changed) changed = true;
   cloud.ready = true;
@@ -6973,7 +7160,8 @@ async function cloudPollOnce(){
     const all = await cloudFetchAll();
     let changed = false;
     if(applySettingsRows(all.sRows, false)) changed = true;
-    if(applyMenuRows(all.mRows, false)) changed = true;
+    const v10MenuChanged = applyMenuRows(all.mRows, false);
+    if(v10MenuChanged){ changed = true; pruneCart(); }   // [v10 #37] 다른 기기에서 메뉴 비노출/품절 변경 → 고객 장바구니에서도 즉시 제거
     if(applyQuickSalesRow(all.mRows, false)) changed = true;
     if(applyShopMetaRow(all.mRows, false)) changed = true;
     const res = mergeRemoteOrders(Array.isArray(all.oRows) ? all.oRows : [], false);
@@ -7056,6 +7244,7 @@ function handleClick(e){
     case 'sh-cancel-cutoff': if(ui.modal && ui.modal.type === 'shop'){ const m = Number(el.dataset.min); if(CANCEL_CUTOFF_OPTIONS.includes(m)) ui.modal.draft.cancelCutoffMin = m; ui.modal.error = ''; renderModal(); } break;
     case 'sh-close-chip': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.closeTime = el.dataset.time; ui.modal.error = ''; renderModal(); } break;   // [v9 #32]
     case 'sh-sms-auth': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.smsAuthEnabled = el.dataset.on === '1'; ui.modal.error = ''; renderModal(); } break;   // [v9 #34]
+    case 'sh-takeout-discount': if(ui.modal && ui.modal.type === 'shop'){ const amt = Number(el.dataset.amount); if(TAKEOUT_DISCOUNT_OPTIONS.includes(amt)) ui.modal.draft.takeoutChickenDiscount = amt; ui.modal.error = ''; renderModal(); } break;   // [v10 #36]
     case 'demo-clear-orders': demoClearOrders(); break;
     case 'photo-on': setPhotoPopup(true); break;
     case 'photo-off': setPhotoPopup(false); break;
@@ -7081,7 +7270,7 @@ function handleClick(e){
     case 'switch-order-type':
       if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32] 영업 마감 중에는 주문 유형 전환(주문 시작) 차단 · 메뉴 구경은 유지
       if(el.dataset.type === 'DINE_IN'){
-        if(ui.tableLocked && ui.tableNumber){ setOrderType('DINE_IN'); toast(`🪑 홀 주문 · 테이블 ${ui.tableNumber}번 고정`); break; }
+        if(ui.tableLocked && ui.tableNumber){ setOrderType('DINE_IN'); toast(`🪑 홀 주문 · 테이블 ${ui.tableNumber}번 고정 · 변경은 직원에게 요청해 주세요`); break; }
         ui.orderType = 'DINE_IN';
         ui.entryPopup = null;
         ui.tablePicker = true;
@@ -7135,8 +7324,9 @@ function handleClick(e){
       const tno = Number(el.dataset.table);
       if(Number.isInteger(tno) && tno >= 1){
         ui.tableNumber = tno; ui.orderType = 'DINE_IN'; ui.tablePicker = false; ui.entryPopup = null;
+        ui.tableLocked = true;   // [v10 #38] 한 번 고른 테이블 번호는 고정 · 변경은 사장님(직원)만 승인
         ui.phoneSubmitted = false; hidePhoneError(); pruneCart(); renderAll();
-        toast(`🪑 테이블 ${tno}번 선택 · 홀 주문으로 진행합니다.`);
+        toast(`🪑 테이블 ${tno}번 선택 · 테이블 번호가 고정돼요 (변경은 직원에게 요청)`);
       }
       break;
     }
@@ -7175,6 +7365,11 @@ function handleClick(e){
     case 'start-cooking': startCooking(orderId); break;
     case 'open-table-total': ui.modal = { type:'tableTotal', tableNumber: Number(el.dataset.table) }; renderModal(); break;
     case 'table-total-paid': settleTableTotal(el.dataset.table); break;
+    case 'open-table-change': openTableChangeModal(orderId); break;   // [v10 #38] 사장님 전용 테이블 변경 승인
+    case 'table-change-pick': if(ui.modal && ui.modal.type === 'tableChange'){ const t = Number(el.dataset.table); if(Number.isInteger(t) && t >= 1) ui.modal.selected = t; ui.modal.error = ''; renderModal(); } break;
+    case 'table-change-confirm': applyTableChange(); break;
+    case 'open-qr': openQrModal(); break;   // [v10 #39] 공통 QR 1종 관리
+    case 'qr-copy-link': copyQrLink(); break;
     case 'accept': acceptOrder(orderId); break;
     case 'ready': markReady(orderId); break;
     case 'picked': markPicked(orderId); break;
@@ -7191,6 +7386,7 @@ function handleClick(e){
     case 'mm-move': moveMenu(el.dataset.menuId, Number(el.dataset.dir)); break;
     case 'mm-soldout': toggleMenuSoldOut(el.dataset.menuId); break;
     case 'mm-takeout': toggleMenuTakeout(el.dataset.menuId); break;
+    case 'mm-hidden': toggleMenuHidden(el.dataset.menuId); break;   // [v10 #37] 고객 화면 노출 / 비노출(숨김)
     case 'mm-delete': ui.modal.confirmDeleteId = el.dataset.menuId; renderModal(); break;
     case 'mm-delete-cancel': ui.modal.confirmDeleteId = null; renderModal(); break;
     case 'mm-delete-confirm': confirmDeleteMenu(el.dataset.menuId); break;
@@ -7272,6 +7468,7 @@ function handleClick(e){
     case 'nh-cancel-cutoff': if(ui.modal && ui.modal.type === 'noticeHoliday'){ const m = Number(el.dataset.min); if(CANCEL_CUTOFF_OPTIONS.includes(m)) ui.modal.cancelCutoffMin = m; renderModal(); } break;
     case 'nh-close-chip': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.closeTime = el.dataset.time; ui.modal.error = ''; renderModal(); } break;   // [v9 #32]
     case 'nh-sms-auth': if(ui.modal && ui.modal.type === 'noticeHoliday'){ ui.modal.smsAuthEnabled = el.dataset.on === '1'; ui.modal.error = ''; renderModal(); } break;   // [v9 #34]
+    case 'nh-takeout-discount': if(ui.modal && ui.modal.type === 'noticeHoliday'){ const amt = Number(el.dataset.amount); if(TAKEOUT_DISCOUNT_OPTIONS.includes(amt)) ui.modal.takeoutChickenDiscount = amt; ui.modal.error = ''; renderModal(); } break;   // [v10 #36]
     case 'nh-save': saveNoticeHoliday(); break;
     case 'open-today-setup': ui.modal = { type:'todaySetup', error:'' }; renderModal(); break;
     case 'setup-wait': if(isValidPickup(Number(el.dataset.wait))){ state.waitMinutes = Number(el.dataset.wait); pushState(); renderModal(); toast(`⏱ 기본 대기 시간을 ${el.dataset.wait}분으로 설정했어요.`); } break;
@@ -7604,14 +7801,15 @@ function myReorderHistory(){
   (state.orders || []).forEach(o => { if(o && (o.phoneNorm || normalizePhone(o.phone)) === pn) map.set(o.id, o); });
   (ui.myHistory || []).forEach(o => { if(o && (o.phoneNorm || normalizePhone(o.phone)) === pn && !map.has(o.id)) map.set(o.id, o); });
   const list = Array.from(map.values()).filter(o => o.orderType !== 'DINE_IN' && !isReservationOrder(o)
-    && o.status !== 'cancelled' && o.status !== 'noshow' && Array.isArray(o.items) && o.items.length);
+    && o.status !== 'cancelled' && o.status !== 'noshow' && Array.isArray(o.items) && o.items.length
+    && o.items.some(it => { const m = (it && !it.immediate) ? findMenu(it.menuId) : null; return !!(m && !m.hidden); }));   // [v10 #37] 비노출 메뉴만 있는 주문은 카드에서 제외
   list.sort((a,b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
   return { phoneNorm: pn, last4: pn.slice(-4), list };
 }
 function reorderItemOk(it){
   if(!it || it.immediate) return null;
   const m = findMenu(it.menuId);
-  if(!m || m.soldOut || m.takeout === false) return null;
+  if(!m || m.soldOut || m.hidden || m.takeout === false) return null;
   return m;
 }
 function reorderItemLabel(it){
@@ -7633,7 +7831,7 @@ function reorderFrequentPick(list, latest){
     });
   });
   const latestIds = new Set(((latest && latest.items) || []).map(it => it && it.menuId).filter(Boolean));
-  const cands = Object.keys(counts).filter(id => counts[id] >= 2);
+  const cands = Object.keys(counts).filter(id => { if(counts[id] < 2) return false; const m = findMenu(id); return !!(m && !m.hidden); });   // [v10 #37] 비노출 제외
   if(!cands.length) return null;
   const others = cands.filter(id => !latestIds.has(id));
   const pool = others.length ? others : cands;
@@ -7654,7 +7852,7 @@ function renderReorderCard(){
   const open = businessStatus().open;
   const latest = h.list[0];
   const freq = reorderFrequentPick(h.list, latest);
-  const latestItems = latest.items || [];
+  const latestItems = (latest.items || []).filter(it => { const m = it ? findMenu(it.menuId) : null; return !(m && m.hidden); });   // [v10 #37] 비노출 메뉴는 다시 주문 카드에서도 숨김
   const okCount = latestItems.filter(it => !!reorderItemOk(it)).length;
   const exNames = latestItems.filter(it => !reorderItemOk(it)).map(it => (it.name || (findMenu(it.menuId) && findMenu(it.menuId).name) || '메뉴'));
   const latestState = okCount === 0 ? 'off' : (exNames.length ? 'partial' : 'on');
@@ -7664,12 +7862,14 @@ function renderReorderCard(){
   let freqHtml = '';
   if(freq){
     const fm = findMenu(freq.menuId);
-    const fok = !!(fm && !fm.soldOut && fm.takeout !== false);
+    const fok = !!(fm && !fm.soldOut && !fm.hidden && fm.takeout !== false);
+    const fDisc = (fm && fok) ? takeoutDiscountPerUnitFor(fm) : 0;   // [v10 #36] 포장 치킨 할인가 반영
+    const fPriceHtml = fm ? (fDisc > 0 ? `<s class="menu-price-orig">${Number(fm.price).toLocaleString()}원</s> <b class="menu-price-sale">${(Number(fm.price) - fDisc).toLocaleString()}원</b>` : `${Number(fm.price).toLocaleString()}원`) : '';
     freqHtml = `<div class="reorder-item frequent" data-reorder-item="frequent" data-menu-id="${esc(freq.menuId)}" data-available="${fok ? '1' : '0'}">
       <div class="reorder-info">
         <div class="reorder-tag">자주 시킨 메뉴 · ${freq.count}회</div>
         <div class="reorder-name">${esc(freq.name || (fm && fm.name) || '메뉴')}</div>
-        ${fok ? (fm ? `<div class="reorder-total">${Number(fm.price).toLocaleString()}원</div>` : '') : '<div class="reorder-sub">현재 품절 · 제외 안내</div>'}
+        ${fok ? (fm ? `<div class="reorder-total">${fPriceHtml}</div>` : '') : '<div class="reorder-sub">현재 품절 · 제외 안내</div>'}
       </div>
       <button class="reorder-btn ${(!fok || !open) ? 'off' : ''}" data-action="reorder-frequent" data-menu-id="${esc(freq.menuId)}" type="button" ${(!fok || !open) ? 'disabled' : ''}>${fok ? '다시 담기' : '품절'}</button>
     </div>`;
@@ -7693,7 +7893,7 @@ function renderReorderCard(){
     <div class="reorder-note">내 폰에 저장된 본인 번호의 주문만 보여요 (개인정보 보호)</div>
   </div>`;
   const fm2 = freq ? findMenu(freq.menuId) : null;
-  const key = [open ? 1 : 0, h.last4, latest.id, latestState, exNames.join(','), freq ? (freq.menuId + ':' + freq.count + ':' + (fm2 ? ((fm2.soldOut ? 's' : 'a') + (fm2.takeout === false ? 'd' : '') + ':' + fm2.price) : 'x')) : ''].join('|');
+  const key = [open ? 1 : 0, h.last4, latest.id, latestState, latestText, exNames.join(','), takeoutDiscountSetting(), freq ? (freq.menuId + ':' + freq.count + ':' + (fm2 ? ((fm2.soldOut ? 's' : 'a') + (fm2.takeout === false ? 'd' : '') + (fm2.hidden ? 'h' : '') + ':' + fm2.price) : 'x')) : ''].join('|');
   if(el.dataset.renderKey === key && el.firstElementChild) return;
   if(el.classList.contains('hidden')) el.classList.remove('hidden');
   el.innerHTML = html;
@@ -7711,6 +7911,8 @@ function reorderFromOrder(orderId){
   if(ui.cart.some(l => l.immediate)){ toast('즉시 수령 주문은 단독으로 결제해요. 장바구니를 비우고 담아 주세요.'); return false; }
   const added = [], excluded = [];
   (o.items || []).forEach(it => {
+    const hiddenM = it ? findMenu(it.menuId) : null;
+    if(hiddenM && hiddenM.hidden) return;   // [v10 #37] 비노출 메뉴는 다시 담기에서도 완전히 숨김
     const m = reorderItemOk(it);
     if(!m){ excluded.push((it && it.name) || '메뉴'); return; }
     const opts = (it.options || []).map(op => ({ label:String((op && op.label) || ''), price:Number(op && op.price) || 0 }));
@@ -7734,7 +7936,7 @@ function reorderFromOrder(orderId){
 function reorderFrequent(menuId){
   if(reorderBlockedToast()) return false;
   const m = findMenu(menuId);
-  if(!m || m.soldOut || m.takeout === false){ toast('지금은 품절이라 다시 담을 수 없어요.'); return false; }
+  if(!m || m.soldOut || m.hidden || m.takeout === false){ toast('지금은 품절이라 다시 담을 수 없어요.'); return false; }
   if(ui.cart.some(l => l.immediate)){ toast('즉시 수령 주문은 단독으로 결제해요. 장바구니를 비우고 담아 주세요.'); return false; }
   quickAddMenu(menuId);
   return true;
@@ -7754,6 +7956,224 @@ async function cloudFetchMyHistory(){
     if(sig !== ui.myHistorySig){ ui.myHistory = arr; ui.myHistorySig = sig; renderReorderCard(); }
     return true;
   }catch(e){ return false; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   [v10] #36 치킨 포장 할인 · #37 메뉴 비노출 · #38 테이블 변경 · #39 공통 QR · #40 메뉴판 마이그레이션
+   ═══════════════════════════════════════════════════════════════ */
+function takeoutDiscountSetting(){
+  const v = Number(state.shopMeta && state.shopMeta.takeoutChickenDiscount);
+  return TAKEOUT_DISCOUNT_OPTIONS.includes(v) ? v : TAKEOUT_DISCOUNT_DEFAULT;
+}
+function isChickenDiscountMenu(m){ return !!m && m.category === '치킨'; }   // 치킨 단품만 (세트·안주·음료·주류·추가옵션 제외)
+function takeoutDiscountPerUnitFor(m){
+  if(isDineIn()) return 0;   // 홀(매장) 주문은 할인 없음
+  if(!isChickenDiscountMenu(m)) return 0;
+  return takeoutDiscountSetting();
+}
+function lineDiscountPerUnit(l){
+  if(!l || l.immediate) return 0;
+  if(isDineIn()) return 0;
+  const m = findMenu(l.menuId);
+  const cat = (m && m.category) || l.category || '';
+  if(cat !== '치킨') return 0;
+  return takeoutDiscountSetting();
+}
+function cartTakeoutDiscountQty(){
+  if(isDineIn()) return 0;
+  let n = 0;
+  (ui.cart || []).forEach(l => { if(lineDiscountPerUnit(l) > 0) n += (Number(l.qty) || 0); });
+  return n;
+}
+function cartTakeoutDiscount(){
+  if(isDineIn()) return 0;
+  return (ui.cart || []).reduce((s,l) => s + lineDiscountPerUnit(l) * (Number(l.qty) || 0), 0);
+}
+function cartPayTotal(){ return Math.max(0, cartTotal() - cartTakeoutDiscount()); }
+function orderDiscountQty(o){
+  if(!o || o.orderType === 'DINE_IN') return 0;
+  return (o.items || []).reduce((s,it) => {
+    if(!it || it.immediate) return s;
+    const cat = it.category || ((findMenu(it.menuId) || {}).category) || '';
+    return s + (cat === '치킨' ? (Number(it.qty) || 0) : 0);
+  }, 0);
+}
+
+/* ── [v10 #37] 메뉴별 고객 화면 노출 / 비노출(숨김) 토글 ── */
+function toggleMenuHidden(id){
+  const m = findMenu(id);
+  if(!m) return;
+  m.hidden = !m.hidden;
+  pushState();
+  toast(m.hidden ? `‘${m.name}’ 비노출(숨김) — 고객 화면에서 완전히 숨겼어요.` : `‘${m.name}’ 노출 — 고객 화면에 다시 보여요.`);
+}
+
+/* ── [v10 #38] 사장님 전용 테이블 번호 변경 ── */
+function changeOrderTable(o, newTable){
+  if(!o) return { ok:false, reason:'no-order' };
+  if(o.orderType !== 'DINE_IN') return { ok:false, reason:'not-dinein' };
+  if(!['new','cooking','ready'].includes(o.status)) return { ok:false, reason:'not-active' };
+  const tc = Math.max(1, Number(state.store.tableCount) || 12);
+  const t = Number(newTable);
+  if(!Number.isInteger(t) || t < 1 || t > tc) return { ok:false, reason:'bad-table' };
+  const from = Number(o.tableNumber) || null;
+  if(from === t) return { ok:true, unchanged:true, from, to:t };
+  o.tableNumber = t;
+  o.tableChangedAt = Date.now();   // → payment_json.timeline.tableChangedAt (DB PATCH 동기화)
+  return { ok:true, from, to:t };
+}
+function applyTableChangeDirect(orderId, newTable){
+  const o = findOrder(orderId);
+  const res = changeOrderTable(o, newTable);
+  if(res.ok && !res.unchanged) pushState();
+  return res;
+}
+function openTableChangeModal(orderId){
+  const o = findOrder(orderId);
+  if(!o || o.orderType !== 'DINE_IN'){ toast('홀 주문만 테이블 번호를 바꿀 수 있어요.'); return; }
+  if(!['new','cooking','ready'].includes(o.status)){ toast('진행 중인 홀 주문만 테이블 번호를 바꿀 수 있어요.'); return; }
+  ui.modal = { type:'tableChange', orderId, selected: Number(o.tableNumber) || 1, error:'' };
+  renderModal();
+}
+function renderTableChangeModal(){
+  const md = ui.modal;
+  const o = findOrder(md.orderId);
+  if(!o || o.orderType !== 'DINE_IN' || !['new','cooking','ready'].includes(o.status)){ ui.modal = null; renderModal(); return; }
+  const cur = Number(o.tableNumber) || 0;
+  const tc = Math.max(1, Number(state.store.tableCount) || 12);
+  const sel = Number(md.selected) || cur || 1;
+  const btns = Array.from({ length: tc }, (_, i) => i + 1).map(i => `<button class="tc-btn ${sel === i ? 'on' : ''}" data-action="table-change-pick" data-table="${i}" type="button" aria-pressed="${sel === i ? 'true' : 'false'}">${i}번${cur === i ? ' (현재)' : ''}</button>`).join('');
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card" id="tableChangeModal" role="dialog" aria-modal="true" aria-label="테이블 번호 변경">
+      <div class="modal-head"><h3>🪑 테이블 번호 변경 · 주문 #${o.no}</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="tt-modal-summary" id="tableChangeCurrent">현재 테이블 <b>${cur}번</b> → 새 테이블을 골라 주세요</div>
+        <div class="tc-grid" id="tableChangeGrid">${btns}</div>
+        <div class="sh-hint">사장님이 확정하면 주문의 테이블 번호가 바로 바뀌고 <b>테이블별 합계 · 영수증 · 고객 주문 현황</b>에 즉시 반영돼요. (고객은 테이블 번호를 직접 바꿀 수 없어요)</div>
+        ${md.error ? `<div class="rv-err" id="tableChangeError">${esc(md.error)}</div>` : ''}
+        <div class="ann-actions">
+          <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
+          <button class="mm-save" id="tableChangeConfirmBtn" data-action="table-change-confirm" type="button">✅ 테이블 ${sel}번으로 변경 확정</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function applyTableChange(){
+  const md = ui.modal;
+  if(!md || md.type !== 'tableChange') return;
+  const o = findOrder(md.orderId);
+  const res = changeOrderTable(o, md.selected);
+  if(!res.ok){
+    md.error = res.reason === 'bad-table' ? '테이블 번호가 올바르지 않아요.' : '진행 중인 홀 주문만 테이블 번호를 바꿀 수 있어요.';
+    renderModal();
+    return;
+  }
+  if(res.unchanged){ ui.modal = null; renderModal(); toast('이미 같은 테이블이에요.'); return; }
+  ui.modal = null;
+  pushState();
+  renderModal();
+  toast(`🪑 #${o.no} 테이블 ${res.from}번 → ${res.to}번으로 변경했어요. 테이블 합계·영수증에 바로 반영돼요.`);
+}
+
+/* ── [v10 #39] 공통 QR 1종 (?mode=hall) · QR 관리 ── */
+function commonQrUrl(){
+  const base = (location.origin && location.origin !== 'null') ? (location.origin + location.pathname) : String(location.href || '').split('?')[0].split('#')[0];
+  return base + '?mode=hall';
+}
+function openQrModal(){ ui.modal = { type:'qr' }; renderModal(); }
+function renderQrModal(){
+  const url = commonQrUrl();
+  const base = url.replace('?mode=hall', '');
+  const n = Math.max(1, Number(state.store.tableCount) || 12);
+  const legacy = Array.from({ length: n }, (_, i) => i + 1).map(i => `<code>${esc(base)}?t=${i}</code>`).join('');
+  const plates = Array.from({ length: n }, (_, i) => i + 1).map(i => `<span>${i}번</span>`).join('');
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-label="QR 관리">
+      <div class="modal-head"><h3>📱 QR 관리</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="qr-main-card" id="qrCommonCard" data-qr-common="1">
+          <div class="qr-main-badge">✅ 공통 QR 1종 (전 테이블 공용)</div>
+          <div class="qr-main-title">매장에 붙는 QR은 <b>이것 하나</b>면 끝!</div>
+          <div class="qr-url-box">
+            <input id="qrCommonUrl" class="qr-url-input" type="text" readonly value="${esc(url)}" aria-label="공통 QR 주소" onclick="this.select()">
+            <button class="mm-btn edit" id="qrCopyBtn" data-action="qr-copy-link" type="button">📋 링크 복사</button>
+          </div>
+          <div class="qr-main-actions">
+            <a class="qr-preview-link" id="qrPreviewLink" href="${esc(url)}" target="_blank" rel="noopener">🔗 고객 화면 미리보기</a>
+          </div>
+          <div class="sh-hint">손님이 이 QR을 찍으면 <b>테이블 번호 선택 화면</b>이 바로 열려요. 각 테이블에는 아래 <b>테이블 번호판</b>만 출력해서 붙여 주세요.</div>
+          <div class="qr-table-plate" id="qrTablePlates">${plates}</div>
+          <div class="sh-hint">QR이 훼손·분실돼도 <b>새 QR 한 장만 다시 인쇄해 붙이면</b> 돼요. 테이블마다 따로 만들 필요가 없어요.</div>
+        </div>
+        <details class="qr-legacy" id="qrLegacyDetails">
+          <summary>예전 테이블별 QR (?t=번호) 주소도 그대로 호환돼요</summary>
+          <div class="qr-legacy-list">${legacy}</div>
+        </details>
+        <div class="ann-actions">
+          <button class="mm-cancel" data-action="close-modal" type="button">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+async function copyQrLink(){
+  const text = commonQrUrl();
+  let ok = false;
+  try{
+    if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(text); ok = true; }
+  }catch(e){ ok = false; }
+  if(!ok){
+    try{
+      const inp = document.getElementById('qrCommonUrl');
+      if(inp){ inp.focus(); inp.select(); ok = document.execCommand('copy'); }
+    }catch(e){ ok = false; }
+  }
+  ui.lastCopied = text;
+  toast(ok ? `📋 공통 QR 주소를 복사했어요: ${text}` : `📋 공통 QR 주소: ${text}`);
+}
+
+/* ── [v10 #40] 실물 메뉴판 기준 1회 마이그레이션 (기존 행 덮어쓰기 아님 · 필드별 정정 + 신규 추가) ── */
+function migrateV10MenuBoard(){
+  if(state.shopMeta && state.shopMeta.menuBoardV10) return false;
+  const def = defaultStore();
+  const defById = {};
+  def.menus.forEach(m => { defById[m.id] = m; });
+  let changed = false;
+  // 1) 기존 메뉴 행: 메뉴판에서 확정된 가격·이름·설명만 필드별 정정 (품절·포장여부·사진·순서·비노출은 그대로 보존)
+  state.store.menus.forEach(m => {
+    if(!m) return;
+    const d = defById[m.id];
+    const row = V10_BOARD_ROWS[m.id];
+    if(!d || !row) return;
+    if(String(m.name) !== String(row.name)){ m.name = row.name; changed = true; }
+    if(String(m.desc || '') !== String(row.desc || '')){ m.desc = row.desc; changed = true; }
+    if(Number(m.price) !== Number(row.price)){ m.price = Number(row.price); changed = true; }
+    if(row.badge && !m.badge){ m.badge = row.badge; changed = true; }
+    if(row.badge && m.id === 'draft500' && m.badge !== row.badge){ m.badge = row.badge; changed = true; }
+    if((m.category || '') !== d.category){ m.category = d.category; changed = true; }
+  });
+  // 2) 신규 메뉴 6종 (신규 주류 3종 + 추가 옵션 3종) — 없을 때만 추가
+  def.menus.forEach(d => {
+    if(!V10_BOARD_NEW_IDS.includes(d.id)) return;
+    if(!state.store.menus.some(m => m.id === d.id)){ state.store.menus.push(Object.assign({}, d, { hidden:false })); changed = true; }
+  });
+  // 3) 원산지 표시 정정: 먹태(러시아산) 추가 · 메뉴명 표기 정정
+  if(!Array.isArray(state.store.origins)) state.store.origins = [];
+  state.store.origins.forEach(o => {
+    if(!o || typeof o !== 'object') return;
+    const before = String(o.items || '');
+    const after = before.replace('닭강정(뼈)', '뼈가 있는 닭강정').replace(/(^|,\s*)모래주머니튀김/g, '$1닭모래주머니튀김');
+    if(after !== before){ o.items = after; changed = true; }
+  });
+  if(!state.store.origins.some(o => String((o && o.items) || '').includes('먹태'))){
+    state.store.origins.push({ items:'먹태', origin:'러시아산' });
+    changed = true;
+  }
+  // 4) 카테고리 목록에 '추가 옵션' 추가
+  if(Array.isArray(state.store.menuCategories) && !state.store.menuCategories.includes('추가 옵션')){ state.store.menuCategories.push('추가 옵션'); changed = true; }
+  state.shopMeta.menuBoardV10 = true;
+  return true;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -7788,9 +8208,17 @@ function init(){
     ui.tableNumber = tableNo;
     ui.orderType = 'DINE_IN';
     ui.channel = 'TABLE_QR';
+  } else if(entry.mode === 'hall'){   // [v10 #39] 공통 QR 1종(?mode=hall) → 테이블 번호 선택 화면부터 시작 (기존 ?t=N 호환 유지)
+    ui.orderType = 'DINE_IN';
+    ui.tableNumber = null;
+    ui.tableLocked = false;
+    ui.tablePicker = true;
+    ui.entryPopup = null;
+    ui.channel = 'QR_WEB';
   }
   let startMode = modeFromHash();
   if(tableNo != null && !MODES.includes(entry.hashMode)) startMode = 'customer';
+  else if(entry.mode === 'hall' && !MODES.includes(entry.hashMode)) startMode = 'customer';
   else if(tableNo == null && !entry.hasHash && (location.search || '')) startMode = 'customer';
   setMode(startMode, { fromHash: true });
   // 마지막 주문자 휴대폰 번호 자동 채우기 (있으면 − 옆 ✕ 로 바로 지울 수 있음)
@@ -7800,7 +8228,7 @@ function init(){
   updatePhoneUI();
   renderModal();
   // 일반 QR 진입(테이블 파라미터 없음) + 고객 화면이면 GPS 위치 확인 분기 실행
-  if(startMode === 'customer' && !ui.tableLocked && !businessStatus().holiday && businessStatus().open) runGeoEntry();   // [v5 #18] 휴무 중에는 휴무 팝업만 · [v9 #32] 마감 중에는 메뉴 구경만
+  if(startMode === 'customer' && !ui.tableLocked && entry.mode !== 'hall' && !businessStatus().holiday && businessStatus().open) runGeoEntry();   // [v5 #18] 휴무 중에는 휴무 팝업만 · [v9 #32] 마감 중에는 메뉴 구경만 · [v10 #39] ?mode=hall 공통 QR은 테이블 선택부터
   // 영업시간 경계(16:00 / 23:30 / 자정)를 넘기면 고객 화면을 자동으로 다시 그려요
   let lastOpen = businessStatus().open;
   setInterval(() => {
@@ -7903,6 +8331,13 @@ window.__chickenTest = {
   myHistory: () => deepClone(ui.myHistory || []),
   reorderHistory: () => deepClone(myReorderHistory()),
   refreshMyHistory: () => cloudFetchMyHistory(),
+  takeoutDiscountSetting: () => takeoutDiscountSetting(),
+  cartTakeoutDiscount: () => cartTakeoutDiscount(),
+  cartPayTotal: () => cartPayTotal(),
+  takeoutDiscountPerUnitFor: (mid) => takeoutDiscountPerUnitFor(findMenu(mid)),
+  commonQrUrl: () => commonQrUrl(),
+  parseEntryParams: () => parseEntryParams(),
+  changeTable: (orderId, t) => applyTableChangeDirect(orderId, t),
   stockLow: () => deepClone(stockLowItems()),
   autoPrintCount: () => ui.autoPrintCount || 0,
   backInfo: () => ({ armed: ui.backArmed, exitArmAt: ui.exitArmAt, exitAllowed: ui.backExitAllowed, overlay: topOverlayKind() }),
