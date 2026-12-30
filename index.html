@@ -1206,6 +1206,231 @@
   .hb-btn.reserve{background:#6d28d9;}
   .hb-btn.close{background:#475569;}
 
+  /* ══════════════════════════════════════════════════════════════
+     [v14] #59 포스 입력 · #60 결제수단 · #61 테이블 배치판 · #62 주방 · #65 접힌카드 · #66 키오스크
+     ══════════════════════════════════════════════════════════════ */
+  main[data-mode="kitchen"]{display:flex; flex-direction:column; align-items:center;}
+  main[data-mode="kitchen"] #viewKitchen{display:block; width:100%; max-width:1380px;}
+  main[data-mode="kiosk"]{display:flex; flex-direction:column; align-items:center;}
+  main[data-mode="kiosk"] #viewKiosk{display:block; width:100%; max-width:1000px;}
+  body.mode-kiosk .app-bar, body.mode-kiosk .sub-bar{display:none !important;}
+  body.mode-kiosk main{padding:10px 12px 24px; max-width:none;}
+  body.mode-kitchen .app-bar, body.mode-kitchen .sub-bar{display:none !important;}
+  body.mode-kitchen main{padding:10px 12px 24px; max-width:1440px;}
+
+  /* ── 사장님 태블릿 상단 화면 전환 (주문판 · 포스 입력 · 테이블 배치 · 주방 · 키오스크) ── */
+  .v14-switch{display:flex; gap:6px; flex-wrap:wrap; flex:1 1 100%; order:1;}
+  .v14-sw-btn{border:0; border-radius:9px; padding:9px 12px; font-size:12.5px; font-weight:900; background:#334155; color:#e2e8f0; white-space:nowrap; min-height:40px;}
+  .v14-sw-btn.on{background:#e85d04; color:#fff; box-shadow:inset 0 0 0 2px #fff;}
+  .v14-sw-btn.go{background:#0f766e; color:#fff;}
+  .v14-sw-btn.go[data-mode="kiosk"]{background:#6d28d9;}
+  .v14-pane{padding:12px;}
+  .tablet-screen.v14-pane-pos > *:not(.tab-header):not(#posView),
+  .tablet-screen.v14-pane-tables > *:not(.tab-header):not(#tableViewV14){display:none !important;}
+
+  /* ── [v14 #65] 접힌 카드: 정보 줄(위) + 액션 버튼 줄(아래) 분리 — 좁은 폭 겹침 0 ── */
+  .co-collapsed-row{display:flex; align-items:flex-start; gap:6px; width:100%;}
+  .co-sum-btn{flex:1 1 0; min-width:0;}
+  .co-sum-top{flex-wrap:wrap; min-width:0;}
+  .co-collapsed-row .co-caret{align-self:flex-start; margin-top:4px;}
+  .co-collapsed-actions{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:7px; padding-top:7px; border-top:1px dashed #cbd5e1; width:100%;}
+  .co-collapsed-actions:empty{display:none;}
+  .co-collapsed-actions .co-phone-link{font-size:13px; padding:5px 9px; min-height:38px; align-items:center; border-radius:9px; max-width:100%; overflow:hidden; text-overflow:ellipsis;}
+  .co-collapsed-actions .co-mini-action{min-height:40px; padding:8px 10px; font-size:12.5px; border-radius:10px; white-space:nowrap;}
+
+  /* ── [v14 #59] 카운터 포스 주문 입력 ── */
+  .pos-wrap{display:flex; gap:12px; align-items:flex-start;}
+  .pos-left{flex:1 1 auto; min-width:0;}
+  .pos-right{flex:0 0 380px; max-width:100%; min-width:0; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px;}
+  .pos-type-row{display:flex; gap:8px; margin-bottom:8px;}
+  .pos-type-btn{flex:1 1 0; min-height:52px; border:2px solid #cbd5e1; border-radius:12px; background:#fff; font-size:16px; font-weight:900; color:#334155; min-width:0;}
+  .pos-type-btn.on.takeout{background:#fff7ed; border-color:#e85d04; color:#c2410c;}
+  .pos-type-btn.on.dinein{background:#eff6ff; border-color:#2563eb; color:#1d4ed8;}
+  .pos-tables{display:grid; grid-template-columns:repeat(auto-fill,minmax(64px,1fr)); gap:6px; margin-bottom:8px;}
+  .pos-tb{min-height:46px; border:1.5px solid #93c5fd; border-radius:10px; background:#fff; font-size:15px; font-weight:900; color:#1e293b;}
+  .pos-tb.on{background:#2563eb; color:#fff; border-color:#2563eb;}
+  .pos-cats{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;}
+  .pos-cat{border:0; border-radius:999px; padding:9px 14px; font-size:14px; font-weight:900; background:#e2e8f0; color:#334155;}
+  .pos-cat.on{background:#0f172a; color:#fff;}
+  .pos-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px;}
+  .pos-menu-cell{display:flex; gap:4px; min-width:0;}
+  .pos-menu-btn{flex:1 1 auto; min-width:0; min-height:74px; border:1.5px solid #cbd5e1; border-radius:12px; background:#fff; padding:8px 10px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:4px; text-align:left;}
+  .pos-menu-btn .pos-m-name{font-size:15.5px; font-weight:900; color:#0f172a; word-break:keep-all; overflow-wrap:anywhere;}
+  .pos-menu-btn .pos-m-price{font-size:14px; font-weight:900; color:#c2410c;}
+  .pos-menu-btn.soldout{background:#f1f5f9; opacity:.6; cursor:not-allowed;}
+  .pos-menu-btn.soldout .pos-m-price{color:#b91c1c;}
+  .pos-opt-btn{flex:0 0 44px; border:1.5px solid #fdba74; border-radius:12px; background:#fff7ed; font-size:18px; font-weight:900; color:#9a3412;}
+  .pos-cart-head{display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:900; color:#0f172a;}
+  .pos-clear{border:0; background:#fee2e2; color:#b91c1c; font-size:12px; font-weight:900; border-radius:8px; padding:7px 10px; min-height:34px;}
+  .pos-cart-list{display:flex; flex-direction:column; gap:6px; max-height:260px; overflow:auto;}
+  .pos-empty{color:#94a3b8; font-weight:800; font-size:13px; text-align:center; padding:18px 0;}
+  .pos-line{border:1px solid var(--line); border-radius:10px; padding:7px 9px; background:#f8fafc;}
+  .pos-line-top{display:flex; justify-content:space-between; gap:8px; font-size:13.5px; font-weight:900; color:#0f172a; overflow-wrap:anywhere;}
+  .pos-line-opt{font-size:11.5px; color:#64748b; font-weight:800; margin-top:2px;}
+  .pos-line-qty{display:flex; align-items:center; gap:6px; margin-top:5px;}
+  .pos-q-btn{width:38px; height:38px; border-radius:9px; border:1.5px solid #cbd5e1; background:#fff; font-size:20px; font-weight:900; flex:0 0 auto;}
+  .pos-q-num{min-width:24px; text-align:center; font-size:15px; font-weight:900;}
+  .pos-q-del{margin-left:auto; border:0; border-radius:8px; background:#fee2e2; color:#b91c1c; font-size:12px; font-weight:900; padding:8px 10px; min-height:36px;}
+  .pos-sum{border-top:1.5px dashed var(--line); padding-top:6px; display:flex; flex-direction:column; gap:2px;}
+  .pos-sum-row{display:flex; justify-content:space-between; font-size:12.5px; font-weight:800; color:#475569;}
+  .pos-sum-row.disc span:last-child{color:#b91c1c;}
+  .pos-total-row{display:flex; justify-content:space-between; align-items:baseline; font-size:15px; font-weight:900; color:#0f172a;}
+  .pos-total-row strong{font-size:22px; color:#c2410c;}
+  .pos-inputs{display:flex; flex-direction:column; gap:6px;}
+  .pos-inputs input{width:100%; font-size:15px; padding:9px 10px; border:1.5px solid #cbd5e1; border-radius:9px; font-weight:800; min-width:0;}
+  .pos-pay-row{display:flex; gap:6px;}
+  .pos-pay-btn{flex:1 1 0; min-height:48px; border:2px solid #cbd5e1; border-radius:11px; background:#fff; font-size:14px; font-weight:900; color:#334155; min-width:0;}
+  .pos-pay-btn.on{background:#0f172a; color:#fff; border-color:#0f172a;}
+  .pos-err{color:#b91c1c; font-size:12px; font-weight:900;}
+  .pos-err.hidden{display:none;}
+  .pos-submit{width:100%; min-height:56px; border:0; border-radius:12px; background:#e85d04; color:#fff; font-size:16px; font-weight:900;}
+  @media(max-width:900px){ .pos-wrap{flex-direction:column;} .pos-right{flex:1 1 auto; width:100%;} }
+  .v14-pay-stat{font-weight:900; color:#0f172a;}
+
+  /* ── [v14 #61] 테이블 배치판 ── */
+  .tm-head{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;}
+  .tm-title{font-size:17px; font-weight:900; color:#0f172a;}
+  .tm-legend{display:flex; gap:8px; font-size:11.5px; font-weight:900; color:#475569; flex-wrap:wrap;}
+  .tm-lg{padding:3px 8px; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff;}
+  .tm-lg.busy{background:#eff6ff; border-color:#93c5fd; color:#1d4ed8;}
+  .tm-lg.unpaid{background:#fff7ed; border-color:#fdba74; color:#c2410c;}
+  .tm-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:9px;}
+  .tm-card{min-height:104px; border-radius:14px; border:2px solid #cbd5e1; background:#fff; padding:9px 10px; display:flex; flex-direction:column; align-items:flex-start; gap:3px; text-align:left; min-width:0;}
+  .tm-card.empty{background:#f8fafc; color:#94a3b8;}
+  .tm-card.busy{background:#eff6ff; border-color:#3b82f6; color:#1e3a8a;}
+  .tm-card.busy.unpaid{background:#fff7ed; border-color:#f97316; color:#9a3412;}
+  .tm-no{font-size:19px; font-weight:900;}
+  .tm-state{font-size:12.5px; font-weight:900;}
+  .tm-cnt,.tm-amt{font-size:13px; font-weight:900;}
+  .tm-pay{font-size:11.5px; font-weight:900; border-radius:999px; padding:1px 7px; background:#fff; border:1.5px solid currentColor;}
+  .ts-orders{display:flex; flex-direction:column; gap:5px; margin:8px 0;}
+  .ts-row{display:flex; flex-direction:column; gap:2px; border:1px solid var(--line); border-radius:9px; padding:6px 8px; font-size:12.5px; font-weight:800; color:#334155; background:#f8fafc; overflow-wrap:anywhere;}
+  .ts-actions{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;}
+  .ts-btn{flex:1 1 140px; min-height:52px; border:0; border-radius:12px; font-size:14px; font-weight:900; color:#fff;}
+  .ts-btn.add{background:#e85d04;}
+  .ts-btn.move{background:#2563eb;}
+  .ts-pay-title{font-size:12.5px; font-weight:900; color:#334155; margin:8px 0 5px;}
+  .ts-pay-btns{display:flex; gap:7px; flex-wrap:wrap;}
+  .ts-pay-btn{flex:1 1 100px; min-height:54px; border-radius:12px; border:0; font-size:13.5px; font-weight:900; color:#fff;}
+  .ts-pay-btn.card{background:#0f172a;}
+  .ts-pay-btn.cash{background:#15803d;}
+  .ts-pay-btn.transfer{background:#1d4ed8;}
+  .tc-btn.cur{opacity:.55;}
+
+  /* ── [v14 #60] 결제 수단 선택 ── */
+  .v14-pay-chips{display:flex; gap:7px; margin:8px 0;}
+  .v14-pay-chip{flex:1 1 0; min-height:46px; border:2px solid #cbd5e1; border-radius:11px; background:#fff; font-size:13.5px; font-weight:900; color:#334155; min-width:0;}
+  .v14-pay-chip.on{background:#0f172a; color:#fff; border-color:#0f172a;}
+  .v14-pay-big{display:flex; gap:8px; flex-wrap:wrap; margin:8px 0;}
+  .v14-pay-big-btn{flex:1 1 110px; min-height:78px; border-radius:14px; border:0; color:#fff; font-size:17px; font-weight:900; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; min-width:0;}
+  .v14-pay-big-btn small{font-size:11px; font-weight:800; opacity:.9;}
+  .v14-pay-big-btn.card{background:#0f172a;}
+  .v14-pay-big-btn.cash{background:#15803d;}
+  .v14-pay-big-btn.transfer{background:#1d4ed8;}
+  .v14-pb-row,.v14-pb-total{display:flex; justify-content:space-between; font-size:13px; font-weight:800; color:#334155; padding:3px 0;}
+  .v14-pb-row.unpaid b{color:#b91c1c;}
+  .v14-pb-total{border-top:1.5px dashed var(--line); margin-top:3px; padding-top:5px; font-weight:900; color:#0f172a;}
+  .v14-pin-input{width:100%; font-size:22px; font-weight:900; letter-spacing:6px; text-align:center; padding:12px; border:2px solid #cbd5e1; border-radius:11px; margin:8px 0;}
+  .v14-opt-group{margin-bottom:8px;}
+  .v14-opt-title{font-size:12.5px; font-weight:900; color:#334155; margin-bottom:5px;}
+  .v14-opt-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .v14-opt-chip{border:1.5px solid #cbd5e1; background:#fff; border-radius:10px; padding:10px 12px; font-size:13px; font-weight:900; color:#334155; min-height:42px;}
+  .v14-opt-chip.on{background:#e85d04; border-color:#e85d04; color:#fff;}
+  .v14-opt-qty{display:flex; align-items:center; gap:8px; margin:8px 0;}
+  .v14-q-btn{width:44px; height:44px; border-radius:11px; border:1.5px solid #cbd5e1; background:#fff; font-size:22px; font-weight:900;}
+  .v14-opt-price{margin-left:auto; font-size:18px; font-weight:900; color:#c2410c;}
+
+  /* ── [v14 #62] 주방 전용 화면 ── */
+  .kitchen-wrap{display:flex; flex-direction:column; gap:10px;}
+  .kitchen-top{display:flex; justify-content:space-between; align-items:center; gap:10px; background:#0f172a; color:#fff; border-radius:14px; padding:12px 16px; flex-wrap:wrap;}
+  .kv-title{font-size:22px; font-weight:900;}
+  .kv-cnt{font-size:14px; font-weight:800; opacity:.85; margin-left:8px;}
+  .kv-backbtn{border:0; border-radius:10px; background:#334155; color:#fff; font-size:14px; font-weight:900; padding:12px 16px; min-height:48px;}
+  .kv-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:14px;}
+  .kv-card{background:#fff; border:4px solid #0f172a; border-radius:18px; padding:16px; display:flex; flex-direction:column; gap:10px; min-width:0;}
+  .kv-card.new{border-color:#dc2626; background:#fef2f2;}
+  .kv-card.cooking{border-color:#2563eb; background:#eff6ff;}
+  .kv-top{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .kv-num{font-size:34px; font-weight:900; color:#0f172a;}
+  .kv-type{font-size:20px; font-weight:900; color:#334155;}
+  .kv-time{margin-left:auto; font-size:15px; font-weight:900; color:#475569;}
+  .kv-badge{font-size:14px; font-weight:900; border-radius:999px; padding:3px 10px; background:#fff; border:2px solid currentColor;}
+  .kv-badge.new{color:#b91c1c;} .kv-badge.cooking{color:#1d4ed8;} .kv-badge.accepted{color:#a16207;}
+  .kv-items{display:flex; flex-direction:column; gap:5px;}
+  .kv-item{display:flex; justify-content:space-between; gap:10px; font-size:26px; font-weight:900; color:#0f172a; border-bottom:1px dashed #cbd5e1; padding-bottom:5px; overflow-wrap:anywhere;}
+  .kv-item b{color:#c2410c; white-space:nowrap;}
+  .kv-note{font-size:18px; font-weight:900; color:#0f172a; background:#fff; border:2px solid #0f172a; border-radius:10px; padding:8px 10px; word-break:keep-all;}
+  .kv-btns{display:flex; gap:10px;}
+  .kv-btn{flex:1 1 0; min-height:84px; border:0; border-radius:16px; font-size:26px; font-weight:900; color:#fff;}
+  .kv-btn.start{background:#ea580c;}
+  .kv-btn.ready{background:#16a34a;}
+  .kv-empty{grid-column:1/-1; text-align:center; font-size:22px; font-weight:900; color:#64748b; padding:40px 10px; background:#fff; border-radius:16px; border:2px dashed #cbd5e1;}
+
+  /* ── [v14 #66] 매장 키오스크 ── */
+  .kiosk-wrap{background:#fff; border-radius:20px; border:2px solid #0f172a; overflow:hidden; box-shadow:0 14px 32px rgba(15,23,42,.18);}
+  .ks-screen{padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px)); display:flex; flex-direction:column; gap:14px; min-height:70vh;}
+  .ks-logo{font-size:64px; text-align:center;}
+  .ks-shop{font-size:34px; font-weight:900; text-align:center; color:#b82414;}
+  .ks-sub{font-size:19px; font-weight:900; text-align:center; color:#334155;}
+  .ks-closed{font-size:17px; font-weight:900; color:#b91c1c; background:#fef2f2; border:2px solid #fca5a5; border-radius:12px; padding:10px; text-align:center; word-break:keep-all;}
+  .ks-big-btns{display:flex; flex-direction:column; gap:12px; margin-top:6px;}
+  .ks-big{min-height:120px; border:0; border-radius:18px; font-size:30px; font-weight:900; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;}
+  .ks-big small{font-size:15px; font-weight:800; opacity:.9;}
+  .ks-big.takeout{background:#e85d04;} .ks-big.dinein{background:#2563eb;}
+  .ks-big[disabled]{opacity:.45;}
+  .ks-topbar{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .ks-topbar .ks-h{font-size:22px; font-weight:900; color:#0f172a;}
+  .ks-back{margin-left:auto; border:0; border-radius:12px; background:#334155; color:#fff; font-size:16px; font-weight:900; padding:12px 16px; min-height:48px;}
+  .ks-cats{display:flex; gap:8px; flex-wrap:wrap;}
+  .ks-cat{border:0; border-radius:999px; padding:12px 18px; font-size:17px; font-weight:900; background:#e2e8f0; color:#334155;}
+  .ks-cat.on{background:#0f172a; color:#fff;}
+  .ks-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px;}
+  .ks-menu-cell{display:flex; gap:5px; min-width:0;}
+  .ks-menu-btn{flex:1 1 auto; min-width:0; min-height:96px; border:2px solid #cbd5e1; border-radius:16px; background:#fff; padding:10px 12px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:5px; text-align:left;}
+  .ks-m-name{font-size:19px; font-weight:900; color:#0f172a; word-break:keep-all; overflow-wrap:anywhere;}
+  .ks-m-price{font-size:17px; font-weight:900; color:#c2410c;}
+  .ks-menu-btn.soldout{background:#f1f5f9; opacity:.6; cursor:not-allowed;}
+  .ks-opt-btn{flex:0 0 52px; border:2px solid #fdba74; border-radius:16px; background:#fff7ed; font-size:22px; font-weight:900; color:#9a3412;}
+  .ks-bottombar{position:sticky; bottom:0; background:#0f172a; color:#fff; border-radius:16px; padding:10px 12px; display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+  .ks-bottom-info{font-size:17px; font-weight:900;}
+  .ks-bottom-go{margin-left:auto; border:0; border-radius:14px; background:#e85d04; color:#fff; font-size:20px; font-weight:900; padding:16px 20px; min-height:62px;}
+  .ks-bottom-go[disabled]{opacity:.45;}
+  .ks-lines{display:flex; flex-direction:column; gap:8px;}
+  .ks-line{border:1.5px solid var(--line); border-radius:12px; padding:9px 11px; background:#f8fafc;}
+  .ks-line-top{display:flex; justify-content:space-between; gap:8px; font-size:18px; font-weight:900; color:#0f172a; overflow-wrap:anywhere;}
+  .ks-line-opt{font-size:13.5px; color:#64748b; font-weight:800; margin-top:2px;}
+  .ks-line-qty{display:flex; align-items:center; gap:8px; margin-top:6px;}
+  .ks-q-btn{width:52px; height:52px; border-radius:12px; border:2px solid #cbd5e1; background:#fff; font-size:26px; font-weight:900; flex:0 0 auto;}
+  .ks-q-num{min-width:34px; text-align:center; font-size:20px; font-weight:900;}
+  .ks-q-del{margin-left:auto; border:0; border-radius:10px; background:#fee2e2; color:#b91c1c; font-size:15px; font-weight:900; padding:12px 14px; min-height:48px;}
+  .ks-sum{border-top:2px dashed var(--line); padding-top:8px; display:flex; flex-direction:column; gap:3px;}
+  .ks-sum-row{display:flex; justify-content:space-between; font-size:16px; font-weight:800; color:#475569;}
+  .ks-total-row{display:flex; justify-content:space-between; align-items:baseline; font-size:20px; font-weight:900; color:#0f172a; gap:8px;}
+  .ks-total-row strong{font-size:32px; color:#c2410c; white-space:nowrap;}
+  .ks-inputs{display:flex; flex-direction:column; gap:8px;}
+  .ks-inputs label{font-size:15px; font-weight:900; color:#334155;}
+  .ks-inputs input{width:100%; font-size:20px; padding:12px; border:2px solid #cbd5e1; border-radius:12px; font-weight:800; min-width:0;}
+  .ks-err{color:#b91c1c; font-size:16px; font-weight:900;}
+  .ks-cart-btns{display:flex; gap:10px;}
+  .ks-btn{flex:1 1 0; min-height:72px; border:0; border-radius:16px; font-size:22px; font-weight:900; color:#fff; min-width:0;}
+  .ks-btn.back{background:#475569;} .ks-btn.submit{background:#e85d04;}
+  .ks-done{align-items:center; justify-content:center; text-align:center;}
+  .ks-done-tag{font-size:24px; font-weight:900; color:#334155;}
+  .ks-done-no{font-size:96px; font-weight:900; color:#c2410c; line-height:1.05;}
+  .ks-done-sub{font-size:20px; font-weight:900; color:#334155; word-break:keep-all;}
+  .ks-done-count{font-size:18px; font-weight:900; color:#64748b;}
+  .ks-reset-btn{border:0; border-radius:16px; background:#0f172a; color:#fff; font-size:20px; font-weight:900; padding:16px 24px; min-height:64px;}
+  .ks-exit{align-self:center; border:1.5px solid #cbd5e1; border-radius:999px; background:#fff; color:#64748b; font-size:13px; font-weight:900; padding:9px 16px; min-height:40px;}
+  .ks-table-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(96px,1fr)); gap:10px;}
+  .ks-table-btn{min-height:84px; border-radius:16px; border:2px solid #93c5fd; background:#eff6ff; font-size:28px; font-weight:900; color:#1e3a8a;}
+  @media(max-width:760px){
+    .ks-done-no{font-size:64px;}
+    .ks-big{min-height:96px; font-size:24px;}
+    .ks-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr));}
+    .kv-num{font-size:28px;} .kv-item{font-size:20px;} .kv-btn{font-size:20px; min-height:68px;}
+    .kv-grid{grid-template-columns:1fr;}
+  }
+
 </style>
 </head>
 <body>
@@ -1555,6 +1780,13 @@
       <div class="tablet-screen">
         <div class="tab-header">
           <div class="tab-title">🍗 <span id="tabletStoreName">맥칸치킨</span> 접수판 <span class="tab-date" id="todayLabel"></span></div>
+          <div class="v14-switch" id="v14ViewSwitch" role="group" aria-label="사장님 화면 전환 (주문판 · 포스 입력 · 테이블 배치)">
+            <button class="v14-sw-btn on" data-action="v14-view" data-view="board" type="button" aria-pressed="true">📋 주문판</button>
+            <button class="v14-sw-btn" data-action="v14-view" data-view="pos" type="button" aria-pressed="false">🧾 포스 입력</button>
+            <button class="v14-sw-btn" data-action="v14-view" data-view="tables" type="button" aria-pressed="false">🪑 테이블 배치</button>
+            <button class="v14-sw-btn go" data-action="v14-mode" data-mode="kitchen" type="button">🍳 주방 화면</button>
+            <button class="v14-sw-btn go" data-action="v14-mode" data-mode="kiosk" type="button">🖥 키오스크</button>
+          </div>
           <div class="tab-tools">
             <div class="tb5-bar" id="tabTop5" role="group" aria-label="직원 공용 빠른 메뉴 5버튼">
               <button class="tb5-btn stock" id="stockBtn" data-action="open-stock" type="button">📦 재고<span class="tb5-badge hidden" id="stockBadge">0</span></button>
@@ -1574,6 +1806,8 @@
             </div>
           </div>
         </div>
+        <div id="posView" class="v14-pane hidden" aria-label="포스 주문 입력 (카운터)"></div>
+        <div id="tableViewV14" class="v14-pane hidden" aria-label="테이블 배치판"></div>
         <div class="hours-control" id="hoursControl">
           <div class="hc-label">🕒 영업 상태 <span class="hc-now" id="shopOpenNow">영업 중</span><span class="hc-sched" id="hoursSchedText">월~토 16:00~23:30 · 일 휴무</span></div>
           <div class="hc-btns" id="hoursModeBtns">
@@ -1598,6 +1832,7 @@
           <span>오늘 주문 <b id="statCount">0</b>건</span>
           <span>매출 합계 <b id="statSales">0원</b></span>
           <span>진행 중 <b id="statActive">0</b>건</span>
+          <span class="v14-pay-stat" id="v14PayStat" data-pay-stat="1"></span>
           <span class="sim" id="cloudBadgeTablet">⏳ 연결 중… · Supabase</span>
         </div>
         <div id="tableTotalBar" class="table-total-bar hidden" aria-live="polite"></div>
@@ -1650,6 +1885,22 @@
       </div>
       <div class="recent-orders hidden" id="recentOrders"></div>
     </div>
+  </section>
+
+  <!-- [v14 #62] 주방 전용 화면 (설정·매출 없음 · 큰 주문 카드 + 조리 시작/완료) -->
+  <section id="viewKitchen" class="view" aria-label="주방 전용 화면">
+    <div class="kitchen-wrap">
+      <div class="kitchen-top">
+        <div class="kv-title">🍳 주방 화면 <span class="kv-cnt">조리할 주문 <b id="kvCount">0</b>건</span></div>
+        <button class="kv-backbtn" data-action="v14-mode" data-mode="tablet" type="button">← 사장님 화면</button>
+      </div>
+      <div class="kv-grid" id="kitchenHost"></div>
+    </div>
+  </section>
+
+  <!-- [v14 #66] 매장 키오스크 (손님 셀프 주문 · 나가기는 사장님 PIN) -->
+  <section id="viewKiosk" class="view" aria-label="매장 키오스크">
+    <div class="kiosk-wrap" id="kioskHost"></div>
   </section>
 
 </main>
@@ -1815,6 +2066,9 @@ const V10_BOARD_NEW_IDS = ['draft2000','cass0','cheongha','add_sauce','add_peanu
    ═══════════════════════════════════════════════════════════════ */
 const PAYMENT_METHODS = {
   ONSITE:        { label:'현장결제',            short:'현장결제' },
+  CARD:          { label:'카드 결제',           short:'카드' },      // [v14 #60] 사장님 결제 수단 체크
+  CASH:          { label:'현금 결제',           short:'현금' },      // [v14 #60]
+  TRANSFER:      { label:'계좌이체',            short:'이체' },      // [v14 #60]
   BANK_TRANSFER: { label:'계좌이체',            short:'계좌이체' },
   CARD_PG:       { label:'카드 결제(PG)',       short:'카드결제' },
   KAKAO_PAY:     { label:'카카오페이',          short:'카카오페이' },
@@ -1852,7 +2106,7 @@ function paymentLabel(payment){
   if(!payment) return '현장결제 (미결제)';
   const m = (PAYMENT_METHODS[payment.method] && PAYMENT_METHODS[payment.method].short) || payment.method || '결제';
   switch(payment.status){
-    case 'PAID':     return `선결제 완료 (${m})`;
+    case 'PAID':     return (payment.method === 'CARD' || payment.method === 'CASH' || payment.method === 'TRANSFER') ? `결제 완료 (${m})` : `선결제 완료 (${m})`;   // [v14 #60]
     case 'PENDING':  return payment.method === 'BANK_TRANSFER' ? '입금 확인 대기' : '결제 확인 중';
     case 'REFUNDED': return '환불 완료';
     case 'UNPAID':
@@ -2461,7 +2715,7 @@ function cancelOrderByCustomer(orderId){
   return true;
 }
 function handleCancelOrderEffects(order){
-  const ownerVisible = (ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt');
+  const ownerVisible = (ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt' || ui.mode === 'kitchen');   // [v14 #62]
   if(!ownerVisible || !order) return;
   if(state.soundOn){
     if(playDingDong()) ui.soundCount++;
@@ -2503,6 +2757,7 @@ function salesStats(now){
   return {
     todayCount: today.length, todaySales: sum(today),
     monthCount: month.length, monthSales: sum(month),
+    todayPay: v14PayBreakdown(today), monthPay: v14PayBreakdown(month),   // [v14 #60] 결제 수단별(카드/현금/이체)
     takeout: month.filter(o => o.orderType === 'TAKEOUT').length,
     dinein: month.filter(o => o.orderType === 'DINE_IN').length,
     reservation: resvMonth.length,
@@ -2591,39 +2846,62 @@ function closeTopOverlayByBack(){
 function syncBackGuard(){
   try{
     if(!window.history || typeof history.pushState !== 'function') return;
-    if(!v12BackActivationOk()) return;   // [v12 #50] 사용자 제스처 전 pushState 항목은 Android Chrome 뒤로가기에서 건너뛸 수 있어 제스처 전에는 넣지 않는다
-    if(ui.backExitAllowed || ui.exitPending) return;   // [v12 #50] 종료 허용·진행 중에는 가드를 다시 세우지 않는다 (폴링 렌더가 가드를 되살려 종료를 막지 않게)
+    // [v14 #63] 로드 직후 무터치(터치 전)에도 가드 항목을 즉시 세운다 — v12BackActivationOk 게이트 제거
+    if(ui.backExitAllowed || ui.exitPending) return;   // 종료 허용·진행 중에는 가드를 다시 세우지 않는다 (폴링 렌더가 가드를 되살려 종료를 막지 않게)
     // 페이지(기본 항목) 위에 가드 항목 1개를 항상 유지 → 뒤로 가기가 항상 popstate 로 들어온다
     if(!ui.backArmed){
-      history.pushState({ mkGuard: Date.now(), v12: 1 }, '', location.href);
+      history.pushState({ mkGuard: Date.now(), v14: 1 }, '', location.href);
       ui.backArmed = true;
       ui.backGuardSeq = (ui.backGuardSeq || 0) + 1;
     }
   }catch(e){}
 }
-function onPopState(){
+function onPopState(e){
+  // [v14 #63] 팝업을 닫고도 가드 항목을 잃지 않게: 가드를 소비하며 뒤로 왔으면 history.forward()로 가드 항목을 되찾는다
+  let stNow = null;
+  try{ stNow = (e && 'state' in e) ? (e.state || null) : (history.state || null); }catch(err){ stNow = null; }
+  if(ui.v14BackForwardRestore){
+    ui.v14BackForwardRestore = false;
+    const stR = (e && e.state) || stNow || {};
+    if(stR && stR.mkGuard){ ui.backArmed = true; ui.exitArmAt = 0; return; }   // 가드 항목 복귀 완료
+  }
   const overlay = topOverlayKind();
   if(overlay){
-    ui.backArmed = false;
+    const curIsGuard = !!(stNow && stNow.mkGuard);
     ui.exitArmAt = 0;
-    closeTopOverlayByBack();   // [v12 #50] 열린 팝업/모달만 먼저 닫기 (앱 유지 · 고객·태블릿 공통)
+    closeTopOverlayByBack();   // [v12 #50] 열린 팝업/모달만 먼저 닫기 (앱 유지 · 고객·태블릿·주방·키오스크 공통)
+    if(!curIsGuard && ui.backGuardSeq){
+      try{
+        ui.v14BackForwardRestore = true;
+        history.forward();
+        setTimeout(() => { if(ui.v14BackForwardRestore){ ui.v14BackForwardRestore = false; ui.backArmed = false; try{ syncBackGuard(); }catch(err){} } }, 320);
+        return;
+      }catch(err){ ui.v14BackForwardRestore = false; }
+    }
     syncBackGuard();   // 가드 다시 세움 (다음 뒤로가기 = 열린 창 없음 처리)
     return;
   }
   ui.backArmed = false;
+  if(ui.mode === 'kiosk'){   // [v14 #66] 키오스크에서는 뒤로가기로 앱이 닫히지 않는다 (이전 화면/시작 화면으로 · 나가기는 사장님 PIN)
+    ui.exitArmAt = 0;
+    if(!kioskBackStep()) toast('🔒 키오스크 화면은 사장님 PIN을 입력해야 나갈 수 있어요.');
+    syncBackGuard();
+    return;
+  }
   if(ui.backExitAllowed) return;   // [v12 #50] 이미 종료 허용 상태 → 가드를 다시 세우지 않는다
+  if(stNow && stNow.mkGuard){ ui.backArmed = true; ui.exitArmAt = 0; return; }   // 가드 항목 위로 돌아온 경우(포워드 등)
   const now = Date.now();
-  if(now - (ui.exitArmAt || 0) < 2000){
+  if(now - (ui.exitArmAt || 0) < 2500){   // [v14 #63] 2000 → 2500ms
     ui.exitArmAt = 0;
     ui.backExitAllowed = true;
-    ui.exitPending = true;   // [v12 #50] 종료 진행 중 — syncBackGuard 가 가드를 다시 세우지 않는다
+    ui.exitPending = true;   // 종료 진행 중 — syncBackGuard 가 가드를 다시 세우지 않는다
     toast('앱을 종료합니다');
-    try{ setTimeout(() => { try{ history.back(); }catch(e){} }, 40); }catch(e){}   // 2초 내 재입력 → 한 칸 더 나가 실제로 종료
+    try{ setTimeout(() => { try{ history.back(); }catch(err){} }, 40); }catch(err){}   // 2.5초 내 재입력 → 한 칸 더 나가 실제로 종료
     return;
   }
   ui.exitArmAt = now;
-  toast('한 번 더 누르면 종료됩니다');
-  syncBackGuard();   // 가드 다시 세움 → 2초 안에 다시 누르면 위 분기(종료 허용)
+  toast('한 번 더 누르면 종료됩니다.');
+  syncBackGuard();   // 가드 다시 세움 → 2.5초 안에 다시 누르면 위 분기(종료 허용)
 }
 function renderHolidayPopup(){
   const el = document.getElementById('holidayOverlay');
@@ -2716,7 +2994,12 @@ const ui = {
   greetingPick: null,          // #43 랜덤 인사 — 로드 시 1회 선택 (재렌더에도 안 바뀜)
   phoneWarnConfirmId: null,    // #44 전화 확인 전 접수/조리 시작 경고 중인 주문
   phoneWarnAction: '',         // #44 'accept' | 'startCooking'
-  phoneWarnBypass: new Set()   // #44 경고를 확인하고 진행하기로 한 주문
+  phoneWarnBypass: new Set(),  // #44 경고를 확인하고 진행하기로 한 주문
+  // [v14]
+  tabletView: 'board',         // #59/#61 사장님 태블릿 하위 화면: board | pos | tables
+  pos: { orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', pay:'CARD', error:'' },   // #59 포스 입력
+  kiosk: { step:'start', orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', error:'', lastOrderNo:null, lastTotal:0, deadline:0, tickTimer:null },   // #66 키오스크
+  v14BackForwardRestore: false   // #63 팝업 닫기 후 history.forward()로 가드 항목 복귀 중
 };
 
 function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
@@ -3092,7 +3375,7 @@ function autoPrintReceipt(orderId){
   printReceipt(orderId);
 }
 function handleNewOrderEffects(order){
-  const ownerVisible = (ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt');
+  const ownerVisible = (ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt' || ui.mode === 'kitchen');   // [v14 #62]
   if(isReservationOrder(order)){
     const lbl = order.orderType === 'BULK_TAKEOUT' ? '포장 대량 주문' : '매장 예약';
     if(ownerVisible && state.soundOn){
@@ -3546,6 +3829,8 @@ function renderAll(){
   renderEntryOverlay();
   renderPhonePopup();
   renderHolidayPopup();
+  renderKitchen();   // [v14 #62] 주방 전용 화면
+  renderKiosk();     // [v14 #66] 매장 키오스크
   syncBackGuard();
 }
 
@@ -4358,18 +4643,19 @@ function renderTableTotalBar(){
       </button>`;
     }).join('')}</div>`;
 }
-function settleTableTotal(tableNumber){
+function settleTableTotal(tableNumber, method){
   const t = Number(tableNumber);
   const g = hallTableGroups().find(x => x.tableNumber === t);
   if(!g || !g.orders.length) return;
   const now = Date.now();
   const mk = monthKeyNow();
   let done = 0;
+  const payM = v14PayMethodId(method || (ui.modal && ui.modal.payMethod) || 'CARD');   // [v14 #60] 테이블 전체 결제 수단
   for(const o of g.orders){
     o.status = 'picked';
     o.pickedAt = now;
     const prevPay = (o.payment && typeof o.payment === 'object') ? o.payment : {};
-    o.payment = Object.assign({ method:'ONSITE', amount: Number(o.total) || 0 }, prevPay, { status:'PAID', paidAt: now, amount: Number(o.total) || 0 });
+    o.payment = Object.assign({ amount: Number(o.total) || 0 }, prevPay, { method: payM, status:'PAID', paidAt: now, amount: Number(o.total) || 0 });
     const pn = o.phoneNorm || normalizePhone(o.phone);
     if(pn){
       const h = ensureHistoryBucket(pn);
@@ -4383,7 +4669,7 @@ function settleTableTotal(tableNumber){
   }
   ui.modal = null;
   pushState();
-  toast(`✅ 테이블 ${t}번 ${done}건 · 합계 ${g.total.toLocaleString()}원 전체 결제완료 처리했어요`);
+  toast(`✅ 테이블 ${t}번 ${done}건 · 합계 ${g.total.toLocaleString()}원 전체 결제완료 (${v14MethodLabel(payM)})`);
   renderAll();
 }
 function renderTableTotalModal(){
@@ -4405,9 +4691,10 @@ function renderTableTotalModal(){
       <div class="modal-body">
         <div class="tt-modal-summary" id="tableTotalSummary">테이블 ${t}번 · ${g.orders.length}건 · 합계 ${g.total.toLocaleString()}원</div>
         <div class="tt-orders">${rowsHtml}</div>
+        <div class="v14-pay-chips" id="tableTotalPayChips" role="group" aria-label="결제 수단">${V14_PAY_METHODS.map(mp => `<button class="v14-pay-chip ${((md.payMethod || 'CARD') === mp.id) ? 'on' : ''}" data-action="tt-pay-method" data-method="${mp.id}" type="button" aria-pressed="${((md.payMethod || 'CARD') === mp.id) ? 'true' : 'false'}">${mp.icon} ${mp.label}</button>`).join('')}</div>
         <div class="ann-actions">
           <button class="mm-cancel" data-action="close-modal" type="button">닫기</button>
-          <button class="mm-save" id="tableTotalPayBtn" data-action="table-total-paid" data-table="${t}" type="button">✅ 테이블 ${t}번 전체 결제완료</button>
+          <button class="mm-save" id="tableTotalPayBtn" data-action="table-total-paid" data-table="${t}" type="button">✅ 테이블 ${t}번 전체 결제완료 (${v14MethodLabel(md.payMethod || 'CARD')})</button>
         </div>
       </div>
     </div>
@@ -4553,6 +4840,7 @@ function renderTablet(){
   const hallToday = tValidOrders.filter(o => o.orderType === 'DINE_IN').length;
   document.getElementById('footStats').textContent = `오늘 주문 ${tValidOrders.length}건 (포장 ${tValidOrders.length - hallToday} · 홀 ${hallToday}) · 매출 합계 ${todayTotal.toLocaleString()}원 · 진행 중 ${activeCount}건${tCancelled.length ? ` · 취소 ${tCancelled.length}건` : ''}`;
   updateWakeLockChip();   // [v11 #47] 화면 유지(Wake Lock) 칩 상태
+  renderV14Tablet();      // [v14] 상단 화면 전환(주문판/포스/테이블 배치) + 포스·테이블 배치·결제 요약 렌더
 }
 function timePanelHTML(o, ctx){
   const cur = ctx === 'new' ? effectiveMinutes(o) : o.pickupMinutes;
@@ -4637,11 +4925,9 @@ function collapsedCardHTML(o){
         ${cRisk ? `<span class="co-risk-inline" data-risk-badges="1">${cRisk}</span>` : ''}
         ${tableSumBadgeHTML(o)}
       </button>
-      ${cPhoneLink}
-      ${cTableBtn}
-      ${actionBtn}
       <span class="co-caret" aria-hidden="true">▼</span>
     </div>
+    <div class="co-collapsed-actions">${cPhoneLink}${cTableBtn}${actionBtn}</div>
   </article>`;
 }
 function orderCardHTML(o){
@@ -4912,6 +5198,12 @@ function renderModal(){
   else if(t === 'paydayAlert') renderPaydayAlertModal();
   else if(t === 'todayResAlert') renderTodayResAlertModal();
   else if(t === 'resReminder') renderResReminderModal();
+  /* [v14] */
+  else if(t === 'v14Option') renderV14OptionModal();
+  else if(t === 'tableSheet') renderTableSheetModal();
+  else if(t === 'tableMove') renderTableMoveModal();
+  else if(t === 'payMethod') renderPayMethodModal();
+  else if(t === 'kioskPin') renderKioskPinModal();
   else { ui.modal = null; closeModalRoot(); return; }
   // 화면에 실제로 보이는 모달 HTML 해시 — 같은 모달이 유지되면 값 불변 (검증·디버그용)
   const rk = t + ':' + v62Hash(mdRoot.__v62Html || '');
@@ -5603,11 +5895,13 @@ function renderOwnerSalesModal(){
           <div class="o-stat"><span>오늘 매출</span><b id="salesToday">${s.todaySales.toLocaleString()}원</b></div>
           <div class="o-stat"><span>오늘 주문 건수</span><b id="salesTodayCount">${s.todayCount}건</b></div>
         </div>
+        <div class="o-sec" id="ownerSalesTodayPay"><h4>오늘 결제 수단별 (카드 / 현금 / 이체)</h4>${v14PayBreakdownHTML(s.todayPay, 'today')}</div>
         <div class="o-sec"><h4>이번 달</h4>
           <div class="o-stat"><span>월 매출</span><b id="salesMonth">${s.monthSales.toLocaleString()}원</b></div>
           <div class="o-stat"><span>월 주문 건수</span><b id="salesMonthCount">${s.monthCount}건</b></div>
           <div class="o-stat"><span>포장 / 홀 / 예약(대량)</span><b id="salesMix">${s.takeout} / ${s.dinein} / ${s.reservation} (${pct(s.takeout)}% / ${pct(s.dinein)}% / ${pct(s.reservation)}%)</b></div>
         </div>
+        <div class="o-sec" id="ownerSalesMonthPay"><h4>이번 달 결제 수단별 (카드 / 현금 / 이체)</h4>${v14PayBreakdownHTML(s.monthPay, 'month')}</div>
         <div class="o-sec"><h4>인기 메뉴 TOP 5 (이번 달)</h4>${topHtml}</div>
         <div class="ann-actions">
           <button class="mm-cancel" data-action="owner-open" data-target="owner" type="button">← 대표자 메뉴</button>
@@ -6488,12 +6782,14 @@ function saveShopConfig(){
 /* ═══════════════════════════════════════════════════════════════
    모드 전환
    ═══════════════════════════════════════════════════════════════ */
-const MODES = ['customer','tablet','receipt','split'];
+const MODES = ['customer','tablet','receipt','split','kitchen','kiosk'];   // [v14 #62] 주방 · [v14 #66] 키오스크
 const MODE_NOTES = {
   customer: '① 고객이 QR로 여는 화면입니다. 사장님 태블릿에서 바꾼 기본 대기 시간·안내 메시지·품절·즉시 수령이 실시간으로 반영돼요.',
   tablet: '② 사장님 안드로이드 태블릿(가로) 접수판입니다. 위에서 픽업 대기 시간(30~120분)을 고르고, 주문 카드의 [접수]만 한 번 누르면 고객 화면에 픽업 시간 팝업이 전송돼요.',
   receipt: '③ 80mm 감열지 스타일 영수증 미리보기입니다. 실제 프린터 대신 [브라우저 인쇄 테스트]로 출력을 확인해요.',
-  split: '🔀 분할 테스트 — 세 화면이 실시간으로 함께 움직입니다. 같은 파일을 브라우저 두 탭(#customer / #tablet)으로 열어도 동기화됩니다.'
+  split: '🔀 분할 테스트 — 세 화면이 실시간으로 함께 움직입니다. 같은 파일을 브라우저 두 탭(#customer / #tablet)으로 열어도 동기화됩니다.',
+  kitchen: '🍳 주방 전용 화면입니다. 새 주문·조리 중 주문만 큰 카드로 보여 주고 [조리 시작]·[조리 완료]만 크게 누릅니다.',
+  kiosk: '🖥 매장 키오스크 화면입니다. 손님이 직접 포장/매장 주문을 고르고 번호를 확인해요. 나가기는 사장님 PIN으로만 가능합니다.'
 };
 function modeFromHash(){
   const h = (location.hash || '').replace('#','').split('?')[0];
@@ -6537,6 +6833,9 @@ function setMode(m, opts){
   if(!MODES.includes(m)) m = 'split';
   ui.mode = m;
   document.querySelector('main').dataset.mode = m;
+  document.body.classList.toggle('mode-kiosk', m === 'kiosk');     // [v14 #66] 키오스크: 상단 모드탭·안내줄 숨김
+  document.body.classList.toggle('mode-kitchen', m === 'kitchen'); // [v14 #62] 주방: 상단 모드탭·안내줄 숨김
+  if(m !== 'kiosk') kioskClearTimers();   // [v14 #66] 키오스크 자동복귀 타이머 정리
   document.querySelectorAll('.mode-tab').forEach(b => {
     const on = b.dataset.mode === m;
     b.classList.toggle('active', on);
@@ -6547,7 +6846,7 @@ function setMode(m, opts){
   const curHash = location.hash.replace('#','');
   if(!opts.fromHash && curHash !== m){
     const target = (m === 'customer' && ui.tableLocked && ui.tableNumber) ? ('#customer?t=' + ui.tableNumber) : ('#' + m);
-    try{ history.replaceState(null, '', target); }catch(e){ location.hash = m; }
+    try{ history.replaceState(Object.assign({}, history.state || {}, { v14Mode: m }), '', target); }catch(e){ location.hash = m; }   // [v14 #63] 가드 항목 표시(mkGuard) 보존
   }
   if(ui.modal){ ui.modal = null; renderModal(); }
   renderAll();
@@ -7149,7 +7448,7 @@ function migrateV5Drinks(){
   return added > 0;
 }
 function ownerScreenVisible(){
-  return ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt';
+  return ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt' || ui.mode === 'kitchen';   // [v14 #62] 주방 화면도 사장님 화면
 }
 
 /* ── 주문 ↔ DB 행 매핑 ── */
@@ -8022,7 +8321,7 @@ function wakeLockSupported(){
 }
 function wakeLockScreenWanted(){ return !!(ui && (ui.mode === 'tablet' || ui.mode === 'split')); }
 function handleWakeLockForMode(m){
-  if(m === 'tablet' || m === 'split'){ if(wakeLockEnabled) requestWakeLock(); }
+  if(m === 'tablet' || m === 'split' || m === 'kitchen' || m === 'kiosk'){ if(wakeLockEnabled) requestWakeLock(); }   // [v14] 주방·키오스크도 화면 유지
   else releaseWakeLock();
   updateWakeLockChip();
 }
@@ -8432,6 +8731,845 @@ function shopModalRequestClose(){
   return true;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   [v14] #59 카운터 포스 입력 · #60 결제 수단(카드/현금/이체) & 일·월 마감 집계 · #61 테이블 배치판
+         · #62 주방 전용 화면(#kitchen) · #63 뒤로가기 가드 · #65 접힌 카드 겹침 수정
+         · #66 매장 키오스크(#kiosk) · #67 재주문 쿨다운 규칙 (홀 제외 · 포장 3회차 이상만)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── [v14 #60] 결제 수단 (카드 / 현금 / 이체) ── */
+const V14_PAY_METHODS = [
+  { id:'CARD',     label:'카드', icon:'💳' },
+  { id:'CASH',     label:'현금', icon:'💵' },
+  { id:'TRANSFER', label:'이체', icon:'🏦' }
+];
+function v14PayMethodId(m){ return (m === 'CARD' || m === 'CASH' || m === 'TRANSFER') ? m : 'CARD'; }
+function v14MethodLabel(m){
+  if(m === 'CARD') return '카드';
+  if(m === 'CASH') return '현금';
+  if(m === 'TRANSFER') return '이체';
+  if(PAYMENT_METHODS[m] && PAYMENT_METHODS[m].short) return PAYMENT_METHODS[m].short;
+  return '현장결제';
+}
+function v14PayBucket(method, status){
+  if(status !== 'PAID') return 'unpaid';
+  if(method === 'CARD' || method === 'TERMINAL_CARD' || method === 'CARD_PG' || method === 'KAKAO_PAY' || method === 'TOSS_PAY') return 'card';
+  if(method === 'CASH') return 'cash';
+  if(method === 'TRANSFER' || method === 'BANK_TRANSFER') return 'transfer';
+  return 'etc';
+}
+function v14PayBreakdown(orders){
+  const out = { card:{count:0,amount:0}, cash:{count:0,amount:0}, transfer:{count:0,amount:0}, etc:{count:0,amount:0}, unpaid:{count:0,amount:0}, total:{count:0,amount:0} };
+  (orders || []).forEach(o => {
+    if(!o || o.status === 'noshow' || o.status === 'cancelled' || isReservationOrder(o)) return;
+    const p = o.payment || {};
+    const b = v14PayBucket(p.method, p.status);
+    const amt = Number(o.total) || 0;
+    out[b].count++; out[b].amount += amt;
+    out.total.count++; out.total.amount += amt;
+  });
+  return out;
+}
+function v14PayBreakdownHTML(bd, key){
+  const row = (k, icon, label) => `<div class="o-stat v14-pb-row" data-pay-bucket="${k}"><span>${icon} ${label} <small>(${bd[k].count}건)</small></span><b>${bd[k].amount.toLocaleString()}원</b></div>`;
+  return `<div class="v14-pb" id="v14PayBreakdown-${esc(key)}">` + row('card','💳','카드') + row('cash','💵','현금') + row('transfer','🏦','이체')
+    + (bd.etc.count ? row('etc','🧾','기타') : '')
+    + `<div class="o-stat v14-pb-row unpaid" data-pay-bucket="unpaid"><span>⏳ 미결제 <small>(${bd.unpaid.count}건)</small></span><b>${bd.unpaid.amount.toLocaleString()}원</b></div>`
+    + `<div class="o-stat v14-pb-total" data-pay-bucket="total"><span>합계 <small>(${bd.total.count}건)</small></span><b>${bd.total.amount.toLocaleString()}원</b></div>`
+    + `</div>`;
+}
+function paymentTotals(ts){
+  const t = (ts == null) ? Date.now() : ts;
+  const all = (state.orders || []).filter(o => !isReservationOrder(o));
+  return {
+    today: v14PayBreakdown(all.filter(o => sameDay(o.createdAt, t))),
+    month: v14PayBreakdown(all.filter(o => isMonthTs(o.createdAt, t)))
+  };
+}
+function applyOrderPayment(orderId, method){
+  const o = findOrder(orderId);
+  if(!o) return false;
+  const pm = v14PayMethodId(method);
+  const now = Date.now();
+  const prev = (o.payment && typeof o.payment === 'object') ? o.payment : {};
+  o.payment = Object.assign({ amount: Number(o.total) || 0 }, prev, { method: pm, status:'PAID', paidAt: now, amount: Number(o.total) || 0 });
+  return true;
+}
+function renderV14PayStat(){
+  const el = document.getElementById('v14PayStat');
+  if(!el) return;
+  const t = paymentTotals(Date.now()).today;
+  const txt = `오늘 결제 💳 ${t.card.amount.toLocaleString()} · 💵 ${t.cash.amount.toLocaleString()} · 🏦 ${t.transfer.amount.toLocaleString()}원${t.unpaid.count ? ` · 미결제 ${t.unpaid.count}건` : ''}`;
+  if(el.textContent !== txt) el.textContent = txt;
+}
+
+/* ── [v14 #60] 주문 완료 시 결제 수단 1탭 선택 (미결제 주문만) ── */
+function requestPickComplete(orderId){
+  const o = findOrder(orderId);
+  if(!o) return;
+  if(o.status !== 'ready'){ toast('조리 완료된 주문만 완료 처리할 수 있어요.'); return; }
+  const p = o.payment || { status:'UNPAID' };
+  if(p.status === 'PAID'){ markPicked(orderId); return; }   // 이미 결제완료면 기존처럼 1탭 완료
+  ui.modal = { type:'payMethod', orderId, method:'CARD', error:'' };
+  renderModal();
+}
+function renderPayMethodModal(){
+  const md = ui.modal;
+  const o = findOrder(md.orderId);
+  if(!o || o.status !== 'ready'){ ui.modal = null; renderModal(); return; }
+  const isHall = o.orderType === 'DINE_IN';
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card v14-pay-modal" id="payMethodModal" role="dialog" aria-modal="true" aria-label="결제 수단 선택">
+      <div class="modal-head"><h3>💳 결제 수단 선택 · #${o.no}</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="tt-modal-summary" id="payMethodSummary">${isHall ? `🪑 테이블 ${esc(o.tableNumber)}번` : `🥡 ${esc(o.last4)}님`} · ${o.total.toLocaleString()}원 · 받은 결제 수단을 1탭 선택하세요</div>
+        <div class="v14-pay-big" role="group" aria-label="결제 수단">
+          <button class="v14-pay-big-btn card" data-action="pay-method-pick" data-method="CARD" type="button">💳 카드<small>카드 단말기 결제</small></button>
+          <button class="v14-pay-big-btn cash" data-action="pay-method-pick" data-method="CASH" type="button">💵 현금<small>현금 받음</small></button>
+          <button class="v14-pay-big-btn transfer" data-action="pay-method-pick" data-method="TRANSFER" type="button">🏦 이체<small>계좌이체 입금</small></button>
+        </div>
+        <div class="ann-actions">
+          <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
+          <button class="mm-btn" id="paySkipBtn" data-action="pay-skip" type="button">미결제로 완료</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function completeOrderWithPayment(orderId, method){
+  const o = findOrder(orderId);
+  if(!o) return;
+  const pm = v14PayMethodId(method);
+  applyOrderPayment(orderId, pm);
+  ui.modal = null;
+  renderModal();
+  if(o.status === 'ready') markPicked(orderId);
+  else { pushState(); renderAll(); }
+  toast(`✅ #${o.no} ${o.orderType === 'DINE_IN' ? '서빙' : '수령'} 완료 · ${v14MethodLabel(pm)} ${Number(o.total || 0).toLocaleString()}원 결제`);
+}
+function payMethodPick(method){
+  const md = ui.modal;
+  if(!md || md.type !== 'payMethod') return;
+  completeOrderWithPayment(md.orderId, method);
+}
+function payMethodSkip(){
+  const md = ui.modal;
+  if(!md || md.type !== 'payMethod') return;
+  const oid = md.orderId;
+  ui.modal = null;
+  renderModal();
+  const o = findOrder(oid);
+  if(o && o.status === 'ready') markPicked(oid);
+}
+
+/* ── [v14 #59/#66] 공용 장바구니 계산 (포스 · 키오스크) ── */
+function v14CartSubtotal(cart){ return (cart || []).reduce((s,l) => s + (Number(l.unitPrice) || 0) * (Number(l.qty) || 0), 0); }
+function v14CartDiscount(cart, orderType){
+  if(orderType === 'DINE_IN') return 0;
+  return (cart || []).reduce((s,l) => {
+    const m = findMenu(l.menuId);
+    const eligible = m ? isChickenDiscountMenu(m) : ((l.category || '') === '치킨');
+    return s + (eligible ? takeoutDiscountSetting() * (Number(l.qty) || 0) : 0);
+  }, 0);
+}
+function v14CartDiscountQty(cart, orderType){
+  if(orderType === 'DINE_IN') return 0;
+  return (cart || []).reduce((s,l) => {
+    const m = findMenu(l.menuId);
+    const eligible = m ? isChickenDiscountMenu(m) : ((l.category || '') === '치킨');
+    return s + (eligible ? (Number(l.qty) || 0) : 0);
+  }, 0);
+}
+function v14CartAdd(cart, menu, sel, qty){
+  const opts = selectedOptions(menu, sel || defaultSelFor(menu));
+  const unit = Number(menu.price) + opts.reduce((s,o) => s + o.price, 0);
+  const key = menu.id + '|' + opts.map(o => o.groupId + ':' + o.optId).join(',');
+  const q = Math.max(1, Number(qty) || 1);
+  const ex = (cart || []).find(l => l.key === key && !l.immediate);
+  if(ex){ ex.qty = Math.min(99, ex.qty + q); ex.unitPrice = unit; ex.basePrice = Number(menu.price) || 0; return ex; }
+  const line = { key, menuId: menu.id, category: menu.category || '', name: menu.name, basePrice: Number(menu.price) || 0, unitPrice: unit, qty: q, options: opts.map(o => ({ label:o.label, price:o.price })), immediate:false, quickSaleId:null };
+  cart.push(line);
+  return line;
+}
+function v14CartAdjust(cart, key, delta){
+  const i = (cart || []).findIndex(l => l.key === key);
+  if(i < 0) return false;
+  const l = cart[i];
+  if(delta > 0){ if(l.qty >= 99) return false; l.qty += 1; }
+  else { l.qty -= 1; if(l.qty <= 0) cart.splice(i, 1); }
+  return true;
+}
+function v14CartRemove(cart, key){
+  const i = (cart || []).findIndex(l => l.key === key);
+  if(i >= 0){ cart.splice(i, 1); return true; }
+  return false;
+}
+
+/* ── [v14 #59/#66] 옵션 선택 모달 (포스·키오스크 공용 · 술·음료 가족 등) ── */
+function openV14OptionModal(ctx, menuId){
+  const m = findMenu(menuId);
+  if(!m) return;
+  ui.modal = { type:'v14Option', ctx: (ctx === 'kiosk') ? 'kiosk' : 'pos', menuId, sel: defaultSelFor(m), qty: 1, error:'' };
+  renderModal();
+}
+function renderV14OptionModal(){
+  const md = ui.modal;
+  const m = findMenu(md.menuId);
+  if(!m){ ui.modal = null; renderModal(); return; }
+  const groups = getOptionGroups(m);
+  const sel = md.sel || {};
+  const qty = Math.max(1, Number(md.qty) || 1);
+  const groupsHtml = groups.map(g => `<div class="v14-opt-group"><div class="v14-opt-title">${esc(g.title)}</div><div class="v14-opt-chips">${g.options.map(o => {
+    const on = g.type === 'single' ? sel[g.id] === o.id : (Array.isArray(sel[g.id]) && sel[g.id].includes(o.id));
+    const priceTxt = o.price ? (o.price > 0 ? ` +${o.price.toLocaleString()}원` : ` ${o.price.toLocaleString()}원`) : '';
+    return `<button class="v14-opt-chip ${on ? 'on' : ''}" data-action="v14-opt-toggle" data-group="${esc(g.id)}" data-opt="${esc(o.id)}" data-type="${g.type}" type="button" aria-pressed="${on ? 'true' : 'false'}">${esc(o.label)}${priceTxt}</button>`;
+  }).join('')}</div></div>`).join('');
+  const chosen = selectedOptions(m, sel);
+  const unit = Number(m.price) + chosen.reduce((s,o) => s + o.price, 0);
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card v14-opt-modal" id="v14OptionModal" role="dialog" aria-modal="true" aria-label="${esc(m.name)} 옵션 선택">
+      <div class="modal-head"><h3>⚙ ${esc(m.name)}</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        ${groupsHtml}
+        <div class="v14-opt-qty"><button class="v14-q-btn" data-action="v14-opt-qty" data-delta="-1" type="button" aria-label="수량 빼기">−</button><b id="v14OptQty">${qty}</b><button class="v14-q-btn" data-action="v14-opt-qty" data-delta="1" type="button" aria-label="수량 더하기">＋</button><span class="v14-opt-price" id="v14OptPrice">${(unit * qty).toLocaleString()}원</span></div>
+        <div class="ann-actions"><button class="mm-cancel" data-action="close-modal" type="button">취소</button><button class="mm-save" id="v14OptAddBtn" data-action="v14-opt-add" type="button">🛒 담기</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+function v14OptionToggle(groupId, optId, type){
+  const md = ui.modal;
+  if(!md || md.type !== 'v14Option') return;
+  const m = findMenu(md.menuId);
+  if(!m) return;
+  const g = getOptionGroups(m).find(x => x.id === groupId);
+  if(!g) return;
+  if(g.type === 'single'){ md.sel[groupId] = optId; }
+  else { const arr = Array.isArray(md.sel[groupId]) ? md.sel[groupId].slice() : []; const i = arr.indexOf(optId); if(i >= 0) arr.splice(i,1); else arr.push(optId); md.sel[groupId] = arr; }
+  renderModal();
+}
+function v14OptionQty(delta){
+  const md = ui.modal;
+  if(!md || md.type !== 'v14Option') return;
+  md.qty = Math.min(20, Math.max(1, (Number(md.qty) || 1) + delta));
+  renderModal();
+}
+function v14OptionAdd(){
+  const md = ui.modal;
+  if(!md || md.type !== 'v14Option') return;
+  const m = findMenu(md.menuId);
+  if(!m){ ui.modal = null; renderModal(); return; }
+  const qty = Math.max(1, Number(md.qty) || 1);
+  const ok = (md.ctx === 'kiosk') ? kioskAddMenu(m.id, md.sel, qty) : posAddMenu(m.id, md.sel, qty);
+  if(ok){ ui.modal = null; renderModal(); }
+}
+
+/* ── [v14 #59] 카운터 포스 주문 입력 ── */
+function posVisibleMenus(){
+  const takeout = ui.pos.orderType !== 'DINE_IN';
+  return state.store.menus.filter(m => !isQuickMetaId(m.id) && !m.hidden && (!takeout || m.takeout !== false));
+}
+function posCatsFor(list){
+  const cats = [];
+  list.forEach(m => { const c = m.category || '기타'; if(!cats.includes(c)) cats.push(c); });
+  return ['전체'].concat(cats);
+}
+function posMenuBtnHTML(m){
+  const takeout = ui.pos.orderType !== 'DINE_IN';
+  const sold = !!m.soldOut;
+  const unit = Number(m.price) || 0;
+  const disc = (takeout && isChickenDiscountMenu(m)) ? takeoutDiscountSetting() : 0;
+  const hasOpt = getOptionGroups(m).length > 0;
+  const priceTxt = sold ? '품절' : (disc > 0 ? `<s>${unit.toLocaleString()}</s> ${(unit - disc).toLocaleString()}원` : `${unit.toLocaleString()}원`);
+  return `<div class="pos-menu-cell"><button class="pos-menu-btn${sold ? ' soldout' : ''}" data-menu-id="${esc(m.id)}" ${sold ? 'disabled' : 'data-action="pos-add"'} type="button">
+      <span class="pos-m-name">${esc(m.name)}</span>
+      <span class="pos-m-price">${priceTxt}</span>
+    </button>${hasOpt && !sold ? `<button class="pos-opt-btn" data-action="v14-opt-open" data-ctx="pos" data-menu-id="${esc(m.id)}" type="button" aria-label="${esc(m.name)} 옵션 선택">⚙</button>` : ''}</div>`;
+}
+function posCartLineHTML(l){
+  return `<div class="pos-line" data-key="${esc(l.key)}" data-menu-id="${esc(l.menuId)}">
+    <div class="pos-line-top"><b>${esc(l.name)}</b><span>${(l.unitPrice * l.qty).toLocaleString()}원</span></div>
+    ${(l.options && l.options.length) ? `<div class="pos-line-opt">${esc(optionsText(l.options))}</div>` : ''}
+    <div class="pos-line-qty">
+      <button class="pos-q-btn" data-action="pos-dec" data-key="${esc(l.key)}" type="button" aria-label="수량 빼기">−</button>
+      <b class="pos-q-num">${l.qty}</b>
+      <button class="pos-q-btn" data-action="pos-inc" data-key="${esc(l.key)}" type="button" aria-label="수량 더하기">+</button>
+      <button class="pos-q-del" data-action="pos-del" data-key="${esc(l.key)}" type="button">삭제</button>
+    </div>
+  </div>`;
+}
+function renderPosView(){
+  const el = document.getElementById('posView');
+  if(!el) return;
+  const p = ui.pos;
+  const menus = posVisibleMenus();
+  const cats = posCatsFor(menus);
+  if(!cats.includes(p.cat)) p.cat = '전체';
+  const shown = (p.cat === '전체') ? menus : menus.filter(m => (m.category || '기타') === p.cat);
+  const sig = JSON.stringify({
+    t: p.orderType, tb: p.tableNumber, cat: p.cat, pay: p.pay, err: p.error, tc: Math.max(1, Number(state.store.tableCount) || 12),
+    m: menus.map(m => [m.id, m.name, Number(m.price) || 0, !!m.soldOut, m.takeout !== false, m.category || '', getOptionGroups(m).length]),
+    c: (p.cart || []).map(l => [l.key, l.qty, l.unitPrice, l.name, l.options])
+  });
+  if(el.dataset.sig === sig) return;
+  el.dataset.sig = sig;
+  const takeout = p.orderType !== 'DINE_IN';
+  const sub = v14CartSubtotal(p.cart);
+  const disc = v14CartDiscount(p.cart, p.orderType);
+  const discQty = v14CartDiscountQty(p.cart, p.orderType);
+  const tot = Math.max(0, sub - disc);
+  const cnt = (p.cart || []).reduce((s,l) => s + l.qty, 0);
+  const tc = Math.max(1, Number(state.store.tableCount) || 12);
+  const tbBtns = Array.from({ length: tc }, (_, i) => i + 1).map(i => `<button class="pos-tb ${Number(p.tableNumber) === i ? 'on' : ''}" data-action="pos-table" data-table="${i}" type="button" aria-pressed="${Number(p.tableNumber) === i ? 'true' : 'false'}">${i}번</button>`).join('');
+  el.innerHTML = `<div class="pos-wrap">
+    <div class="pos-left">
+      <div class="pos-type-row" role="group" aria-label="주문 유형">
+        <button class="pos-type-btn takeout ${takeout ? 'on' : ''}" data-action="pos-type" data-type="TAKEOUT" type="button" aria-pressed="${takeout ? 'true' : 'false'}">🥡 포장</button>
+        <button class="pos-type-btn dinein ${!takeout ? 'on' : ''}" data-action="pos-type" data-type="DINE_IN" type="button" aria-pressed="${!takeout ? 'true' : 'false'}">🪑 홀 · 테이블</button>
+      </div>
+      ${!takeout ? `<div class="pos-tables" id="posTables" role="group" aria-label="테이블 번호">${tbBtns}</div>` : ''}
+      <div class="pos-cats" id="posCats" role="group" aria-label="메뉴 분류">${cats.map(c => `<button class="pos-cat ${p.cat === c ? 'on' : ''}" data-action="pos-cat" data-cat="${esc(c)}" type="button" aria-pressed="${p.cat === c ? 'true' : 'false'}">${esc(c)}</button>`).join('')}</div>
+      <div class="pos-grid" id="posMenuGrid">${shown.map(posMenuBtnHTML).join('')}</div>
+    </div>
+    <div class="pos-right">
+      <div class="pos-cart-head"><span>🛒 주문 내역 <b id="posCount">${cnt}</b>개</span><button class="pos-clear" data-action="pos-clear" type="button">비우기</button></div>
+      <div class="pos-cart-list" id="posCartList">${(p.cart && p.cart.length) ? p.cart.map(posCartLineHTML).join('') : '<div class="pos-empty">왼쪽 메뉴를 눌러 담아 주세요</div>'}</div>
+      <div class="pos-sum">
+        <div class="pos-sum-row"><span>정가 소계</span><span>${sub.toLocaleString()}원</span></div>
+        ${takeout ? `<div class="pos-sum-row disc"><span>포장 할인(치킨 ${discQty}마리)</span><span>-${disc.toLocaleString()}원</span></div>` : ''}
+        <div class="pos-total-row"><span>합계</span><strong id="posTotal">${tot.toLocaleString()}원</strong></div>
+      </div>
+      <div class="pos-inputs">
+        <input id="posPhoneInput" type="tel" inputmode="numeric" placeholder="연락처 (선택)" value="${esc(p.phone || '')}" aria-label="연락처 (선택)" autocomplete="off">
+        <input id="posNoteInput" type="text" placeholder="요청 메모 (선택)" value="${esc(p.note || '')}" maxlength="120" aria-label="요청 메모 (선택)" autocomplete="off">
+      </div>
+      <div class="pos-pay-row" role="group" aria-label="결제 수단">${V14_PAY_METHODS.map(mp => `<button class="pos-pay-btn ${p.pay === mp.id ? 'on' : ''}" data-action="pos-pay" data-method="${mp.id}" type="button" aria-pressed="${p.pay === mp.id ? 'true' : 'false'}">${mp.icon} ${mp.label}</button>`).join('')}</div>
+      <div class="pos-err${p.error ? '' : ' hidden'}" id="posError">${esc(p.error || '')}</div>
+      <button class="pos-submit" id="posSubmitBtn" data-action="pos-submit" type="button">🧾 주문 접수 · ${tot.toLocaleString()}원 (${v14MethodLabel(p.pay)})</button>
+    </div>
+  </div>`;
+}
+function posSetType(t){
+  const p = ui.pos;
+  const next = (t === 'DINE_IN') ? 'DINE_IN' : 'TAKEOUT';
+  if(next === p.orderType){ renderPosView(); return; }
+  p.orderType = next;
+  p.error = '';
+  if(next === 'TAKEOUT'){
+    const removed = [];
+    p.cart = p.cart.filter(l => { const m = findMenu(l.menuId); if(m && m.takeout === false){ removed.push(l.name); return false; } return true; });
+    if(removed.length) toast('홀 전용 메뉴가 빠졌어요: ' + removed.join(', '));
+    p.tableNumber = null;
+  }
+  renderPosView();
+}
+function posAddMenu(menuId, sel, qty){
+  const p = ui.pos;
+  const m = findMenu(menuId);
+  if(!m || isQuickMetaId(m.id)){ toast('메뉴를 찾을 수 없어요.'); return false; }
+  if(m.hidden){ toast('지금은 주문할 수 없는 메뉴예요.'); return false; }
+  if(m.soldOut){ toast(`품절된 메뉴예요: ${m.name}`); return false; }
+  if(p.orderType !== 'DINE_IN' && m.takeout === false){ toast(`홀 전용 메뉴예요: ${m.name} — 홀로 바꾸면 담을 수 있어요.`); return false; }
+  v14CartAdd(p.cart, m, sel, qty || 1);
+  p.error = '';
+  renderPosView();
+  return true;
+}
+function posSubmit(){
+  const p = ui.pos;
+  p.error = '';
+  if(!p.cart.length){ p.error = '메뉴를 먼저 담아 주세요.'; renderPosView(); toast('🍗 ' + p.error); return false; }
+  const dinein = p.orderType === 'DINE_IN';
+  if(dinein && !(Number.isInteger(Number(p.tableNumber)) && Number(p.tableNumber) >= 1)){ p.error = '테이블 번호를 선택해 주세요.'; renderPosView(); toast('🪑 ' + p.error); return false; }
+  for(const l of p.cart){
+    const m = findMenu(l.menuId);
+    if(!m || m.soldOut || m.hidden || (!dinein && m.takeout === false)){ p.error = `주문할 수 없는 메뉴가 있어요: ${l.name}`; renderPosView(); toast('⚠️ ' + p.error); return false; }
+  }
+  const raw = String(p.phone || '').trim();
+  const digits = raw.replace(/\D/g, '');
+  if(digits){ const pc = phoneCheck(raw); if(!pc.ok){ p.error = pc.msg || PHONE_GUIDE_MSG; renderPosView(); return false; } }
+  const now = Date.now();
+  const subtotal = v14CartSubtotal(p.cart);
+  const disc = v14CartDiscount(p.cart, p.orderType);
+  const total = Math.max(0, subtotal - disc);
+  const payM = v14PayMethodId(p.pay);
+  const order = {
+    id: makeOrderId(),
+    no: state.nextOrderNo,
+    channel: 'PHONE',   // 카운터(전화·현장) 직원 직접 입력
+    orderType: dinein ? 'DINE_IN' : 'TAKEOUT',
+    tableNumber: dinein ? Number(p.tableNumber) : null,
+    phone: raw, phoneNorm: digits, last4: digits.length >= 4 ? digits.slice(-4) : '',
+    items: p.cart.map(l => ({ menuId: l.menuId, category: l.category || (findMenu(l.menuId) || {}).category || '', name: l.name, basePrice: l.basePrice, unitPrice: l.unitPrice, qty: l.qty,
+      options: (l.options || []).map(o => ({ label: o.label, price: o.price })), immediate: false, quickSaleId: null })),
+    total, subtotal, takeoutDiscount: disc, takeoutDiscountPerUnit: disc > 0 ? takeoutDiscountSetting() : 0,
+    note: String(p.note || '').trim(), immediate: false, status: 'new',
+    createdAt: now, acceptedAt: null, readyAt: null, pickedAt: null, noshowAt: null,
+    pickupMinutes: null, pickupAt: null, pendingMinutes: null, notifySeq: 0, reprints: 0,
+    payment: { method: payM, status: 'PAID', amount: total, pgProvider: null, pgTxId: null, paidAt: now }
+  };
+  state.nextOrderNo = (state.nextOrderNo || 101) + 1;
+  state.orders.push(order);
+  cloudNoteLocalOrder(order);
+  const prevSeq = state.receiptView.seq || 0;
+  state.receiptView = { orderId: order.id, kind: 'auto', seq: prevSeq + 1 };
+  p.cart = []; p.note = ''; p.error = '';
+  const noteEl = document.getElementById('posNoteInput'); if(noteEl) noteEl.value = '';
+  const host = document.getElementById('posView'); if(host) host.dataset.sig = '';
+  pushState();
+  handleNewOrderEffects(order);
+  renderAll();
+  toast(`🧾 포스 접수 #${order.no} · ${total.toLocaleString()}원 (${v14MethodLabel(payM)}) · ${dinein ? '홀 · 테이블 ' + order.tableNumber + '번' : '포장'}`);
+  return true;
+}
+
+/* ── [v14 #61] 테이블 배치판 + 테이블 메뉴(추가 주문 · 테이블 변경 · 전체 결제) ── */
+function renderV14Tablet(){
+  document.querySelectorAll('#v14ViewSwitch [data-action="v14-view"]').forEach(b => {
+    const on = (b.dataset.view === (ui.tabletView || 'board'));
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const scr = document.querySelector('.tablet-screen');
+  const vw = ui.tabletView || 'board';
+  if(scr){
+    scr.classList.toggle('v14-pane-pos', vw === 'pos');
+    scr.classList.toggle('v14-pane-tables', vw === 'tables');
+  }
+  const posEl = document.getElementById('posView'); if(posEl) posEl.classList.toggle('hidden', vw !== 'pos');
+  const tbEl = document.getElementById('tableViewV14'); if(tbEl) tbEl.classList.toggle('hidden', vw !== 'tables');
+  if(vw === 'pos') renderPosView();
+  if(vw === 'tables') renderTableViewV14();
+  renderV14PayStat();
+}
+function renderTableViewV14(){
+  const el = document.getElementById('tableViewV14');
+  if(!el) return;
+  const tc = Math.max(1, Number(state.store.tableCount) || 12);
+  const groups = hallTableGroups();
+  const byTable = new Map(groups.map(g => [g.tableNumber, g]));
+  const sig = JSON.stringify({ tc, g: groups.map(g => [g.tableNumber, g.total, g.orders.map(o => [o.no, o.status, o.total, (o.payment || {}).status])]) });
+  if(el.dataset.sig === sig) return;
+  el.dataset.sig = sig;
+  let html = `<div class="tm-head"><div class="tm-title">🪑 테이블 배치판 (${tc}개 테이블)</div><div class="tm-legend"><span class="tm-lg">빈 자리</span><span class="tm-lg busy">🍽 식사 중</span><span class="tm-lg unpaid">⏳ 미결제</span></div></div><div class="tm-grid" id="tmGrid">`;
+  for(let i = 1; i <= tc; i++){
+    const g = byTable.get(i);
+    if(g){
+      const allPaid = g.orders.every(o => (o.payment || {}).status === 'PAID');
+      html += `<button class="tm-card busy ${allPaid ? 'paid' : 'unpaid'}" data-action="open-table-sheet" data-table="${i}" data-table-no="${i}" data-occupied="1" type="button">
+        <span class="tm-no">${i}번</span>
+        <span class="tm-state">🍽 식사 중</span>
+        <span class="tm-cnt">${g.orders.length}건 · ${g.total.toLocaleString()}원</span>
+        <span class="tm-pay">${allPaid ? '✅ 결제완료' : '⏳ 미결제'}</span>
+      </button>`;
+    } else {
+      html += `<button class="tm-card empty" data-action="open-table-sheet" data-table="${i}" data-table-no="${i}" data-occupied="0" type="button">
+        <span class="tm-no">${i}번</span><span class="tm-state">빈 자리</span>
+      </button>`;
+    }
+  }
+  html += '</div>';
+  el.innerHTML = html;
+}
+function openTableSheet(t){
+  const n = Number(t);
+  if(!Number.isInteger(n) || n < 1) return;
+  ui.modal = { type:'tableSheet', tableNumber: n };
+  renderModal();
+}
+function renderTableSheetModal(){
+  const md = ui.modal;
+  const t = Number(md.tableNumber);
+  const g = hallTableGroups().find(x => x.tableNumber === t);
+  const cnt = g ? g.orders.length : 0;
+  const tot = g ? g.total : 0;
+  const allPaid = g ? g.orders.every(o => (o.payment || {}).status === 'PAID') : false;
+  const rows = g ? g.orders.slice().sort((a,b) => a.createdAt - b.createdAt).map(o => `<div class="ts-row" data-order-no="${o.no}"><span>${stageBadgeHTML(o)} <b>#${o.no}</b> · ${o.total.toLocaleString()}원 · ${esc(paymentLabel(o.payment || { method:'ONSITE', status:'UNPAID' }))}</span><span>${esc((o.items || []).slice(0, 3).map(i => i.name + ' ×' + i.qty).join(', '))}${(o.items || []).length > 3 ? ' 외' : ''}</span></div>`).join('') : '';
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card ts-modal" id="tableSheetModal" data-table="${t}" role="dialog" aria-modal="true" aria-label="테이블 ${t}번 메뉴">
+      <div class="modal-head"><h3>🪑 테이블 ${t}번</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        ${g ? `<div class="tt-modal-summary" id="tableSheetSummary">🍽 식사 중 · ${cnt}건 · 합계 <b>${tot.toLocaleString()}원</b> · ${allPaid ? '✅ 결제완료' : '⏳ 미결제'}</div>
+          <div class="ts-orders">${rows}</div>
+          <div class="ts-actions">
+            <button class="ts-btn add" id="tableSheetAddBtn" data-action="ts-add-order" data-table="${t}" type="button">➕ 추가 주문 입력</button>
+            <button class="ts-btn move" id="tableSheetMoveBtn" data-action="ts-move" data-table="${t}" type="button">🔀 테이블 변경</button>
+          </div>
+          <div class="ts-pay-title">💳 전체 결제 — 카드 / 현금 / 이체 1탭 선택</div>
+          <div class="ts-pay-btns" role="group" aria-label="전체 결제 수단">
+            <button class="ts-pay-btn card" data-action="ts-settle" data-table="${t}" data-method="CARD" type="button">💳 카드 전체결제</button>
+            <button class="ts-pay-btn cash" data-action="ts-settle" data-table="${t}" data-method="CASH" type="button">💵 현금 전체결제</button>
+            <button class="ts-pay-btn transfer" data-action="ts-settle" data-table="${t}" data-method="TRANSFER" type="button">🏦 이체 전체결제</button>
+          </div>`
+        : `<div class="tt-modal-summary" id="tableSheetSummary">빈 자리 — 아직 주문이 없어요</div>
+          <div class="ts-actions"><button class="ts-btn add" id="tableSheetAddBtn" data-action="ts-add-order" data-table="${t}" type="button">➕ 이 테이블로 주문 입력 (포스)</button></div>`}
+        <div class="ann-actions"><button class="mm-cancel" data-action="close-modal" type="button">닫기</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+function tsAddOrder(t){
+  const n = Number(t) || null;
+  ui.modal = null;
+  renderModal();
+  ui.tabletView = 'pos';
+  ui.pos.orderType = 'DINE_IN';
+  ui.pos.tableNumber = n;
+  ui.pos.error = '';
+  renderAll();
+  toast(`🪑 테이블 ${n}번 추가 주문 — 메뉴를 눌러 담아 주세요`);
+}
+function renderTableMoveModal(){
+  const md = ui.modal;
+  const from = Number(md.tableNumber);
+  const tc = Math.max(1, Number(state.store.tableCount) || 12);
+  const groups = hallTableGroups();
+  const busy = new Set(groups.filter(g => g.tableNumber !== from).map(g => g.tableNumber));
+  const sel = Number(md.selected) || 0;
+  const btns = Array.from({ length: tc }, (_, i) => i + 1).map(i => `<button class="tc-btn ${sel === i ? 'on' : ''} ${i === from ? 'cur' : ''}" data-action="table-move-pick" data-table="${i}" type="button" ${i === from ? 'disabled' : ''} aria-pressed="${sel === i ? 'true' : 'false'}">${i}번${i === from ? ' (현재)' : (busy.has(i) ? ' · 사용중' : '')}</button>`).join('');
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card" id="tableMoveModal" role="dialog" aria-modal="true" aria-label="테이블 변경">
+      <div class="modal-head"><h3>🔀 테이블 변경 · ${from}번 →</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="tt-modal-summary" id="tableMoveSummary">테이블 ${from}번의 진행 중 주문을 통째로 옮길 테이블을 골라 주세요${sel ? ` — <b>${sel}번</b>` : ''}</div>
+        <div class="tc-grid" id="tableMoveGrid">${btns}</div>
+        <div class="sh-hint">기존 사장님 [테이블 변경]과 같은 규칙으로 진행 중(미접수·조리 중·서빙 대기) 홀 주문의 테이블 번호를 모두 바꿔요.</div>
+        ${md.error ? `<div class="rv-err" id="tableMoveError">${esc(md.error)}</div>` : ''}
+        <div class="ann-actions">
+          <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
+          <button class="mm-save" id="tableMoveConfirmBtn" data-action="table-move-confirm" type="button" ${sel ? '' : 'disabled'}>✅ 테이블 ${sel || '?'}번으로 이동</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function tableMoveOrders(from, to){
+  const f = Number(from), d = Number(to);
+  const g = hallTableGroups().find(x => x.tableNumber === f);
+  if(!g || !g.orders.length) return { ok:false, reason:'no-orders' };
+  if(!Number.isInteger(d) || d < 1) return { ok:false, reason:'bad-table' };
+  let moved = 0;
+  for(const o of g.orders){ const res = changeOrderTable(o, d); if(res.ok && !res.unchanged) moved++; }
+  if(moved) pushState();
+  return { ok:true, moved, from:f, to:d };
+}
+function applyTableMove(){
+  const md = ui.modal;
+  if(!md || md.type !== 'tableMove') return;
+  const from = Number(md.tableNumber), to = Number(md.selected);
+  if(!Number.isInteger(to) || to < 1){ md.error = '옮길 테이블을 먼저 골라 주세요.'; renderModal(); return; }
+  const res = tableMoveOrders(from, to);
+  if(!res.ok){ md.error = res.reason === 'no-orders' ? `테이블 ${from}번에 진행 중 주문이 없어요.` : '옮길 테이블 번호가 올바르지 않아요.'; renderModal(); return; }
+  ui.modal = null;
+  renderModal();
+  renderAll();
+  toast(res.moved ? `🔀 테이블 ${from}번 ${res.moved}건 → 테이블 ${to}번으로 옮겼어요` : '이미 같은 테이블이에요.');
+}
+
+/* ── [v14 #62] 주방 전용 화면 ── */
+function renderKitchen(){
+  if(ui.mode !== 'kitchen') return;
+  const host = document.getElementById('kitchenHost');
+  if(!host) return;
+  const list = (state.orders || []).filter(o => !isReservationOrder(o) && (o.status === 'new' || o.status === 'cooking'))
+    .sort((a,b) => (a.createdAt || 0) - (b.createdAt || 0));
+  const sig = JSON.stringify({ l: list.map(o => [o.id, o.no, o.status, !!o.cookStartedAt, o.orderType, o.tableNumber, o.total, o.note || '', (o.items || []).map(i => [i.name, i.qty]), o.createdAt]) });
+  const cnt = document.getElementById('kvCount');
+  if(cnt) cnt.textContent = String(list.length);
+  if(host.dataset.sig === sig) return;
+  host.dataset.sig = sig;
+  if(!list.length){ host.innerHTML = '<div class="kv-empty">지금 조리할 주문이 없어요 🍗</div>'; return; }
+  host.innerHTML = list.map(kitchenCardHTML).join('');
+}
+function kitchenCardHTML(o){
+  const isHall = o.orderType === 'DINE_IN';
+  const items = (o.items || []).map(it => `<div class="kv-item"><span>${esc(it.name)}${it.immediate ? ' ⚡' : ''}</span><b>× ${it.qty}</b></div>`).join('');
+  let btns = '';
+  if(o.status === 'new'){
+    btns = `<div class="kv-btns"><button class="kv-btn start" data-action="kitchen-start" data-order-id="${esc(o.id)}" type="button">🔥 조리 시작</button></div>`;
+  } else if(!o.immediate && !o.cookStartedAt){
+    btns = `<div class="kv-btns"><button class="kv-btn start" data-action="start-cooking" data-order-id="${esc(o.id)}" type="button">🔥 조리 시작</button></div>`;
+  } else {
+    btns = `<div class="kv-btns"><button class="kv-btn ready" data-action="ready" data-order-id="${esc(o.id)}" type="button">✅ 조리 완료</button></div>`;
+  }
+  const badge = o.status === 'new' ? '<span class="kv-badge new">🔴 새 주문</span>' : (o.cookStartedAt ? '<span class="kv-badge cooking">🔵 조리 중</span>' : '<span class="kv-badge accepted">🟡 접수</span>');
+  return `<article class="kv-card ${o.status} type-${isHall ? 'dinein' : 'takeout'}" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-status="${o.status}">
+    <div class="kv-top"><span class="kv-num">#${o.no}</span><span class="kv-type">${isHall ? `🪑 테이블 ${esc(o.tableNumber)}번` : '🥡 포장'}</span><span class="kv-time">${fmtTime(o.createdAt)}</span>${badge}</div>
+    <div class="kv-items">${items}</div>
+    ${o.note ? `<div class="kv-note">● 메모: ${esc(o.note)}</div>` : ''}
+    ${btns}
+  </article>`;
+}
+function kitchenCookStart(orderId){
+  const o = findOrder(orderId);
+  if(!o) return;
+  if(o.status === 'new'){
+    acceptOrder(orderId);
+    const o2 = findOrder(orderId);
+    if(!o2 || o2.status !== 'cooking') return;   // 전화 확인 경고 등
+  }
+  const o3 = findOrder(orderId);
+  if(o3 && o3.status === 'cooking' && !o3.cookStartedAt && !o3.immediate) startCooking(orderId);
+}
+
+/* ── [v14 #66] 매장 키오스크 (손님 셀프 주문) ── */
+const KS_DONE_SECONDS = 7;   // 주문 완료 화면 자동 복귀(초)
+function kioskVisibleMenus(){
+  const takeout = ui.kiosk.orderType !== 'DINE_IN';
+  return state.store.menus.filter(m => !isQuickMetaId(m.id) && !m.hidden && (!takeout || m.takeout !== false));
+}
+function kioskTotal(){
+  const k = ui.kiosk;
+  return Math.max(0, v14CartSubtotal(k.cart) - v14CartDiscount(k.cart, k.orderType));
+}
+function kioskClearTimers(){
+  const k = ui.kiosk;
+  if(!k) return;
+  if(k.tickTimer){ try{ clearInterval(k.tickTimer); }catch(e){} k.tickTimer = null; }
+}
+function kioskStartCountdown(){
+  kioskClearTimers();
+  const k = ui.kiosk;
+  k.deadline = Date.now() + KS_DONE_SECONDS * 1000;
+  const tick = () => {
+    const remain = Math.max(0, Math.ceil((k.deadline - Date.now()) / 1000));
+    const el = document.getElementById('ksCountdown');
+    if(el && el.textContent !== String(remain)) el.textContent = String(remain);
+    if(remain <= 0){ kioskClearTimers(); if(ui.kiosk.step === 'done') kioskReset(); }
+  };
+  k.tickTimer = setInterval(tick, 250);
+  tick();
+}
+function kioskReset(){
+  kioskClearTimers();
+  const k = ui.kiosk;
+  k.step = 'start'; k.orderType = 'TAKEOUT'; k.tableNumber = null; k.cat = '전체'; k.cart = []; k.error = ''; k.phone = ''; k.note = ''; k.lastOrderNo = null; k.lastTotal = 0; k.deadline = 0;
+  const host = document.getElementById('kioskHost'); if(host) host.dataset.sig = '';
+  renderKiosk();
+}
+function kioskPickType(t){
+  const k = ui.kiosk;
+  if(!businessStatus().open){ k.error = closedOrderMessage(); k.step = 'start'; renderKiosk(); return; }
+  k.orderType = (t === 'DINE_IN') ? 'DINE_IN' : 'TAKEOUT';
+  k.tableNumber = null; k.cat = '전체'; k.error = '';
+  k.step = (k.orderType === 'DINE_IN') ? 'table' : 'menu';
+  renderKiosk();
+}
+function kioskPickTable(t){
+  const n = Number(t);
+  if(!Number.isInteger(n) || n < 1) return;
+  ui.kiosk.tableNumber = n;
+  ui.kiosk.step = 'menu';
+  ui.kiosk.cat = '전체';
+  ui.kiosk.error = '';
+  renderKiosk();
+}
+function kioskAddMenu(menuId, sel, qty){
+  const k = ui.kiosk;
+  const m = findMenu(menuId);
+  if(!m || isQuickMetaId(m.id)) return false;
+  if(m.hidden){ toast('지금은 주문할 수 없는 메뉴예요.'); return false; }
+  if(m.soldOut){ toast('품절된 메뉴예요.'); return false; }
+  if(k.orderType !== 'DINE_IN' && m.takeout === false) return false;
+  v14CartAdd(k.cart, m, sel, qty || 1);
+  k.error = '';
+  renderKiosk();
+  return true;
+}
+function kioskBackStep(){
+  const k = ui.kiosk;
+  if(k.step === 'table'){ k.step = 'start'; k.error = ''; renderKiosk(); return true; }
+  if(k.step === 'menu'){ k.step = (k.orderType === 'DINE_IN') ? 'table' : 'start'; k.error = ''; renderKiosk(); return true; }
+  if(k.step === 'cart'){ k.step = 'menu'; k.error = ''; renderKiosk(); return true; }
+  if(k.step === 'done'){ kioskReset(); return true; }
+  return false;
+}
+function kioskMenuBtnHTML(m){
+  const sold = !!m.soldOut;
+  const unit = Number(m.price) || 0;
+  const disc = (ui.kiosk.orderType !== 'DINE_IN' && isChickenDiscountMenu(m)) ? takeoutDiscountSetting() : 0;
+  const hasOpt = getOptionGroups(m).length > 0;
+  const priceTxt = sold ? '품절' : (disc > 0 ? `<s>${unit.toLocaleString()}</s> ${(unit - disc).toLocaleString()}원` : `${unit.toLocaleString()}원`);
+  return `<div class="ks-menu-cell"><button class="ks-menu-btn${sold ? ' soldout' : ''}" data-menu-id="${esc(m.id)}" ${sold ? 'disabled' : 'data-action="kiosk-add"'} type="button">
+      <span class="ks-m-name">${esc(m.name)}</span>
+      <span class="ks-m-price">${priceTxt}</span>
+    </button>${hasOpt && !sold ? `<button class="ks-opt-btn" data-action="v14-opt-open" data-ctx="kiosk" data-menu-id="${esc(m.id)}" type="button" aria-label="${esc(m.name)} 옵션 선택">⚙</button>` : ''}</div>`;
+}
+function kioskStartHTML(){
+  const open = businessStatus().open;
+  return `<div class="ks-screen ks-start" data-kiosk-step="start">
+    <div class="ks-logo">🍗</div>
+    <div class="ks-shop">맥칸치킨</div>
+    <div class="ks-sub">주문 방법을 골라 주세요</div>
+    ${open ? '' : `<div class="ks-closed" id="ksClosedMsg">${esc(closedOrderMessage())}</div>`}
+    <div class="ks-big-btns">
+      <button class="ks-big takeout" id="ksTakeoutBtn" data-action="kiosk-type" data-type="TAKEOUT" type="button" ${open ? '' : 'disabled'}>🥡 포장 주문<small>가져가실 분</small></button>
+      <button class="ks-big dinein" id="ksDineinBtn" data-action="kiosk-type" data-type="DINE_IN" type="button" ${open ? '' : 'disabled'}>🪑 매장 주문<small>매장에서 드실 분</small></button>
+    </div>
+    <div class="ks-foot"><button class="ks-exit" id="ksExitBtn" data-action="kiosk-exit" type="button">🔒 직원</button></div>
+  </div>`;
+}
+function kioskTableHTML(){
+  const tc = Math.max(1, Number(state.store.tableCount) || 12);
+  const busy = new Set(hallTableGroups().map(g => g.tableNumber));
+  const btns = Array.from({ length: tc }, (_, i) => i + 1).map(i => `<button class="ks-table-btn" data-action="kiosk-table" data-table="${i}" type="button">${i}번${busy.has(i) ? `<small style="display:block;font-size:12px;font-weight:800;">사용중</small>` : ''}</button>`).join('');
+  return `<div class="ks-screen ks-table" data-kiosk-step="table">
+    <div class="ks-topbar"><div class="ks-h">🪑 몇 번 테이블에 앉으셨어요?</div><button class="ks-back" data-action="kiosk-back" type="button">← 처음으로</button></div>
+    <div class="ks-table-grid" id="ksTableGrid">${btns}</div>
+  </div>`;
+}
+function kioskMenuHTML(menus, cats){
+  const k = ui.kiosk;
+  const shown = (k.cat === '전체') ? menus : menus.filter(m => (m.category || '기타') === k.cat);
+  const qty = (k.cart || []).reduce((s,l) => s + l.qty, 0);
+  const total = kioskTotal();
+  return `<div class="ks-screen ks-menu" data-kiosk-step="menu">
+    <div class="ks-topbar"><div class="ks-h">${k.orderType === 'DINE_IN' ? `🪑 매장 · 테이블 ${esc(k.tableNumber)}번` : '🥡 포장 주문'}</div><button class="ks-back" data-action="kiosk-back" type="button">${k.orderType === 'DINE_IN' ? '← 테이블 다시 고르기' : '← 처음으로'}</button></div>
+    <div class="ks-cats" role="group" aria-label="메뉴 분류">${cats.map(c => `<button class="ks-cat ${k.cat === c ? 'on' : ''}" data-action="kiosk-cat" data-cat="${esc(c)}" type="button" aria-pressed="${k.cat === c ? 'true' : 'false'}">${esc(c)}</button>`).join('')}</div>
+    <div class="ks-grid" id="ksMenuGrid">${shown.map(kioskMenuBtnHTML).join('')}</div>
+    <div class="ks-bottombar"><span class="ks-bottom-info" id="ksBottomInfo">🛒 담은 메뉴 ${qty}개 · ${total.toLocaleString()}원</span><button class="ks-bottom-go" id="ksToCartBtn" data-action="kiosk-to-cart" type="button" ${qty ? '' : 'disabled'}>주문하기 →</button></div>
+  </div>`;
+}
+function kioskCartHTML(){
+  const k = ui.kiosk;
+  const sub = v14CartSubtotal(k.cart), disc = v14CartDiscount(k.cart, k.orderType), total = Math.max(0, sub - disc);
+  const discQty = v14CartDiscountQty(k.cart, k.orderType);
+  return `<div class="ks-screen ks-cart" data-kiosk-step="cart">
+    <div class="ks-topbar"><div class="ks-h">🛒 주문 확인 · ${k.orderType === 'DINE_IN' ? `테이블 ${esc(k.tableNumber)}번` : '포장'}</div><button class="ks-back" data-action="kiosk-back" type="button">← 메뉴로</button></div>
+    <div class="ks-lines">${(k.cart || []).map(l => `<div class="ks-line" data-key="${esc(l.key)}"><div class="ks-line-top"><b>${esc(l.name)}</b><span>${(l.unitPrice * l.qty).toLocaleString()}원</span></div>${(l.options && l.options.length) ? `<div class="ks-line-opt">${esc(optionsText(l.options))}</div>` : ''}<div class="ks-line-qty"><button class="ks-q-btn" data-action="kiosk-dec" data-key="${esc(l.key)}" type="button" aria-label="수량 빼기">−</button><b class="ks-q-num">${l.qty}</b><button class="ks-q-btn" data-action="kiosk-inc" data-key="${esc(l.key)}" type="button" aria-label="수량 더하기">＋</button><button class="ks-q-del" data-action="kiosk-del" data-key="${esc(l.key)}" type="button">삭제</button></div></div>`).join('')}</div>
+    <div class="ks-sum">
+      <div class="ks-sum-row"><span>정가 소계</span><span>${sub.toLocaleString()}원</span></div>
+      ${k.orderType !== 'DINE_IN' ? `<div class="ks-sum-row"><span>포장 할인(치킨 ${discQty}마리)</span><span>-${disc.toLocaleString()}원</span></div>` : ''}
+      <div class="ks-total-row"><span>결제 금액 (현장결제)</span><strong id="ksTotal">${total.toLocaleString()}원</strong></div>
+    </div>
+    <div class="ks-inputs">
+      <label for="ksPhoneInput">휴대폰 번호 (선택 · 주문 알림용)</label>
+      <input id="ksPhoneInput" type="tel" inputmode="numeric" placeholder="010-1234-5678 (비워도 주문돼요)" value="${esc(k.phone || '')}" autocomplete="off">
+      <label for="ksNoteInput">요청사항 (선택)</label>
+      <input id="ksNoteInput" type="text" placeholder="예: 치킨무 1개 추가" value="${esc(k.note || '')}" maxlength="120" autocomplete="off">
+    </div>
+    ${k.error ? `<div class="ks-err" id="ksError">${esc(k.error)}</div>` : ''}
+    <div class="ks-cart-btns">
+      <button class="ks-btn back" data-action="kiosk-back" type="button">← 메뉴로</button>
+      <button class="ks-btn submit" id="ksSubmitBtn" data-action="kiosk-submit" type="button">✅ 주문 완료 · ${total.toLocaleString()}원</button>
+    </div>
+  </div>`;
+}
+function kioskDoneHTML(){
+  const k = ui.kiosk;
+  const isHall = k.orderType === 'DINE_IN';
+  const remain = k.deadline ? Math.max(0, Math.ceil((k.deadline - Date.now()) / 1000)) : KS_DONE_SECONDS;
+  return `<div class="ks-screen ks-done" data-kiosk-step="done" id="ksDoneScreen">
+    <div class="ks-done-tag">주문이 접수되었습니다!</div>
+    <div class="ks-done-no" id="ksDoneNo">#${k.lastOrderNo}</div>
+    <div class="ks-done-sub">${isHall ? `🪑 테이블 ${esc(k.tableNumber)}번으로 준비해 드릴게요.<br>잠시만 기다려 주세요!` : '🥡 픽업 카운터에서 번호를 불러 드려요.<br>잠시만 기다려 주세요!'}</div>
+    <div class="ks-done-count">처음 화면으로 돌아가는 중 · <b id="ksCountdown">${remain}</b>초</div>
+    <button class="ks-reset-btn" data-action="kiosk-reset" type="button">처음 화면으로</button>
+  </div>`;
+}
+function renderKiosk(){
+  if(ui.mode !== 'kiosk') return;
+  const host = document.getElementById('kioskHost');
+  if(!host) return;
+  const k = ui.kiosk;
+  const menus = kioskVisibleMenus();
+  const cats = ['전체'].concat(Array.from(new Set(menus.map(m => m.category || '기타'))));
+  if(k.step === 'menu' && !cats.includes(k.cat)) k.cat = '전체';
+  const sig = JSON.stringify({
+    step: k.step, t: k.orderType, tb: k.tableNumber, cat: k.cat, err: k.error, ph: k.phone, nt: k.note,
+    tc: Math.max(1, Number(state.store.tableCount) || 12), no: k.lastOrderNo, total: k.lastTotal, open: businessStatus().open,
+    busy: hallTableGroups().map(g => g.tableNumber),
+    m: menus.map(m => [m.id, m.name, Number(m.price) || 0, !!m.soldOut, m.takeout !== false, m.category || '', getOptionGroups(m).length]),
+    c: (k.cart || []).map(l => [l.key, l.qty, l.unitPrice, l.name, l.options])
+  });
+  if(host.dataset.sig === sig) return;
+  host.dataset.sig = sig;
+  if(k.step === 'table') host.innerHTML = kioskTableHTML();
+  else if(k.step === 'menu') host.innerHTML = kioskMenuHTML(menus, cats);
+  else if(k.step === 'cart') host.innerHTML = kioskCartHTML();
+  else if(k.step === 'done') host.innerHTML = kioskDoneHTML();
+  else host.innerHTML = kioskStartHTML();
+}
+async function kioskSubmit(){
+  const k = ui.kiosk;
+  k.error = '';
+  if(!businessStatus().open){ k.error = closedOrderMessage(); renderKiosk(); return false; }
+  if(!k.cart.length){ k.error = '메뉴를 먼저 담아 주세요.'; renderKiosk(); return false; }
+  const dinein = k.orderType === 'DINE_IN';
+  if(dinein && !(Number.isInteger(Number(k.tableNumber)) && Number(k.tableNumber) >= 1)){ k.error = '테이블 번호를 선택해 주세요.'; renderKiosk(); return false; }
+  const raw = String(k.phone || '').trim();
+  const digits = raw.replace(/\D/g, '');
+  if(digits){ const pc = phoneCheck(raw); if(!pc.ok){ k.error = pc.msg || PHONE_GUIDE_MSG; renderKiosk(); return false; } }
+  for(const l of k.cart){
+    const m = findMenu(l.menuId);
+    if(!m || m.soldOut || m.hidden || (!dinein && m.takeout === false)){ k.error = `주문할 수 없는 메뉴가 있어요: ${l.name}`; renderKiosk(); return false; }
+  }
+  const now = Date.now();
+  const subtotal = v14CartSubtotal(k.cart);
+  const disc = v14CartDiscount(k.cart, k.orderType);
+  const total = Math.max(0, subtotal - disc);
+  const payment = await requestOrderPayment(total, 'ONSITE');   // 키오스크는 카운터 현장결제(미결제)
+  const order = {
+    id: makeOrderId(),
+    no: state.nextOrderNo,
+    channel: 'KIOSK',
+    orderType: dinein ? 'DINE_IN' : 'TAKEOUT',
+    tableNumber: dinein ? Number(k.tableNumber) : null,
+    phone: raw, phoneNorm: digits, last4: digits.length >= 4 ? digits.slice(-4) : '',
+    items: k.cart.map(l => ({ menuId: l.menuId, category: l.category || (findMenu(l.menuId) || {}).category || '', name: l.name, basePrice: l.basePrice, unitPrice: l.unitPrice, qty: l.qty,
+      options: (l.options || []).map(o => ({ label: o.label, price: o.price })), immediate: false, quickSaleId: null })),
+    total, subtotal, takeoutDiscount: disc, takeoutDiscountPerUnit: disc > 0 ? takeoutDiscountSetting() : 0,
+    note: String(k.note || '').trim(), immediate: false, status: 'new',
+    createdAt: now, acceptedAt: null, readyAt: null, pickedAt: null, noshowAt: null,
+    pickupMinutes: null, pickupAt: null, pendingMinutes: null, notifySeq: 0, reprints: 0,
+    payment
+  };
+  state.nextOrderNo = (state.nextOrderNo || 101) + 1;
+  state.orders.push(order);
+  cloudNoteLocalOrder(order);
+  const prevSeq = state.receiptView.seq || 0;
+  state.receiptView = { orderId: order.id, kind: 'auto', seq: prevSeq + 1 };
+  k.cart = []; k.phone = ''; k.note = ''; k.error = '';
+  k.lastOrderNo = order.no; k.lastTotal = total;
+  k.step = 'done';
+  pushState();
+  handleNewOrderEffects(order);
+  kioskStartCountdown();
+  renderAll();
+  return true;
+}
+function renderKioskPinModal(){
+  const md = ui.modal;
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card" id="kioskPinModal" role="dialog" aria-modal="true" aria-label="사장님 PIN">
+      <div class="modal-head"><h3>🔒 사장님 확인</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="tt-modal-summary">키오스크 화면에서 나가려면 사장님 PIN을 입력해 주세요.</div>
+        <input id="kioskPinInput" class="v14-pin-input" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN 4자리" value="${esc(md.pin || '')}" aria-label="사장님 PIN">
+        ${md.error ? `<div class="rv-err" id="kioskPinError">${esc(md.error)}</div>` : ''}
+        <div class="ann-actions">
+          <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
+          <button class="mm-save" id="kioskPinSubmit" data-action="kiosk-pin-submit" type="button">🔓 사장님 화면으로</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function submitKioskPin(){
+  const md = ui.modal;
+  if(!md || md.type !== 'kioskPin') return;
+  const inp = document.getElementById('kioskPinInput');
+  const val = String((inp ? inp.value : md.pin) || '').trim();
+  if(val !== String(state.shopMeta.ownerPin || '0000')){ md.error = 'PIN이 맞지 않아요. 다시 입력해 주세요.'; md.pin = ''; renderModal(); return; }
+  ui.modal = null;
+  renderModal();
+  kioskClearTimers();
+  ui.kiosk.step = 'start'; ui.kiosk.cart = []; ui.kiosk.error = '';
+  setMode('tablet');
+  toast('🔓 사장님 화면으로 돌아왔어요.');
+}
+
 /* ── 클릭 위임 ── */
 function handleClick(e){
   const modeBtn = e.target.closest('.mode-tab');
@@ -8601,7 +9739,7 @@ function handleClick(e){
     case 'qr-copy-link': copyQrLink(); break;
     case 'accept': acceptOrder(orderId); break;
     case 'ready': markReady(orderId); break;
-    case 'picked': markPicked(orderId); break;
+    case 'picked': requestPickComplete(orderId); break;   // [v14 #60] 미결제면 결제 수단(카드/현금/이체) 1탭 선택 후 완료
     case 'noshow': ui.noshowConfirmId = orderId; renderTablet(); break;
     case 'noshow-cancel': ui.noshowConfirmId = null; renderTablet(); break;
     case 'noshow-confirm': markNoshow(orderId); break;
@@ -8731,6 +9869,51 @@ function handleClick(e){
     case 'setup-notice-toggle': { const a = state.announcement || { on:false, text:'' }; state.announcement = { on: !(a.on && a.text), text: a.text || '', updatedAt: Date.now() }; pushState(); renderModal(); break; }
     case 'setup-print-timing': state.shopMeta.printTiming = el.dataset.timing === 'on_arrival' ? 'on_arrival' : 'after_accept'; pushState(); renderModal(); toast(state.shopMeta.printTiming === 'on_arrival' ? '🧾 주문 도착 즉시 인쇄로 바꿨어요.' : '🧾 접수 확정 후 인쇄(기본)로 바꿨어요.'); break;
     case 'setup-close': closeTodaySetup(); break;
+    /* ── [v14] #59 포스 · #60 결제수단 · #61 테이블 배치 · #62 주방 · #66 키오스크 ── */
+    case 'v14-view': ui.tabletView = ['board','pos','tables'].includes(el.dataset.view) ? el.dataset.view : 'board'; renderTablet(); break;
+    case 'v14-mode': {
+      const tm = el.dataset.mode;
+      if(tm === 'kiosk'){ kioskReset(); }
+      setMode(tm);
+      break;
+    }
+    case 'pos-type': posSetType(el.dataset.type); break;
+    case 'pos-cat': ui.pos.cat = el.dataset.cat || '전체'; renderPosView(); break;
+    case 'pos-table': ui.pos.tableNumber = Number(el.dataset.table) || null; ui.pos.error = ''; renderPosView(); break;
+    case 'pos-add': posAddMenu(el.dataset.menuId); break;
+    case 'pos-inc': if(v14CartAdjust(ui.pos.cart, el.dataset.key, 1)) renderPosView(); break;
+    case 'pos-dec': if(v14CartAdjust(ui.pos.cart, el.dataset.key, -1)) renderPosView(); break;
+    case 'pos-del': if(v14CartRemove(ui.pos.cart, el.dataset.key)) renderPosView(); break;
+    case 'pos-clear': ui.pos.cart = []; ui.pos.error = ''; renderPosView(); toast('포스 주문 내역을 비웠어요.'); break;
+    case 'pos-pay': ui.pos.pay = v14PayMethodId(el.dataset.method); renderPosView(); break;
+    case 'pos-submit': posSubmit(); break;
+    case 'v14-opt-open': openV14OptionModal(el.dataset.ctx, el.dataset.menuId); break;
+    case 'v14-opt-toggle': v14OptionToggle(el.dataset.group, el.dataset.opt, el.dataset.type); break;
+    case 'v14-opt-qty': v14OptionQty(Number(el.dataset.delta) || 0); break;
+    case 'v14-opt-add': v14OptionAdd(); break;
+    case 'open-table-sheet': openTableSheet(el.dataset.table); break;
+    case 'ts-add-order': tsAddOrder(el.dataset.table); break;
+    case 'ts-move': ui.modal = { type:'tableMove', tableNumber: Number(el.dataset.table), selected: null, error:'' }; renderModal(); break;
+    case 'ts-settle': settleTableTotal(el.dataset.table, el.dataset.method); break;
+    case 'table-move-pick': if(ui.modal && ui.modal.type === 'tableMove'){ ui.modal.selected = Number(el.dataset.table); ui.modal.error = ''; renderModal(); } break;
+    case 'table-move-confirm': applyTableMove(); break;
+    case 'tt-pay-method': if(ui.modal && ui.modal.type === 'tableTotal'){ ui.modal.payMethod = v14PayMethodId(el.dataset.method); renderModal(); } break;
+    case 'pay-method-pick': payMethodPick(el.dataset.method); break;
+    case 'pay-skip': payMethodSkip(); break;
+    case 'kitchen-start': kitchenCookStart(orderId); break;
+    case 'kiosk-type': kioskPickType(el.dataset.type); break;
+    case 'kiosk-table': kioskPickTable(el.dataset.table); break;
+    case 'kiosk-cat': ui.kiosk.cat = el.dataset.cat || '전체'; renderKiosk(); break;
+    case 'kiosk-add': kioskAddMenu(el.dataset.menuId); break;
+    case 'kiosk-inc': if(v14CartAdjust(ui.kiosk.cart, el.dataset.key, 1)) renderKiosk(); break;
+    case 'kiosk-dec': if(v14CartAdjust(ui.kiosk.cart, el.dataset.key, -1)) renderKiosk(); break;
+    case 'kiosk-del': if(v14CartRemove(ui.kiosk.cart, el.dataset.key)) renderKiosk(); break;
+    case 'kiosk-to-cart': if(ui.kiosk.cart.length){ ui.kiosk.step = 'cart'; ui.kiosk.error = ''; renderKiosk(); } break;
+    case 'kiosk-back': kioskBackStep(); break;
+    case 'kiosk-submit': kioskSubmit(); break;
+    case 'kiosk-reset': kioskReset(); break;
+    case 'kiosk-exit': ui.modal = { type:'kioskPin', pin:'', error:'' }; renderModal(); break;
+    case 'kiosk-pin-submit': submitKioskPin(); break;
   }
 }
 
@@ -8832,6 +10015,11 @@ document.addEventListener('input', (e) => {
   }
   if(ui.modal && ui.modal.type === 'smsAuth' && t.id === 'smsAuthCode'){ ui.modal.code = t.value; if(ui.modal.error){ ui.modal.error = ''; } return; }   // [v9 #34] 타이핑 중 재렌더 없음
   if(ui.modal && ui.modal.type === 'ownerPin' && t.id === 'ownerPinInput'){ ui.modal.pin = t.value; return; }
+  if(t.id === 'posPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.pos.phone = f; return; }   // [v14 #59]
+  if(t.id === 'posNoteInput'){ ui.pos.note = t.value; return; }   // [v14 #59]
+  if(t.id === 'ksPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.kiosk.phone = f; return; }   // [v14 #66]
+  if(t.id === 'ksNoteInput'){ ui.kiosk.note = t.value; return; }   // [v14 #66]
+  if(ui.modal && ui.modal.type === 'kioskPin' && t.id === 'kioskPinInput'){ ui.modal.pin = t.value; return; }   // [v14 #66]
   if(t.id === 'setupNoticeText'){ ui.setupNoticeDraft = t.value; return; }
 });
 document.addEventListener('change', async (e) => {
@@ -8935,6 +10123,7 @@ document.addEventListener('keydown', (e) => {
   const t = e.target;
   if(!t) return;
   if(t.id === 'ownerPinInput' && e.key === 'Enter'){ e.preventDefault(); submitOwnerPin(); return; }
+  if(t.id === 'kioskPinInput' && e.key === 'Enter'){ e.preventDefault(); submitKioskPin(); return; }   // [v14 #66]
   if(t.id === 'waitDirectInput' && e.key === 'Enter'){ e.preventDefault(); applyWaitDirect(); return; }
   if(t.classList && t.classList.contains('time-direct-input') && e.key === 'Enter'){
     e.preventDefault();
@@ -9003,17 +10192,18 @@ function loadOrderGuard(){
 function saveOrderGuard(o){ try{ localStorage.setItem(ORDER_GUARD_KEY, JSON.stringify(o)); }catch(e){} }
 function clearOrderGuard(){ try{ localStorage.removeItem(ORDER_GUARD_KEY); }catch(e){} }
 function orderGuardCheck(pn, now){
+  // [v14 #67] 연속(재)주문 쿨다운 — 홀(DINE_IN)은 완전 제외 · 포장은 같은 번호의 최근 연속 포장 주문이 2건 이상(즉 이번이 3회차 이상)일 때만 대기
   const ts = (now == null) ? Date.now() : now;
   if(!(orderGuardMs > 0)) return { blocked:false };
-  const g = loadOrderGuard();
-  if(g && g.at && (ts - g.at) >= 0 && (ts - g.at) < orderGuardMs){
-    return { blocked:true, reason:'device', remainMs: orderGuardMs - (ts - g.at), lastAt:g.at, last4:g.last4 || '' };
+  pn = normalizePhone(pn);
+  const recentTakeout = (state.orders || []).filter(o => o && o.orderType === 'TAKEOUT' && !isReservationOrder(o)
+    && o.status !== 'cancelled' && o.status !== 'noshow' && o.createdAt && (ts - o.createdAt) >= 0 && (ts - o.createdAt) < orderGuardMs
+    && (!pn || (o.phoneNorm || normalizePhone(o.phone)) === pn)).sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+  if(recentTakeout.length >= 2){
+    const lastAt = recentTakeout[0].createdAt;
+    return { blocked:true, reason: pn ? 'phone' : 'device', remainMs: Math.max(1, orderGuardMs - (ts - lastAt)), lastAt, last4: recentTakeout[0].last4 || '', count: recentTakeout.length };
   }
-  if(pn){
-    const hit = (state.orders || []).find(o => o && o.orderType === 'TAKEOUT' && !isReservationOrder(o) && o.status !== 'cancelled' && (o.phoneNorm || normalizePhone(o.phone)) === pn && o.createdAt && (ts - o.createdAt) >= 0 && (ts - o.createdAt) < orderGuardMs);
-    if(hit) return { blocked:true, reason:'phone', remainMs: orderGuardMs - (ts - hit.createdAt), lastAt:hit.createdAt, last4:hit.last4 || '' };
-  }
-  return { blocked:false };
+  return { blocked:false, count: recentTakeout.length };
 }
 const SMS_AUTH_KEY = 'chicken_sms_auth_v1';
 const SMS_DEMO_CODE = '1234';
@@ -9692,7 +10882,36 @@ window.__chickenTest = {
   closeHallBlock: () => closeHallBlock(),
   hallBlockState: () => { const ov=document.getElementById('hallBlockOverlay'); return { open: v12OverlayVisible(ov), data: ui.hallBlock ? deepClone(ui.hallBlock) : null }; },
   shopDirty: () => shopModalDirty(),
-  orderGuardMessage: (ms) => orderGuardWaitMessage(ms)
+  orderGuardMessage: (ms) => orderGuardWaitMessage(ms),
+  /* [v14] 검증용 훅 (#59~#63 · #65~#67) */
+  v14: () => ({
+    tabletView: ui.tabletView || 'board',
+    pos: deepClone(ui.pos),
+    kiosk: { step: ui.kiosk.step, orderType: ui.kiosk.orderType, tableNumber: ui.kiosk.tableNumber, cat: ui.kiosk.cat,
+             cart: deepClone(ui.kiosk.cart), total: kioskTotal(), error: ui.kiosk.error, lastOrderNo: ui.kiosk.lastOrderNo,
+             deadline: ui.kiosk.deadline || 0 },
+    backState: (function(){ try{ return deepClone(history.state || null); }catch(e){ return null; } })(),
+    forwardRestore: !!ui.v14BackForwardRestore,
+    modal: ui.modal ? ui.modal.type : null
+  }),
+  posAdd: (id) => posAddMenu(id),
+  posSetType: (t) => { posSetType(t); return true; },
+  posSubmit: () => posSubmit(),
+  kioskPickType: (t) => { kioskPickType(t); return true; },
+  kioskPickTable: (t) => { kioskPickTable(Number(t)); return true; },
+  kioskAdd: (id) => kioskAddMenu(id),
+  kioskSubmit: () => kioskSubmit(),
+  kioskReset: () => { kioskReset(); return true; },
+  kioskBack: () => kioskBackStep(),
+  paymentTotals: (ts) => paymentTotals(ts == null ? Date.now() : ts),
+  payBreakdown: (orders) => v14PayBreakdown(orders),
+  applyOrderPayment: (id, m) => applyOrderPayment(id, m),
+  requestPickComplete: (id) => { requestPickComplete(id); return true; },
+  settleTable: (t, m) => { settleTableTotal(t, m); return true; },
+  tableMoveOrders: (from, to) => tableMoveOrders(Number(from), Number(to)),
+  tableSheet: (t) => { openTableSheet(t); return ui.modal ? ui.modal.type : null; },
+  kitchenStart: (id) => { kitchenCookStart(id); return true; },
+  payMethodLabel: (m) => v14MethodLabel(m)
 };
 
 init();
