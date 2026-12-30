@@ -1136,6 +1136,76 @@
   .mm-check-discount{width:100%; background:#fff7ed; border:1.5px solid #fdba74; border-radius:9px; padding:6px 8px;}
   .mm-check-discount input[type=checkbox]{accent-color:#c2410c;}
   .qr-table-plate span{display:inline-block; border:2px solid #0d9488; border-radius:8px; padding:6px 12px; font-size:14px; font-weight:900; color:#0f766e; background:#fff;}
+  /* ══ [v13] 오버레이 z 순서: delay 96(진입 95 위) · hallBlock 97(진입 위) · quickOrder 98 ══ */
+  #delayOverlay{z-index:96;}
+  #hallBlockOverlay{z-index:97;}
+  #quickOrderOverlay{z-index:98;}
+  /* ══ [v13 #52] 고객 '바로 주문' 제자리 팝업 (position:fixed 정중앙) ══ */
+  .qo-overlay{position:fixed; inset:0; z-index:98; display:flex; align-items:center; justify-content:center; padding:14px; word-break:keep-all; overflow-wrap:break-word;}
+  .qo-overlay.hidden{display:none;}
+  .qo-backdrop{position:absolute; inset:0; background:rgba(15,23,42,.6);}
+  .qo-card{position:relative; width:100%; max-width:400px; max-height:calc(100vh - 28px); display:flex; flex-direction:column; background:#fff7ed; border:2.5px solid #e85d04; border-radius:18px; box-shadow:0 20px 60px rgba(15,23,42,.4); overflow:hidden;}
+  .qo-head{display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#1e293b; color:#fff; gap:8px;}
+  .qo-head h3{margin:0; font-size:16px; font-weight:900;}
+  .qo-x{border:0; background:rgba(255,255,255,.16); color:#fff; width:32px; height:32px; border-radius:9px; font-size:14px; font-weight:900; flex:0 0 auto;}
+  .qo-body{padding:12px 14px 6px; overflow:auto; flex:1 1 auto; -webkit-overflow-scrolling:touch;}
+  .qo-lines{display:flex; flex-direction:column; gap:6px; margin-bottom:8px;}
+  .qo-line{display:flex; flex-direction:column; gap:1px; padding:7px 9px; background:#fff; border:1px solid #fed7aa; border-radius:10px;}
+  .qo-lname{font-size:13.5px; font-weight:900; color:#0f172a;}
+  .qo-lqty{color:#c2410c; font-weight:900;}
+  .qo-ldisc{font-size:10.5px; font-weight:900; color:#b45309; background:#fef3c7; border-radius:999px; padding:1px 6px; white-space:nowrap;}
+  .qo-lopt{font-size:11px; color:#7c2d12; font-weight:700;}
+  .qo-lprice{font-size:13px; font-weight:900; color:#0f172a; text-align:right;}
+  .qo-orig{font-size:11px; color:#94a3b8; font-weight:700; margin-right:4px;}
+  .qo-row{display:flex; justify-content:space-between; gap:8px; font-size:12px; font-weight:800; color:#475569; margin:3px 0;}
+  .qo-drow span:last-child{color:#b91c1c; font-weight:900;}
+  .qo-total{display:flex; justify-content:space-between; align-items:baseline; gap:8px; border-top:2px dashed #fdba74; margin-top:6px; padding-top:8px; font-size:14px; font-weight:900; color:#0f172a;}
+  .qo-total strong{font-size:22px; font-weight:900; color:#c2410c;}
+  .qo-phone-wrap{margin-top:10px;}
+  .qo-phone-wrap label{display:block; font-size:12px; font-weight:900; color:#334155; margin-bottom:5px;}
+  .qo-phone-row{display:flex; gap:6px; align-items:center;}
+  .qo-phone-row input{flex:1 1 auto; min-width:0; font-size:16px; padding:10px 10px; border:1.5px solid #cbd5e1; border-radius:10px; font-weight:800;}
+  .qo-field-error{color:#b91c1c; font-size:11.5px; font-weight:800; margin-top:5px; line-height:1.35;}
+  .qo-field-error.hidden{display:none;}
+  .qo-btns{display:flex; gap:8px; padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px)); background:#fff; border-top:1.5px solid #e2e8f0;}
+  .qo-btn{flex:1 1 0; border:0; border-radius:11px; padding:13px 8px; font-size:14px; font-weight:900; min-height:48px; color:#fff;}
+  .qo-btn.more{background:#334155;}
+  .qo-btn.go{background:#e85d04;}
+  /* ══ [v13 #53] 영업 설정 하단 고정 저장 바 + 미저장 닫기 확인 ══ */
+  .ann-actions.sh-save-bar{position:sticky; bottom:0; margin:12px -16px -16px; padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px)); background:#fff; border-top:2px solid #e2e8f0; box-shadow:0 -6px 14px rgba(15,23,42,.10); z-index:6; align-items:center;}
+  .sh-save-row{display:flex; gap:7px; justify-content:flex-end; align-items:center; flex-wrap:wrap; width:100%;}
+  .sh-save-bar .sh-demo-clear{margin-right:auto; font-size:11px; opacity:.8; padding:8px 10px; min-height:42px;}
+  .sh-close-confirm{width:100%; background:#fff7ed; border:2px solid #fb923c; border-radius:12px; padding:9px 10px; margin-bottom:2px;}
+  .sh-cc-text{font-size:13px; font-weight:900; color:#9a3412; text-align:center; margin-bottom:7px;}
+  .sh-cc-btns{display:flex; gap:6px; flex-wrap:wrap;}
+  .sh-save-bar .sh-cc-btn{flex:1 1 0; border:0; border-radius:9px; padding:10px 6px; font-size:12.5px; font-weight:900; min-height:42px; min-width:84px; color:#fff;}
+  .sh-save-bar .sh-cc-btn.save{background:#e85d04;}
+  .sh-save-bar .sh-cc-btn.discard{background:#b91c1c;}
+  .sh-save-bar .sh-cc-btn.keep{background:#334155;}
+  .sh-gps-hall{margin:10px 0 8px; padding:9px 10px; background:#fff7ed; border:1.5px solid #fdba74; border-radius:11px;}
+  .sh-gps-hall-warn{font-size:11.5px; font-weight:900; color:#b91c1c; margin-top:6px; line-height:1.4; word-break:keep-all;}
+  /* ══ [v13 #54] 대기 50분 이상 지연 안내 팝업 + 상단 주황 배너 ══ */
+  .wait-banner.delay{background:#ea580c; color:#fff;}
+  .wait-banner.delay .live{background:#fff; color:#9a3412;}
+  .delay-card{background:#fff7ed; border-color:#ea580c;}
+  .delay-card .pp-ring{background:#ea580c;}
+  .delay-card .pp-tag{background:#ea580c; color:#fff;}
+  .delay-card .pp-title{font-size:19px; word-break:keep-all;}
+  .delay-card .pp-sub{word-break:keep-all;}
+  .delay-card .np-tap-hint{font-size:11px; font-weight:800; color:#9a3412; margin-top:6px;}
+  /* ══ [v13 #58] 홀 주문 매장 20m 제한 안내 팝업 ══ */
+  .hall-block-card{background:#fef2f2; border-color:#dc2626;}
+  .hall-block-card .pp-ring{background:#dc2626; animation:none;}
+  .hall-block-card .pp-tag{background:#dc2626; color:#fff;}
+  .hall-block-card .pp-title{font-size:18px; word-break:keep-all;}
+  .hall-block-card .pp-time{border-color:#fca5a5; color:#991b1b; background:#fff;}
+  .hall-block-card .pp-sub{color:#7f1d1d; word-break:keep-all;}
+  .hb-btns{display:flex; flex-direction:column; gap:7px; margin-top:11px;}
+  .hb-btn{width:100%; border:0; border-radius:10px; padding:12px 8px; font-size:13.5px; font-weight:900; min-height:46px; color:#fff;}
+  .hb-btn.takeout{background:#e85d04;}
+  .hb-btn.reserve{background:#6d28d9;}
+  .hb-btn.close{background:#475569;}
+
 </style>
 </head>
 <body>
@@ -1472,6 +1542,9 @@
       <div class="phone-overlay hidden" id="phoneOverlay"></div>
       <div class="phone-overlay hidden" id="holidayOverlay"></div>
       <div class="phone-overlay hidden" id="entryOverlay"></div>
+      <div class="phone-overlay hidden" id="delayOverlay"></div>   <!-- [v13 #54] 대기 50분 이상 지연 안내 팝업 -->
+      <div class="phone-overlay hidden" id="hallBlockOverlay"></div>   <!-- [v13 #58] 홀 주문 매장 20m 제한 안내 팝업 -->
+      <div id="quickOrderOverlay" class="qo-overlay hidden" role="dialog" aria-modal="true" aria-label="주문 확인"></div>   <!-- [v13 #52] 바로 주문 제자리 팝업 -->
     </div>
   </section>
 
@@ -1810,7 +1883,7 @@ function defaultStore(){
     // 가게 기준 좌표 · GPS 허용 반경 · 홀 테이블 수 (영업 설정에서 수정 가능)
     gpsLat: 37.615799,
     gpsLng: 126.834557,
-    gpsRadiusM: 60,
+    gpsRadiusM: 20,   // [v13 #58] 기본 20m (최소 10m · 최대 200m)
     tableCount: 12,
     hours: { mode:'auto', openTime:'16:00', closeTime:'23:30', closedDays:[1] }, // 화~일 16:00~23:30 · 매주 월요일 정기 휴무
     holiday: { singleDates: [], rangeStart: '', rangeEnd: '', message: '' },
@@ -1907,7 +1980,7 @@ function normalizeState(s){
   out.shopMeta = Object.assign({}, out.shopMeta, { drinksSeeded: !!(s.shopMeta && s.shopMeta.drinksSeeded) });
   out.store.gpsLat = clampNum(out.store.gpsLat, -90, 90, base.store.gpsLat);
   out.store.gpsLng = clampNum(out.store.gpsLng, -180, 180, base.store.gpsLng);
-  out.store.gpsRadiusM = clampNum(out.store.gpsRadiusM, 30, 200, base.store.gpsRadiusM);
+  out.store.gpsRadiusM = clampNum(out.store.gpsRadiusM, 10, 200, base.store.gpsRadiusM);   // [v13 #58] 최소 10m
   out.store.tableCount = Math.round(clampNum(out.store.tableCount, 1, 50, base.store.tableCount));
   out.store.origins = Array.isArray(out.store.origins)
     ? out.store.origins.filter(o => o && typeof o === 'object').map(o => ({ items:String(o.items || ''), origin:String(o.origin || '') }))
@@ -2095,6 +2168,8 @@ function defaultShopMeta(){
     smsAuthEnabled: false,         // [v9 #34] 첫 주문 SMS 인증 (기본 OFF · 사장님 설정에서 ON/OFF)
     takeoutChickenDiscount: 2000,  // [v10 #36] 치킨 포장 할인 금액 (0/1000/2000/3000 · 기본 2000)
     receiptPhoneFull: false,       // [v12 #49] 영수증 전화번호 전체 표출 (false = 비표출 010-****-1234 · 뒤 4자리는 항상 표시)
+    gpsHallRestrict: true,         // [v13 #58] 홀 주문 매장 20m 제한 (기본 ON · 대표 해제 가능)
+    gpsV13: false,                 // [v13 #58] 홀 주문 GPS 반경 20m 1회 마이그레이션 완료 플래그
     menuBoardV10: false,           // [v10 #40] 실물 메뉴판 기준 1회 마이그레이션 완료 플래그
     drinksV11: false,              // [v11 #41] 주류·음료 서브항목 1회 마이그레이션 완료 플래그
     greetingMode: 'random',        // [v11 #43] random(랜덤 자동) | fixed(11종 중 고정) | custom(직접 입력)
@@ -2135,6 +2210,8 @@ function normalizeShopMeta(m){
   o.smsAuthEnabled = !!m.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF (기본 OFF)
   o.takeoutChickenDiscount = (m.takeoutChickenDiscount != null && TAKEOUT_DISCOUNT_OPTIONS.includes(Number(m.takeoutChickenDiscount))) ? Number(m.takeoutChickenDiscount) : TAKEOUT_DISCOUNT_DEFAULT;   // [v10 #36]
   o.receiptPhoneFull = !!m.receiptPhoneFull;   // [v12 #49] 영수증 전화번호 전체 표출 여부 (뒤 4자리는 항상 표시)
+  o.gpsHallRestrict = (m.gpsHallRestrict === false) ? false : true;   // [v13 #58] 홀 주문 GPS 20m 제한 (기본 ON)
+  o.gpsV13 = !!m.gpsV13;   // [v13 #58] 홀 주문 GPS 반경 20m 1회 마이그레이션 완료 플래그
   o.menuBoardV10 = !!m.menuBoardV10;   // [v10 #40] 메뉴판 1회 마이그레이션 플래그
   o.drinksV11 = !!m.drinksV11;   // [v11 #41]
   o.greetingMode = (m.greetingMode === 'fixed' || m.greetingMode === 'custom') ? m.greetingMode : 'random';   // [v11 #43]
@@ -2477,18 +2554,24 @@ function regularDaysLabel(){
 function v12OverlayVisible(el){ return !!(el && !el.classList.contains('hidden') && el.getClientRects().length > 0); }   // [v12 #50] 실제로 화면에 그려진 오버레이만
 function topOverlayKind(){
   if(ui.modal) return 'modal';
+  if(v12OverlayVisible(document.getElementById('quickOrderOverlay'))) return 'quickOrder';   // [v13 #52] 바로 주문 제자리 팝업
   if(ui.tablePicker) return 'tablePicker';
   if(ui.entryPopup) return 'entryPopup';
   const ho = document.getElementById('holidayOverlay');
   if(v12OverlayVisible(ho)) return 'holiday';
   const po = document.getElementById('phoneOverlay');
   if(v12OverlayVisible(po)) return 'phonePopup';   // [v12 #50] 태블릿 등에서 안 보이는 고객 팝업은 무시
+  if(v12OverlayVisible(document.getElementById('hallBlockOverlay'))) return 'hallBlock';   // [v13 #58]
+  if(v12OverlayVisible(document.getElementById('delayOverlay'))) return 'delayPopup';   // [v13 #54]
   if(ui.addChoice) return 'addChoice';
   return '';
 }
 function closeTopOverlayByBack(){
   const k = topOverlayKind();
-  if(k === 'modal'){ ui.modal = null; renderModal(); return true; }
+  if(k === 'modal'){ if(shopModalRequestClose()) return true; ui.modal = null; renderModal(); return true; }   // [v13 #53] 미저장 변경 있으면 확인 바
+  if(k === 'quickOrder'){ quickOrderClose(); return true; }   // [v13 #52] 뒤로가기 1회 → 팝업만 닫힘
+  if(k === 'hallBlock'){ closeHallBlock(); return true; }   // [v13 #58]
+  if(k === 'delayPopup'){ closeDelayPopup(); return true; }   // [v13 #54]
   if(k === 'tablePicker'){ ui.tablePicker = false; if(!ui.tableNumber) ui.orderType = 'TAKEOUT'; renderAll(); return true; }
   if(k === 'entryPopup'){ ui.entryPopup = null; renderAll(); return true; }
   if(k === 'holiday'){ ui.holidayAcked = true; renderHolidayPopup(); return true; }
@@ -2843,6 +2926,7 @@ function ensureAcks(){
   if(!ui.acks || typeof ui.acks !== 'object') ui.acks = { accept:{}, ready:{}, announce:'' };
   if(!ui.acks.accept || typeof ui.acks.accept !== 'object') ui.acks.accept = {};
   if(!ui.acks.ready || typeof ui.acks.ready !== 'object') ui.acks.ready = {};
+  if(typeof ui.acks.delay !== 'string') ui.acks.delay = '';   // [v13 #54] 대기 지연 팝업 · 마지막으로 닫은 대기시간(분) 문자열
   return ui.acks;
 }
 function addMyOrder(id){
@@ -3143,6 +3227,7 @@ async function submitOrder(){
   }
   if(!ui.cart.length){ showPhoneError('메뉴를 먼저 담아 주세요.'); toast('메뉴를 먼저 담아 주세요.'); return; }
   const dinein = isDineIn();
+  if(dinein && tryHallRestrictBlock('submit')) return;   // [v13 #58] 반경 밖 홀 주문 제출 차단
   if(dinein && !(Number.isInteger(ui.tableNumber) && ui.tableNumber >= 1 && ui.tableNumber <= 999)){
     showPhoneError('테이블 번호를 선택해 주세요.');
     toast('🪑 테이블 번호를 먼저 선택해 주세요.');
@@ -3172,7 +3257,7 @@ async function submitOrder(){
     // ③ 연속 중복 주문 쿨다운 (같은 번호/같은 기기 · 3분)
     const gd = orderGuardCheck(digits, Date.now());
     if(gd.blocked){
-      const gmsg = `방금 주문하신 내역이 있어요. 연속 주문은 ${Math.ceil(gd.remainMs / 1000)}초 뒤에 다시 시도해 주세요. 급하면 매장으로 전화(${state.store.phone}) 주세요.`;
+      const gmsg = orderGuardWaitMessage(gd.remainMs);   // [v13 #55] 노쇼·중복 주문 방지 이유 + 남은 초 안내
       showPhoneError(gmsg);
       toast('⏳ ' + gmsg);
       renderCart();
@@ -3342,7 +3427,7 @@ function acceptOrder(orderId){
   renderAll();
   const printAfter = !state.shopMeta || state.shopMeta.printTiming !== 'on_arrival'; // [v5 #21] 기본: 접수 확정 후 인쇄
   if(printAfter) autoPrintReceipt(o.id);
-  if(deducted){
+  if(deducted && !isPeakTime()){   // [v13 #57] 피크시간(17:00~20:00)에는 재고 부족 자동 팝업 보류
     const low = stockLowItems();
     if(low.length){ ui.modal = { type:'stockAlert', ids: low.map(x => x.id) }; renderModal(); }
   }
@@ -3494,7 +3579,7 @@ function scrollToTakeoutMenu(){
   }, 80);
 }
 function simulateGeo(meters){
-  const radius = Number(state.store.gpsRadiusM) || 60;
+  const radius = Number(state.store.gpsRadiusM) || 20;
   const dist = Math.max(0, Number(meters));
   const inside = dist <= radius;
   ui.geo = { status: inside ? 'inside' : 'outside', distance: dist, sim: true };
@@ -3523,7 +3608,7 @@ function runGeoEntry(){
       (pos) => {
         if(done) return; done = true; clearTimeout(timer);
         const dist = distanceFromShop(pos.coords.latitude, pos.coords.longitude);
-        const radius = Number(state.store.gpsRadiusM) || 60;
+        const radius = Number(state.store.gpsRadiusM) || 20;
         const inside = dist <= radius;
         finish(inside ? 'inside' : 'outside', dist, inside ? 'inside' : 'outside');
       },
@@ -3712,10 +3797,15 @@ function renderCustomer(){
     if(dinein){
       wb.textContent = ui.tableNumber ? `🪑 홀 · 테이블 ${ui.tableNumber}번 주문` : '🪑 홀 주문 · 테이블을 선택해 주세요';
       if(wtag) wtag.textContent = '홀 · 매장';
+    } else if(Number(state.waitMinutes) >= DELAY_POPUP_MIN){
+      wb.textContent = `⏳ 현재 대기 약 ${state.waitMinutes}분 · 주문이 많아요`;   // [v13 #54] 대기 50분 이상 주황 배너
+      if(wtag) wtag.textContent = '지연';
     } else {
       wb.textContent = `⏱ 현재 픽업 대기: 약 ${state.waitMinutes}분`;
       if(wtag) wtag.textContent = '실시간';
     }
+    const __wbn = wb.parentElement;
+    if(__wbn) __wbn.classList.toggle('delay', !dinein && Number(state.waitMinutes) >= DELAY_POPUP_MIN);   // [v13 #54]
   }
   const mt = document.getElementById('menuTitle'); if(mt) mt.textContent = dinein ? '홀 메뉴 (매장 식사)' : '포장 메뉴';
   const ann = state.announcement || {};
@@ -3763,6 +3853,9 @@ function renderCustomer(){
   renderCart();
   renderMyOrders();
   renderAddChoiceBar();
+  renderQuickOrder();   // [v13 #52] 바로 주문 제자리 팝업 (열려 있을 때만)
+  renderDelayPopup();   // [v13 #54] 대기 50분 이상 지연 안내 팝업
+  renderHallBlockPopup();   // [v13 #58] 홀 주문 20m 제한 안내 팝업
 }
 function renderFeaturedSet(){
   const el = document.getElementById('featuredSet');
@@ -4794,7 +4887,7 @@ function renderModal(){
   else if(t === 'receipt') renderReceiptModal();
   else if(t === 'cancelOrder') renderCancelOrderModal();   // [v7 #30] 주문 취소 확인 모달 (앱 안 모달 · 네이티브 confirm/alert 미사용)
   else if(t === 'origins') renderOriginsModal();
-  else if(t === 'shop') renderShopModal();
+  else if(t === 'shop'){ const __shb0 = document.getElementById('shModalBody'); const __shTop = __shb0 ? __shb0.scrollTop : 0; renderShopModal(); const __shb1 = document.getElementById('shModalBody'); if(__shb1 && __shTop) __shb1.scrollTop = __shTop; }   /* [v13 #53] 설정 변경 중 스크롤 유지 */
   else if(t === 'tableTotal') renderTableTotalModal();
   else if(t === 'tableChange') renderTableChangeModal();   // [v10 #38] 사장님 전용 테이블 변경 모달
   else if(t === 'qr') renderQrModal();   // [v10 #39] 공통 QR 1종 관리 모달
@@ -6054,12 +6147,13 @@ function maybeShowTabletOpenPopups(){
   const todayKey = dateKeyOf(Date.now());
   let last = '';
   try{ last = localStorage.getItem(TABLET_SETUP_KEY) || ''; }catch(e){}
-  if(last !== todayKey && !ui.setupShownThisLoad){
+  if(last !== todayKey && !ui.setupShownThisLoad && !isPeakTime()){
     ui.setupShownThisLoad = true;
     ui.modal = { type:'todaySetup', error:'' };
     renderModal();
     return;
   }
+  // [v13 #57] 피크시간(17:00~20:00)에는 오늘 세팅 자동 팝업을 띄우지 않는다 (수동 버튼은 그대로 열림)
   checkTabletAlerts();
 }
 function checkTabletAlerts(){
@@ -6206,8 +6300,11 @@ function openShopConfig(){
     smsAuthEnabled: !!state.shopMeta.smsAuthEnabled,   // [v9 #34]
     takeoutChickenDiscount: takeoutDiscountSetting(),   // [v10 #36] 치킨 포장 할인 금액
     receiptPhoneFull: receiptPhoneFullSetting(),   // [v12 #49] 영수증 전화번호 전체 표출
+    gpsHallRestrict: hallGpsRestrictOn(),   // [v13 #58] 홀 주문 GPS 20m 제한 (기본 ON)
     origins: (s.origins || []).map(o => ({ items:o.items || '', origin:o.origin || '' }))
   } };
+  ui.modal.orig = shopDraftSig(ui.modal.draft);   // [v13 #53] 미저장 변경 감지용 초기 스냅샷
+  ui.modal.confirmClose = false;
   renderModal();
 }
 function renderShopModal(){
@@ -6219,7 +6316,7 @@ function renderShopModal(){
   mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
     <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="영업 설정 · 가게 정보">
       <div class="modal-head"><h3>🏪 영업 설정 · 가게 정보</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
-      <div class="modal-body">
+      <div class="modal-body" id="shModalBody">
         <div class="sh-status ${bs.open ? '' : 'closed'}" id="shStatusPreview">
           <b>${bs.open ? '🟢 지금 고객 화면: 영업 중 (주문 가능)' : ((bi.phase === 'after_close' || bi.phase === 'forced_closed') ? '🔴 지금 고객 화면: 영업 마감 · 주문 불가' : '⏳ 지금 고객 화면: 영업 준비 중 (주문 잠금)')}</b>
           <span>${esc(hoursSummaryFrom(d))}${bs.forced === 'open' ? ' · 강제 열기 중' : (bs.forced === 'closed' ? ' · 강제 마감 중' : ' · 자동 시간표 적용 중')}</span>
@@ -6275,9 +6372,17 @@ function renderShopModal(){
           <h4>🪑 홀 주문 · 테이블 · GPS 위치 확인</h4>
           <div class="sh-grid">
             <div class="mm-field"><label for="shTableCount">테이블 수 (1~50)</label><input id="shTableCount" type="number" min="1" max="50" step="1" value="${esc(d.tableCount)}"></div>
-            <div class="mm-field"><label for="shGpsRadius">GPS 허용 반경 (m · 30~200)</label><input id="shGpsRadius" type="number" min="30" max="200" step="5" value="${esc(d.gpsRadiusM)}"></div>
+            <div class="mm-field"><label for="shGpsRadius">GPS 허용 반경 (m · 10~200)</label><input id="shGpsRadius" type="number" min="10" max="200" step="5" value="${esc(d.gpsRadiusM)}"></div>
             <div class="mm-field"><label for="shGpsLat">가게 위도 (Latitude)</label><input id="shGpsLat" type="number" step="0.000001" value="${esc(d.gpsLat)}"></div>
             <div class="mm-field"><label for="shGpsLng">가게 경도 (Longitude)</label><input id="shGpsLng" type="number" step="0.000001" value="${esc(d.gpsLng)}"></div>
+          </div>
+          <div class="sh-gps-hall" id="shGpsHallSection" data-gps-hall-settings="1">
+            <div class="sh-mode-row" id="shGpsHallRow" role="group" aria-label="홀 주문 GPS 20m 제한">
+              <button class="sh-mode ${d.gpsHallRestrict ? 'on' : ''}" data-action="sh-gps-hall" data-on="1" type="button" aria-pressed="${d.gpsHallRestrict ? 'true' : 'false'}">ON · 매장 20m 이내만 홀 주문 (기본)</button>
+              <button class="sh-mode ${!d.gpsHallRestrict ? 'on' : ''}" data-action="sh-gps-hall" data-on="0" type="button" aria-pressed="${!d.gpsHallRestrict ? 'true' : 'false'}">OFF · 해제 (테스트용)</button>
+            </div>
+            <div class="sh-gps-hall-warn" id="shGpsHallWarn">※ 정식 오픈(mackan.co.kr) 전에는 반드시 ON(20m 제한)으로 되돌려 주세요.</div>
+            <div class="sh-hint">ON이면 매장 반경 <b>${esc(d.gpsRadiusM)}m</b> 밖에서 홀 주문을 시도할 때 <b>안내 팝업</b>을 띄우고 포장·예약 주문으로 안내합니다. 현재: <b id="shGpsHallSummary">${d.gpsHallRestrict ? 'ON · 매장 20m 제한' : 'OFF · 해제(테스트용)'}</b></div>
           </div>
           <div class="sh-hint">일반 QR로 들어온 고객이 가게 반경 <b>${esc(d.gpsRadiusM)}m</b> 안이면 <b>[매장 식사 / 포장]</b> 선택 팝업, 밖이면 <b>[포장 주문]</b> 확인 팝업을 봅니다. 위치 권한 거부·실패 시에는 수동 선택 팝업으로 대체됩니다. <b>공통 QR 주소는 <code>?mode=hall</code></b> — 매장에 공통 QR 1장만 붙이고 손님이 테이블 번호를 골라요 (예전 테이블별 <code>?t=번호</code> 주소도 그대로 호환됩니다).</div>
         </div>
@@ -6316,10 +6421,20 @@ function renderShopModal(){
           <div class="sh-hint">고객 앱 [주문 취소] 버튼 기준 · 현재: <b id="shCancelSummary">${esc(cancelPolicySummary({ mode: d.cancelMode, cutoffMin: Number(d.cancelCutoffMin) }))}</b><br>기본: 접수 전 + 픽업 예상 시간 30분 전까지 · 조리 완료(픽업 대기)는 취소 불가</div>
         </div>
         ${md.error ? `<div class="mm-error" id="shError">${esc(md.error)}</div>` : ''}
-        <div class="ann-actions">
-          <button class="mm-btn" data-action="demo-clear-orders" type="button" style="margin-right:auto;font-size:11px;opacity:.8">🧹 테스트 주문 비우기 (시연용)</button>
-          <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
-          <button class="mm-save" data-action="sh-save" type="button">저장 · 고객 화면에 반영</button>
+        <div class="ann-actions sh-save-bar" id="shSaveBar" data-sh-sticky-save="1">
+          ${md.confirmClose ? `<div class="sh-close-confirm" id="shCloseConfirm" role="alertdialog" aria-label="저장하지 않은 변경">
+            <div class="sh-cc-text" id="shCloseConfirmText">저장하지 않은 변경이 있습니다. 저장할까요?</div>
+            <div class="sh-cc-btns">
+              <button class="sh-cc-btn save" id="shCloseSaveBtn" data-action="sh-close-save" type="button">저장하고 닫기</button>
+              <button class="sh-cc-btn discard" id="shCloseDiscardBtn" data-action="sh-close-discard" type="button">변경 버리기</button>
+              <button class="sh-cc-btn keep" id="shCloseContinueBtn" data-action="sh-close-continue" type="button">계속 수정</button>
+            </div>
+          </div>` : ''}
+          <div class="sh-save-row">
+            <button class="mm-btn sh-demo-clear" data-action="demo-clear-orders" type="button">🧹 테스트 주문 비우기 (시연용)</button>
+            <button class="mm-cancel" data-action="close-modal" type="button">취소</button>
+            <button class="mm-save" data-action="sh-save" type="button">저장 · 고객 화면에 반영</button>
+          </div>
         </div>
       </div>
     </div>
@@ -6329,7 +6444,7 @@ function saveShopConfig(){
   const md = ui.modal;
   if(!md || md.type !== 'shop') return;
   const d = md.draft;
-  const fail = (msg) => { md.error = msg; renderModal(); };
+  const fail = (msg) => { md.error = msg; md.confirmClose = false; renderModal(); };   // [v13 #53] 오류 표시 시 닫기 확인 바 해제
   const phone = String(d.phone || '').trim();
   const address = String(d.address || '').trim();
   const landmark = String(d.landmark || '').trim();
@@ -6342,7 +6457,7 @@ function saveShopConfig(){
   const tableCount = Math.round(Number(d.tableCount));
   if(String(d.tableCount).trim() === '' || !Number.isFinite(tableCount) || tableCount < 1 || tableCount > 50) return fail('테이블 수는 1~50 사이 숫자로 입력해 주세요.');
   const gpsRadiusM = Number(d.gpsRadiusM);
-  if(String(d.gpsRadiusM).trim() === '' || !Number.isFinite(gpsRadiusM) || gpsRadiusM < 30 || gpsRadiusM > 200) return fail('GPS 허용 반경은 30~200m 사이 숫자로 입력해 주세요.');
+  if(String(d.gpsRadiusM).trim() === '' || !Number.isFinite(gpsRadiusM) || gpsRadiusM < 10 || gpsRadiusM > 200) return fail('GPS 허용 반경은 10~200m 사이 숫자로 입력해 주세요.');   // [v13 #58] 최소 10m
   const gpsLat = Number(d.gpsLat), gpsLng = Number(d.gpsLng);
   if(String(d.gpsLat).trim() === '' || !Number.isFinite(gpsLat) || gpsLat < -90 || gpsLat > 90) return fail('가게 위도를 -90~90 사이 숫자로 입력해 주세요. (맥칸치킨 37.615799)');
   if(String(d.gpsLng).trim() === '' || !Number.isFinite(gpsLng) || gpsLng < -180 || gpsLng > 180) return fail('가게 경도를 -180~180 사이 숫자로 입력해 주세요. (맥칸치킨 126.834557)');
@@ -6363,6 +6478,7 @@ function saveShopConfig(){
   state.shopMeta.smsAuthEnabled = !!d.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF
   state.shopMeta.takeoutChickenDiscount = (d.takeoutChickenDiscount != null && TAKEOUT_DISCOUNT_OPTIONS.includes(Number(d.takeoutChickenDiscount))) ? Number(d.takeoutChickenDiscount) : TAKEOUT_DISCOUNT_DEFAULT;   // [v10 #36] 치킨 포장 할인 금액
   state.shopMeta.receiptPhoneFull = !!d.receiptPhoneFull;   // [v12 #49] 영수증 전화번호 전체 표출 / 비표출
+  state.shopMeta.gpsHallRestrict = d.gpsHallRestrict !== false;   // [v13 #58] 홀 주문 GPS 20m 제한 ON/OFF
   ui.modal = null;
   pushState();
   renderModal();
@@ -7484,6 +7600,7 @@ async function cloudInitialLoad(){
   if(migrateV5Drinks()) changed = true;   // [v5 #13] 음료·주류 7종 1회 추가 → 다음 push 에서 DB에 upsert
   if(migrateV10MenuBoard()) changed = true;   // [v10 #40] 실물 메뉴판 기준 가격·신규 주류·추가옵션·원산지 1회 반영 → 다음 push 에서 DB에 upsert
   if(migrateV11DrinkFamilies()) changed = true;   // [v11 #41] 주류·음료 서브항목(브랜드/종류/용량) + 포장 가능(동일 가격) 1회 마이그레이션 → 다음 push 에서 DB에 upsert
+  if(migrateV13HallGps()) changed = true;   // [v13 #58] 홀 주문 GPS 반경 20m 1회 적용 → 다음 push 에서 DB에 upsert
   const res = mergeRemoteOrders(Array.isArray(all.oRows) ? all.oRows : [], true);
   if(res.changed) changed = true;
   cloud.ready = true;
@@ -7519,6 +7636,12 @@ async function cloudPollOnce(){
     }
     await cloudPushNow();   // 밀린 로컬 변경 재시도 포함
     if(!ui.modal) checkReservationReminders();   // [v5 #10] 도착 N분 전 예약 확인 팝업
+    if(!ui.modal && (ui.mode === 'tablet' || ui.mode === 'split')){
+      // [v13 #57] 피크시간이 끝나면(20:00 이후) 보류했던 오늘 세팅 자동 팝업을 그때 띄운다
+      let __todayK = ''; try{ __todayK = dateKeyOf(Date.now()); }catch(e){}
+      let __lastSetup = ''; try{ __lastSetup = localStorage.getItem(TABLET_SETUP_KEY) || ''; }catch(e){}
+      if(__lastSetup !== __todayK && !ui.setupShownThisLoad && !isPeakTime()) maybeShowTabletOpenPopups();
+    }
   }catch(err){
     cloudMarkOffline(err);
   }
@@ -7996,13 +8119,329 @@ function installV12BackGestureArm(){
     try{ window.addEventListener(ev, arm, { capture:true, passive:true }); }catch(e){ try{ window.addEventListener(ev, arm, true); }catch(e2){} }
   });
 }
+/* ── [v13 #58] 홀 주문 GPS 반경 20m 1회 마이그레이션 (기존 기본 60 → 20) ── */
+function migrateV13HallGps(){
+  if(!state.shopMeta || state.shopMeta.gpsV13) return false;
+  state.store.gpsRadiusM = 20;
+  state.shopMeta.gpsV13 = true;
+  return true;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════
+   [v13] #52 바로 주문 제자리 팝업 · #53 영업 설정 고정 저장 바/미저장 경고 · #54 대기 50분 이상 지연 팝업
+         · #55 재주문 대기 안내 문구 · #57 피크시간 자동 팝업 보류 · #58 홀 주문 GPS 20m 제한 토글
+   ═══════════════════════════════════════════════════════════════ */
+const DELAY_POPUP_MIN = 50;      // [v13 #54] 기본 대기(조리)시간이 이 값 이상이면 고객 지연 안내 팝업
+const PEAK_START_MIN = 17 * 60;  // [v13 #57] 피크시간 17:00 ~ 20:00 (자동 팝업 보류)
+const PEAK_END_MIN = 20 * 60;
+
+/* ── #57 피크시간 판정 (로컬 KST HH:MM) ── */
+function isPeakTime(now){
+  const d = new Date(now == null ? Date.now() : now);
+  const t = d.getHours() * 60 + d.getMinutes();
+  return t >= PEAK_START_MIN && t < PEAK_END_MIN;
+}
+
+/* ── #55 연속 주문 대기 안내 문구 ── */
+function orderGuardWaitMessage(remainMs){
+  const sec = Math.max(1, Math.ceil(Number(remainMs || 0) / 1000));
+  return `방금 주문하신 내역이 있어요. 노쇼·중복 주문 방지를 위해 잠시(${sec}초) 후 다시 주문할 수 있어요. 급하면 매장으로 전화(${state.store.phone}) 주세요.`;
+}
+
+/* ── #58 홀 주문 GPS 20m 제한 ── */
+function hallGpsRestrictOn(){ return !(state.shopMeta && state.shopMeta.gpsHallRestrict === false); }   // 기본 ON
+function hallRestrictRadius(){ return Math.max(10, Number(state.store.gpsRadiusM) || 20); }
+function geoOutsideForHall(){
+  const g = ui.geo || {};
+  if(g.status !== 'outside') return null;
+  const d = Number(g.distance);
+  if(!Number.isFinite(d)) return null;
+  if(d <= hallRestrictRadius()) return null;
+  return d;
+}
+function tryHallRestrictBlock(source){
+  if(!hallGpsRestrictOn()) return false;
+  const d = geoOutsideForHall();
+  if(d == null) return false;
+  ui.hallBlock = { distance: d, source: source || '' };
+  renderHallBlockPopup();
+  return true;
+}
+function closeHallBlock(){
+  if(!ui.hallBlock) return;
+  ui.hallBlock = null;
+  renderHallBlockPopup();
+}
+function renderHallBlockPopup(){
+  const ov = document.getElementById('hallBlockOverlay');
+  if(!ov) return;
+  if(!ui.hallBlock || ui.mode !== 'customer'){
+    if(!ov.classList.contains('hidden')) ov.classList.add('hidden');
+    if(ov.innerHTML) ov.innerHTML = '';
+    if(ov.dataset.renderKey) ov.dataset.renderKey = '';
+    return;
+  }
+  const dist = Math.round(Number(ui.hallBlock.distance) || 0);
+  const m = hallRestrictRadius();
+  const key = 'hb:' + dist + ':' + m;
+  const html = `<div class="popup-card hall-block-card" id="hallBlockBox" role="alertdialog" aria-modal="true" aria-labelledby="hallBlockTitle">
+    <div class="pp-ring">🪑</div>
+    <div class="pp-tag">홀 주문 · 매장 ${m}m 제한</div>
+    <div class="pp-title" id="hallBlockTitle">매장 안에서만 홀 주문이 가능합니다.<br>포장·예약 주문으로 이동할까요?</div>
+    <div class="pp-time" id="hallBlockDist">현재 위치: 매장에서 약 ${dist}m (허용 반경 ${m}m 밖)</div>
+    <div class="pp-sub">실내 GPS 오차로 매장 안에서 막히면 직원에게 말씀해 주세요.</div>
+    <div class="hb-btns">
+      <button class="hb-btn takeout" id="hallBlockTakeout" data-action="hb-takeout" type="button">포장 주문으로 이동</button>
+      <button class="hb-btn reserve" id="hallBlockReserve" data-action="hb-reserve" type="button">예약 주문으로 이동</button>
+      <button class="hb-btn close" id="hallBlockClose" data-action="hb-close" type="button">직원에게 말씀해 주세요 · 닫기</button>
+    </div>
+  </div>`;
+  if(ov.classList.contains('hidden')) ov.classList.remove('hidden');
+  if(ov.dataset.renderKey !== key || !ov.firstElementChild){
+    ov.innerHTML = html;
+    ov.dataset.renderKey = key;
+  }
+  syncBackGuard();
+}
+function hallBlockGoTakeout(){
+  ui.hallBlock = null;
+  renderHallBlockPopup();
+  setOrderType('TAKEOUT');
+  toast('🥡 포장 주문으로 이동했어요.');
+}
+function hallBlockGoReserve(){
+  ui.hallBlock = null;
+  renderHallBlockPopup();
+  if(ui.orderType === 'DINE_IN') ui.orderType = 'TAKEOUT';
+  ui.tablePicker = false; ui.entryPopup = null;
+  renderAll();
+  openReserveModal();
+}
+
+/* ── #52 바로 주문 제자리 팝업 ── */
+function quickOrderOpen(){
+  if(ui.mode !== 'customer' || !ui.cart.length) return false;
+  const pi = document.getElementById('phoneInput');
+  ui.quickOrder = { phone: pi ? String(pi.value || '') : '', error: '' };
+  hideAddChoice();
+  renderQuickOrder();
+  syncBackGuard();
+  return true;
+}
+function quickOrderClose(){
+  if(!ui.quickOrder) return false;
+  ui.quickOrder = null;
+  renderQuickOrder();
+  syncBackGuard();
+  return true;
+}
+function quickOrderLineHTML(l){
+  const discU = lineDiscountPerUnit(l);
+  const payU = Math.max(0, Number(l.unitPrice || 0) - discU);
+  const qty = Math.max(1, Number(l.qty) || 1);
+  const opt = l.immediate ? '⚡ 바로 받을 수 있어요 (0분)' : optionsText(l.options || []);
+  return `<div class="qo-line" data-qo-line="${esc(l.key)}">
+    <div class="qo-lname">${esc(l.name)} <span class="qo-lqty">× ${qty}</span>${discU > 0 ? ` <span class="qo-ldisc">포장 -${(discU * qty).toLocaleString()}원</span>` : ''}</div>
+    ${opt ? `<div class="qo-lopt">${esc(opt)}</div>` : ''}
+    <div class="qo-lprice">${discU > 0 ? `<s class="qo-orig">${(Number(l.unitPrice || 0) * qty).toLocaleString()}원</s> ` : ''}<b>${(payU * qty).toLocaleString()}원</b></div>
+  </div>`;
+}
+function renderQuickOrder(){
+  const ov = document.getElementById('quickOrderOverlay');
+  if(!ov) return;
+  if(!ui.quickOrder || ui.mode !== 'customer' || !ui.cart.length){
+    if(ui.quickOrder && !ui.cart.length) ui.quickOrder = null;   // 주문 성공 등으로 장바구니가 비면 자동 닫힘
+    if(!ov.classList.contains('hidden')) ov.classList.add('hidden');
+    if(ov.innerHTML) ov.innerHTML = '';
+    if(ov.dataset.renderKey) ov.dataset.renderKey = '';
+    return;
+  }
+  const subtotal = cartTotal();
+  const disc = cartTakeoutDiscount();
+  const pay = Math.max(0, subtotal - disc);
+  const dinein = isDineIn();
+  const q = ui.quickOrder;
+  const key = ['qo', ui.cart.map(l => [l.key, l.qty, l.unitPrice].join(':')).join('|'), subtotal, disc, dinein ? 'H' : 'T', ui.tableNumber || ''].join('§');
+  if(ov.dataset.renderKey !== key || !ov.firstElementChild){
+    ov.innerHTML = `<div class="qo-backdrop" data-action="qo-close"></div>
+      <div class="qo-card" id="quickOrderCard" role="dialog" aria-modal="true" aria-labelledby="qoTitle">
+        <div class="qo-head"><h3 id="qoTitle">🧾 주문 확인</h3><button class="qo-x" id="qoCloseBtn" data-action="qo-close" type="button" aria-label="닫기">✕</button></div>
+        <div class="qo-body">
+          <div class="qo-summary" id="qoSummary">
+            <div class="qo-lines">${ui.cart.map(quickOrderLineHTML).join('')}</div>
+            ${disc > 0 ? `<div class="qo-row qo-drow"><span>정가 소계</span><span>${subtotal.toLocaleString()}원</span></div>
+            <div class="qo-row qo-drow" id="qoDiscountRow"><span>포장 할인(치킨 ${cartTakeoutDiscountQty()}마리)</span><span id="qoDiscountAmt">-${disc.toLocaleString()}원</span></div>` : ''}
+            <div class="qo-total"><span>${disc > 0 ? '최종 결제금액' : '합계'}</span><strong id="qoTotal">${pay.toLocaleString()}원</strong></div>
+          </div>
+          <div class="qo-phone-wrap">
+            <label for="qoPhoneInput" id="qoPhoneLabel">주문자 연락처 ${dinein ? '<span class="opt-tag">선택 · 단골 적립용</span>' : '<span style="color:#c2410c">*</span>'}</label>
+            <div class="qo-phone-row">
+              <input id="qoPhoneInput" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-1234-5678" value="${esc(q.phone || '')}">
+              <span id="qoPhoneChip" class="name-chip empty">번호 입력</span>
+              <button id="qoPhoneClear" class="phone-clear${(q.phone || '') ? '' : ' hidden'}" data-action="qo-phone-clear" type="button" aria-label="입력한 연락처 지우기" title="입력한 연락처 지우기">✕</button>
+            </div>
+            <div id="qoPhoneError" class="qo-field-error hidden"></div>
+          </div>
+        </div>
+        <div class="qo-btns">
+          <button class="qo-btn more" id="qoMoreBtn" data-action="qo-more" type="button">➕ 더 담기</button>
+          <button class="qo-btn go" id="qoSubmitBtn" data-action="qo-submit" type="button">🧾 주문하기</button>
+        </div>
+      </div>`;
+    ov.dataset.renderKey = key;
+  }
+  if(ov.classList.contains('hidden')) ov.classList.remove('hidden');
+  updateQuickOrderPhoneUI();
+  syncBackGuard();
+}
+function updateQuickOrderPhoneUI(){
+  const inp = document.getElementById('qoPhoneInput');
+  if(!inp) return;
+  const chip = document.getElementById('qoPhoneChip');
+  const clr = document.getElementById('qoPhoneClear');
+  const err = document.getElementById('qoPhoneError');
+  const raw = String(inp.value || '').trim();
+  const digits = raw.replace(/\D/g, '');
+  if(clr) clr.classList.toggle('hidden', !raw);
+  if(err && ui.quickOrder && ui.quickOrder.error){ err.textContent = ui.quickOrder.error; err.classList.remove('hidden'); return; }
+  if(!digits){
+    if(chip){ chip.classList.remove('hidden'); chip.classList.add('empty'); chip.textContent = isDineIn() ? '선택 입력' : '번호 입력'; }
+    if(err){ err.classList.add('hidden'); err.textContent = ''; }
+    return;
+  }
+  const pc = phoneCheck(raw);
+  if(pc.ok){
+    if(chip){ chip.classList.remove('hidden'); chip.classList.remove('empty'); chip.textContent = `${extractLast4(raw)}님`; }
+    if(err){ err.classList.add('hidden'); err.textContent = ''; }
+  } else {
+    if(chip){ chip.classList.add('hidden'); chip.classList.remove('empty'); chip.textContent = '번호 확인'; }
+    if(err){ err.textContent = pc.msg || PHONE_GUIDE_MSG; err.classList.remove('hidden'); }
+  }
+}
+function setQuickOrderError(msg){
+  if(!ui.quickOrder) return false;
+  ui.quickOrder.error = msg || '';
+  updateQuickOrderPhoneUI();
+  return true;
+}
+function quickOrderPhoneClear(){
+  const qi = document.getElementById('qoPhoneInput');
+  const pi = document.getElementById('phoneInput');
+  if(qi) qi.value = '';
+  if(pi) pi.value = '';
+  if(ui.quickOrder){ ui.quickOrder.phone = ''; ui.quickOrder.error = ''; }
+  ui.phoneUserCleared = true;
+  ui.phoneSubmitted = false;
+  clearLastPhone();
+  if(ui.myHistory && ui.myHistory.length){ ui.myHistory = []; ui.myHistorySig = ''; }
+  updatePhoneUI();
+  renderCart();
+  updateQuickOrderPhoneUI();
+  if(qi) qi.focus();
+  return true;
+}
+async function quickOrderSubmit(){
+  if(!ui.quickOrder) return false;
+  const qi = document.getElementById('qoPhoneInput');
+  const pi = document.getElementById('phoneInput');
+  const raw = qi ? String(qi.value || '').trim() : '';
+  if(pi) pi.value = raw;
+  ui.quickOrder.error = '';
+  const pc = phoneCheck(raw);
+  if(!pc.ok){ setQuickOrderError(pc.msg || PHONE_GUIDE_MSG); updatePhoneUI(); return false; }
+  if(isDineIn() && !(Number.isInteger(ui.tableNumber) && ui.tableNumber >= 1)){ setQuickOrderError('테이블 번호를 선택해 주세요.'); return false; }
+  if(!businessStatus().open){ setQuickOrderError(closedOrderMessage()); return false; }
+  await submitOrder();
+  if(!ui.cart.length){ ui.quickOrder = null; renderQuickOrder(); syncBackGuard(); return true; }
+  if(ui.modal && ui.modal.type === 'smsAuth'){ ui.quickOrder.error = ''; updateQuickOrderPhoneUI(); return false; }   // 첫 주문 SMS 인증 모달이 위에 뜸
+  const pe = document.getElementById('phoneError');
+  const msg = (pe && !pe.classList.contains('hidden') && String(pe.textContent || '').trim()) ? String(pe.textContent).trim() : '주문을 접수하지 못했어요. 잠시 후 다시 시도해 주세요.';
+  setQuickOrderError(msg);
+  return false;
+}
+
+/* ── #54 대기 50분 이상 지연 안내 팝업 ── */
+function delayWaitActive(){ return Number(state.waitMinutes) >= DELAY_POPUP_MIN; }
+function renderDelayPopup(){
+  const ov = document.getElementById('delayOverlay');
+  if(!ov) return;
+  const m = Number(state.waitMinutes) || 0;
+  const acks = ensureAcks();
+  const acked = String(acks.delay || '') === String(m);
+  const show = ui.mode === 'customer' && m >= DELAY_POPUP_MIN && !acked;
+  if(!show){
+    if(!ov.classList.contains('hidden')) ov.classList.add('hidden');
+    if(ov.innerHTML) ov.innerHTML = '';
+    if(ov.dataset.renderKey) ov.dataset.renderKey = '';
+    return;
+  }
+  const key = 'delay:' + m;
+  const html = `<div class="popup-card delay-card" id="delayPopupBox" role="alertdialog" aria-modal="true" aria-labelledby="delayPopupTitle" data-any-tap-close="1">
+    <div class="pp-ring">⏳</div>
+    <div class="pp-tag">조리 시간 안내</div>
+    <div class="pp-title" id="delayPopupTitle">현재 주문이 많아 약 ${m}분 이상 걸립니다.</div>
+    <div class="pp-sub" id="delayPopupSub">양해 부탁드립니다. 접수 전 확인 후 주문해 주세요.</div>
+    <button class="pp-btn" id="delayCloseBtn" data-action="delay-close" type="button">확인했어요</button>
+    <div class="np-tap-hint">화면 아무 곳이나 눌러도 닫혀요</div>
+  </div>`;
+  if(ov.classList.contains('hidden')) ov.classList.remove('hidden');
+  if(ov.dataset.renderKey !== key || !ov.firstElementChild){
+    ov.innerHTML = html;
+    ov.dataset.renderKey = key;
+  }
+  syncBackGuard();
+}
+function closeDelayPopup(){
+  const m = Number(state.waitMinutes) || 0;
+  const acks = ensureAcks();
+  if(m >= DELAY_POPUP_MIN) acks.delay = String(m);   // 같은 대기시간 동안 다시 안 뜸 · 값이 바뀌면 다시 표시
+  saveAcks();
+  ui.lastPopupKey = '';
+  renderDelayPopup();
+  return true;
+}
+
+/* ── #53 영업 설정: 미저장 변경 감지 · 닫기 확인 바 ── */
+function shopDraftSig(d){
+  d = d || {};
+  return JSON.stringify({
+    mode: d.mode, openTime: d.openTime, closeTime: d.closeTime,
+    closedDays: (d.closedDays || []).slice().map(Number).sort((a,b) => a - b),
+    phone: String(d.phone || ''), address: String(d.address || ''), landmark: String(d.landmark || ''),
+    placeUrl: String(d.placeUrl || ''), pickupNote: String(d.pickupNote || ''),
+    gpsLat: String(d.gpsLat), gpsLng: String(d.gpsLng), gpsRadiusM: String(d.gpsRadiusM), tableCount: String(d.tableCount),
+    cancelMode: d.cancelMode, cancelCutoffMin: String(d.cancelCutoffMin), smsAuthEnabled: !!d.smsAuthEnabled,
+    takeoutChickenDiscount: String(d.takeoutChickenDiscount), receiptPhoneFull: !!d.receiptPhoneFull,
+    gpsHallRestrict: d.gpsHallRestrict !== false,
+    origins: (d.origins || []).map(o => ({ items: String(o.items || ''), origin: String(o.origin || '') }))
+  });
+}
+function shopModalDirty(){
+  const md = ui.modal;
+  if(!md || md.type !== 'shop' || !md.draft) return false;
+  return shopDraftSig(md.draft) !== String(md.orig == null ? '' : md.orig);
+}
+function shopModalRequestClose(){
+  const md = ui.modal;
+  if(!md || md.type !== 'shop') return false;
+  if(!shopModalDirty()) return false;   // 변경 없으면 그대로 닫힘
+  if(md.confirmClose) return true;      // 이미 확인 바가 떠 있으면 유지
+  md.confirmClose = true;
+  renderModal();
+  return true;
+}
+
 /* ── 클릭 위임 ── */
 function handleClick(e){
   const modeBtn = e.target.closest('.mode-tab');
   if(modeBtn){ setMode(modeBtn.dataset.mode); return; }
   const v11NoticeOverlay = e.target.closest && e.target.closest('#phoneOverlay');
   if(v11NoticeOverlay && v11NoticeOverlay.dataset.kind === 'notice'){ closeNoticePopup(); return; }   // [v11 #45] 사장님 안내 팝업은 화면 아무 데나 1탭으로 닫기
+  const v13DelayOverlay = e.target.closest && e.target.closest('#delayOverlay');
+  if(v13DelayOverlay){ closeDelayPopup(); return; }   // [v13 #54] 지연 안내 팝업은 아무 데나 1탭으로 닫기
   if(e.target.classList && e.target.classList.contains('modal-overlay')){
+    if(shopModalRequestClose()) return;   // [v13 #53] 영업 설정 미저장 변경 → 닫지 않고 확인 바
     ui.modal = null; renderModal(); afterModalClosed(); return;
   }
   const el = e.target.closest('[data-action]');
@@ -8010,7 +8449,7 @@ function handleClick(e){
   const action = el.dataset.action;
   const orderId = el.dataset.orderId;
   switch(action){
-    case 'close-modal': ui.modal = null; renderModal(); afterModalClosed(); break;
+    case 'close-modal': if(shopModalRequestClose()) break; ui.modal = null; renderModal(); afterModalClosed(); break;
     case 'call-shop': toast(`📞 ${state.store.phone} 로 연결합니다`); break;
     case 'nav-shop': toast('📍 네이버 플레이스 지도로 이동합니다'); break;
     case 'copy-address': copyAddress(); break;
@@ -8021,6 +8460,10 @@ function handleClick(e){
     case 'sh-origin-add': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.origins.push({ items:'', origin:'' }); renderModal(); } break;
     case 'sh-origin-del': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.origins.splice(Number(el.dataset.idx), 1); renderModal(); } break;
     case 'sh-save': saveShopConfig(); break;
+    case 'sh-gps-hall': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.gpsHallRestrict = el.dataset.on === '1'; ui.modal.error = ''; ui.modal.confirmClose = false; renderModal(); } break;   // [v13 #58] 홀 주문 GPS 20m 제한 ON/OFF
+    case 'sh-close-save': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.confirmClose = false; saveShopConfig(); } break;   // [v13 #53] 저장하고 닫기
+    case 'sh-close-discard': if(ui.modal && ui.modal.type === 'shop'){ ui.modal = null; renderModal(); afterModalClosed(); toast('변경 사항을 버렸어요.'); } break;   // [v13 #53] 변경 버리기
+    case 'sh-close-continue': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.confirmClose = false; renderModal(); } break;   // [v13 #53] 계속 수정
     case 'sh-cancel-mode': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.cancelMode = CANCEL_MODES.includes(el.dataset.mode) ? el.dataset.mode : 'pickup_before'; ui.modal.error = ''; renderModal(); } break;
     case 'sh-cancel-cutoff': if(ui.modal && ui.modal.type === 'shop'){ const m = Number(el.dataset.min); if(CANCEL_CUTOFF_OPTIONS.includes(m)) ui.modal.draft.cancelCutoffMin = m; ui.modal.error = ''; renderModal(); } break;
     case 'sh-close-chip': if(ui.modal && ui.modal.type === 'shop'){ ui.modal.draft.closeTime = el.dataset.time; ui.modal.error = ''; renderModal(); } break;   // [v9 #32]
@@ -8052,6 +8495,7 @@ function handleClick(e){
     case 'switch-order-type':
       if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32] 영업 마감 중에는 주문 유형 전환(주문 시작) 차단 · 메뉴 구경은 유지
       if(el.dataset.type === 'DINE_IN'){
+        if(tryHallRestrictBlock('switch')) break;   // [v13 #58] 반경 밖 홀 주문 시도 → 안내 팝업
         if(ui.tableLocked && ui.tableNumber){ setOrderType('DINE_IN'); toast(`🪑 홀 주문 · 테이블 ${ui.tableNumber}번 고정 · 변경은 직원에게 요청해 주세요`); break; }
         ui.orderType = 'DINE_IN';
         ui.entryPopup = null;
@@ -8081,6 +8525,7 @@ function handleClick(e){
     }
     case 'geo-choose-dinein':
       if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32]
+      if(tryHallRestrictBlock('entry')) break;   // [v13 #58] 반경 밖 홀 주문 시도 → 안내 팝업
       ui.orderType = 'DINE_IN';
       ui.entryPopup = null;
       ui.phoneSubmitted = false;
@@ -8125,13 +8570,15 @@ function handleClick(e){
     case 'open-menumanage': openMenuManage(); break;
     case 'open-quick': openQuickModal(); break;
     case 'add-more': hideAddChoice(); toast('메뉴를 더 골라 주세요'); break;
-    case 'add-go-order': {
-      hideAddChoice();
-      const cb = document.getElementById('cartBox');
-      try{ if(cb) cb.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){ try{ if(cb) cb.scrollIntoView(); }catch(e2){} }
-      setTimeout(() => { const inp = document.getElementById('phoneInput'); try{ if(inp && !inp.value) inp.focus({ preventScroll: true }); }catch(e){} }, 450);
-      break;
-    }
+    case 'add-go-order': { quickOrderOpen(); break; }   // [v13 #52] 아래로 급히 스크롤하지 않고 제자리 팝업
+    case 'qo-close': quickOrderClose(); break;
+    case 'qo-more': quickOrderClose(); toast('메뉴를 더 골라 주세요'); break;
+    case 'qo-phone-clear': quickOrderPhoneClear(); break;
+    case 'qo-submit': quickOrderSubmit(); break;
+    case 'delay-close': closeDelayPopup(); break;   // [v13 #54]
+    case 'hb-takeout': hallBlockGoTakeout(); break;   // [v13 #58]
+    case 'hb-reserve': hallBlockGoReserve(); break;
+    case 'hb-close': closeHallBlock(); break;
     case 'time-chip': timeChipSelect(orderId, Number(el.dataset.minutes)); break;
     case 'apply-time-accept': applyTimeAndAccept(orderId, el); break;
     case 'toggle-card': {
@@ -8297,6 +8744,19 @@ document.addEventListener('input', (e) => {
     ui.phoneUserCleared = !formatted;   // [v5 #15] 사용자가 지운 경우 재렌더 시 자동 채움 중단
     updatePhoneUI();
     renderCart();
+    return;
+  }
+  if(t.id === 'qoPhoneInput'){   // [v13 #52] 바로 주문 팝업 연락처 → 주문 입력칸(#phoneInput)과 동기화
+    const formatted = formatPhoneInput(t.value);
+    if(formatted !== t.value) t.value = formatted;
+    const pi = document.getElementById('phoneInput');
+    if(pi) pi.value = formatted;
+    if(ui.quickOrder){ ui.quickOrder.phone = formatted; ui.quickOrder.error = ''; }
+    ui.phoneUserCleared = !formatted;
+    ui.phoneSubmitted = false;
+    updatePhoneUI();
+    renderCart();
+    updateQuickOrderPhoneUI();
     return;
   }
   if(t.id === 'waitDirectInput'){ ui.waitDirectDraft = t.value; return; }
@@ -9216,7 +9676,23 @@ window.__chickenTest = {
   menuDiscountApplies: (id) => isChickenDiscountMenu(findMenu(id)),
   fullReceipt: (id) => { const o = findOrder(id); return o ? receiptHTML(o, 'auto', false, false) : ''; },
   backGuard: () => ({ armed: ui.backArmed, gesture: !!ui.backGesture, seq: ui.backGuardSeq || 0, exitArmAt: ui.exitArmAt, exitAllowed: !!ui.backExitAllowed, overlay: topOverlayKind() }),
-  closeTopOverlay: () => closeTopOverlayByBack()
+  closeTopOverlay: () => closeTopOverlayByBack(),
+  /* [v13] 검증용 훅 (#52~#58) */
+  isPeakTime: (ts) => isPeakTime(ts),
+  delayWaitActive: () => delayWaitActive(),
+  delayState: () => { const ov=document.getElementById('delayOverlay'); const wb=document.getElementById('waitBannerText'); const wbn=document.querySelector('.wait-banner'); return { show: v12OverlayVisible(ov), ack: String((ensureAcks().delay)||''), min: DELAY_POPUP_MIN, banner: wb ? wb.textContent : '', bannerDelay: !!(wbn && wbn.classList.contains('delay')), waitMinutes: Number(state.waitMinutes) }; },
+  closeDelayPopup: () => closeDelayPopup(),
+  openQuickOrder: () => quickOrderOpen(),
+  closeQuickOrder: () => quickOrderClose(),
+  quickOrderState: () => { const ov=document.getElementById('quickOrderOverlay'); return { open: v12OverlayVisible(ov), data: ui.quickOrder ? deepClone(ui.quickOrder) : null }; },
+  quickOrderSubmit: () => quickOrderSubmit(),
+  hallRestrictOn: () => hallGpsRestrictOn(),
+  hallBlockTakeout: () => hallBlockGoTakeout(),
+  hallBlockReserve: () => hallBlockGoReserve(),
+  closeHallBlock: () => closeHallBlock(),
+  hallBlockState: () => { const ov=document.getElementById('hallBlockOverlay'); return { open: v12OverlayVisible(ov), data: ui.hallBlock ? deepClone(ui.hallBlock) : null }; },
+  shopDirty: () => shopModalDirty(),
+  orderGuardMessage: (ms) => orderGuardWaitMessage(ms)
 };
 
 init();
