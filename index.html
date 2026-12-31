@@ -1576,6 +1576,37 @@
   /* ── [v15 #72] 영수증 프린터 해제 표시 ── */
   .printer-bar.v15-off{background:#475569;}
 
+  /* ══════════════════════════════════════════════════════════════
+     [v16] #75 금액 크게·진하게 · #76 재고 경고 ON/OFF · #77 메뉴별주문 미결제 기본
+           · #80 주문 전송 실패 안내 + [다시 전송]
+     ══════════════════════════════════════════════════════════════ */
+
+  /* ── [v16 #75] 테이블 상세 상단 요약 — 합계 금액 크게·진하게 + 미결제 고대비 배지 ── */
+  #tableSheetSummary.tt-modal-summary{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 12px; background:#fff; border:2px solid #0f172a; color:#0f172a; padding:12px 12px;}
+  #tableSheetSummary .v16-ts-cnt{font-size:15px; font-weight:900; color:#334155;}
+  #tableSheetSummary .v16-ts-total{font-size:15px; font-weight:900; color:#0f172a;}
+  #tableSheetSummary .v16-ts-total b{font-size:26px; font-weight:900; color:#0f172a; letter-spacing:-.02em; margin-left:4px;}
+  #tableSheetSummary .v16-ts-unpaid{display:inline-flex; align-items:center; gap:4px; background:#b91c1c; color:#fff; font-size:15px; font-weight:900; border-radius:999px; padding:5px 13px; white-space:nowrap;}
+  #tableSheetSummary .v16-ts-unpaid b{font-size:19px; font-weight:900; color:#fff;}
+  #tableSheetSummary .v16-ts-paid{display:inline-flex; align-items:center; gap:4px; background:#15803d; color:#fff; font-size:15px; font-weight:900; border-radius:999px; padding:5px 13px; white-space:nowrap;}
+  .tm-cnt,.tm-amt{font-size:15px; font-weight:900; color:#0f172a;}
+  .tm-card.busy.unpaid .tm-cnt,.tm-card.busy.unpaid .tm-amt{color:#7c2d12;}
+
+  /* ── [v16 #76] 재고 경고 ON/OFF 스위치 (재고 관리 모달 상단) ── */
+  .v16-stockwarn-row{display:flex; align-items:center; gap:10px; flex-wrap:wrap; background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:9px 11px; margin-bottom:10px;}
+  .v16-switch{flex:0 0 auto; min-height:44px; border-radius:11px; border:2px solid #cbd5e1; background:#fff; color:#475569; font-size:14px; font-weight:900; padding:0 14px; white-space:nowrap;}
+  .v16-switch.on{background:#dcfce7; border-color:#22c55e; color:#166534;}
+  .v16-switch-note{flex:1 1 220px; min-width:0; font-size:12px; font-weight:800; color:#64748b; word-break:keep-all;}
+
+  /* ── [v16 #77] 메뉴별주문 결제 선택 — ⏳ 미결제(나중 결제) 버튼 ── */
+  .pos-pay-btn.unpaid.on{background:#b91c1c; border-color:#b91c1c; color:#fff;}
+
+  /* ── [v16 #80] 주문 전송 실패 안내 + [다시 전송] ── */
+  .mo-retry-row{margin-top:8px;}
+  .mo-retry-err{display:block; font-size:12px; font-weight:800; color:#b91c1c; margin-bottom:5px; text-align:center;}
+  .mo-retry-btn{width:100%; min-height:48px; border:0; border-radius:11px; background:#b91c1c; color:#fff; font-size:15px; font-weight:900;}
+  .my-order.pending-sync{border-color:#f97316; box-shadow:0 0 0 2px rgba(249,115,22,.18);}
+
 </style>
 </head>
 <body>
@@ -1928,16 +1959,16 @@
             <span class="v15-store">🍗 <span id="tabletStoreName">맥칸치킨</span></span>
             <span class="v15-open-pill" id="v15OpenPill" data-open="1">● 영업 중</span>
           </div>
-          <div class="v15-nav" id="v14ViewSwitch" role="group" aria-label="사장님 화면 전환 (주문판 · 포스 입력 · 테이블 배치 · 주방 화면)">
-            <button class="v15-nav-btn on" data-action="v14-view" data-view="board" type="button" aria-pressed="true">📋 주문판</button>
-            <button class="v15-nav-btn" data-action="v14-view" data-view="pos" type="button" aria-pressed="false">🧾 포스 입력</button>
-            <button class="v15-nav-btn" data-action="v14-view" data-view="tables" type="button" aria-pressed="false">🪑 테이블 배치</button>
-            <button class="v15-nav-btn kitchen" data-action="v14-mode" data-mode="kitchen" type="button">🍳 주방 화면</button>
+          <div class="v15-nav" id="v14ViewSwitch" role="group" aria-label="사장님 화면 전환 (주문접수 · 메뉴별주문 · 테이블별주문 · 주문인쇄)">
+            <button class="v15-nav-btn on" data-action="v14-view" data-view="board" type="button" aria-pressed="true">📋 주문접수</button>
+            <button class="v15-nav-btn" data-action="v14-view" data-view="pos" type="button" aria-pressed="false">🧾 메뉴별주문</button>
+            <button class="v15-nav-btn" data-action="v14-view" data-view="tables" type="button" aria-pressed="false">🪑 테이블별주문</button>
+            <button class="v15-nav-btn kitchen" data-action="v14-mode" data-mode="kitchen" type="button">🖨️ 주문인쇄</button>
           </div>
           <button class="v15-admin-btn" id="v15AdminBtn" data-action="v15-admin-open" type="button" aria-haspopup="dialog">⚙️ 관리 메뉴<span class="v15-admin-badge hidden" id="v15AdminBadge">0</span></button>
         </div>
-        <div id="posView" class="v14-pane hidden" aria-label="포스 주문 입력 (카운터)"></div>
-        <div id="tableViewV14" class="v14-pane hidden" aria-label="테이블 배치판"></div>
+        <div id="posView" class="v14-pane hidden" aria-label="메뉴별주문 (카운터)"></div>
+        <div id="tableViewV14" class="v14-pane hidden" aria-label="테이블별주문 (테이블 배치판)"></div>
         <div class="hours-control" id="hoursControl">
           <div class="hc-label">🕒 영업 상태 <span class="hc-now" id="shopOpenNow">영업 중</span><span class="hc-sched" id="hoursSchedText">월~토 16:00~23:30 · 일 휴무</span></div>
           <div class="hc-btns" id="hoursModeBtns">
@@ -2018,10 +2049,10 @@
   </section>
 
   <!-- [v14 #62] 주방 전용 화면 (설정·매출 없음 · 큰 주문 카드 + 조리 시작/완료) -->
-  <section id="viewKitchen" class="view" aria-label="주방 전용 화면">
+  <section id="viewKitchen" class="view" aria-label="주문인쇄">
     <div class="kitchen-wrap">
       <div class="kitchen-top">
-        <div class="kv-title">🍳 주방 화면 <span class="kv-cnt">조리할 주문 <b id="kvCount">0</b>건</span></div>
+        <div class="kv-title">🖨️ 주문인쇄 <span class="kv-cnt">조리할 주문 <b id="kvCount">0</b>건</span></div>
         <button class="kv-backbtn" data-action="v14-mode" data-mode="tablet" type="button">← 사장님 화면</button>
       </div>
       <div class="kv-grid" id="kitchenHost"></div>
@@ -2555,6 +2586,7 @@ function defaultShopMeta(){
     receiptPhoneFull: false,       // [v12 #49] 영수증 전화번호 전체 표출 (false = 비표출 010-****-1234 · 뒤 4자리는 항상 표시)
     gpsHallRestrict: true,         // [v13 #58] 홀 주문 매장 20m 제한 (기본 ON · 대표 해제 가능)
     gpsV13: false,                 // [v13 #58] 홀 주문 GPS 반경 20m 1회 마이그레이션 완료 플래그
+    stockWarn: false,              // [v16 #76] 재고 부족 경고(관리 메뉴 배지 · 부족 자동 팝업) ON/OFF — 기본 OFF (재고 차감·품절은 항상 동작)
     menuBoardV10: false,           // [v10 #40] 실물 메뉴판 기준 1회 마이그레이션 완료 플래그
     drinksV11: false,              // [v11 #41] 주류·음료 서브항목 1회 마이그레이션 완료 플래그
     greetingMode: 'random',        // [v11 #43] random(랜덤 자동) | fixed(11종 중 고정) | custom(직접 입력)
@@ -2597,6 +2629,7 @@ function normalizeShopMeta(m){
   o.receiptPhoneFull = !!m.receiptPhoneFull;   // [v12 #49] 영수증 전화번호 전체 표출 여부 (뒤 4자리는 항상 표시)
   o.gpsHallRestrict = (m.gpsHallRestrict === false) ? false : true;   // [v13 #58] 홀 주문 GPS 20m 제한 (기본 ON)
   o.gpsV13 = !!m.gpsV13;   // [v13 #58] 홀 주문 GPS 반경 20m 1회 마이그레이션 완료 플래그
+  o.stockWarn = !!m.stockWarn;   // [v16 #76] 재고 부족 경고 ON/OFF (기본 OFF)
   o.menuBoardV10 = !!m.menuBoardV10;   // [v10 #40] 메뉴판 1회 마이그레이션 플래그
   o.drinksV11 = !!m.drinksV11;   // [v11 #41]
   o.greetingMode = (m.greetingMode === 'fixed' || m.greetingMode === 'custom') ? m.greetingMode : 'random';   // [v11 #43]
@@ -3128,7 +3161,7 @@ const ui = {
   phoneWarnBypass: new Set(),  // #44 경고를 확인하고 진행하기로 한 주문
   // [v14]
   tabletView: 'board',         // #59/#61 사장님 태블릿 하위 화면: board | pos | tables
-  pos: { orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', pay:'CARD', error:'' },   // #59 포스 입력
+  pos: { orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', pay:'UNPAID', error:'' },   // #59 포스 입력 · [v16 #77] 기본 '미결제(나중 결제)'
   kiosk: { step:'start', orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', error:'', lastOrderNo:null, lastTotal:0, deadline:0, tickTimer:null },   // #66 키오스크
   v14BackForwardRestore: false   // #63 팝업 닫기 후 history.forward()로 가드 항목 복귀 중
 };
@@ -3526,6 +3559,8 @@ function handleNewOrderEffects(order){
     toast(onArrival ? `🔔 띵동! 새 주문 #${order.no} · 영수증 자동 출력` : `🔔 띵동! 새 주문 #${order.no} · 접수 후 영수증 출력`, 'sound');
   } else if(ownerVisible){
     toast(onArrival ? `🔕 새 주문 #${order.no} (소리 알림 꺼짐) · 영수증 자동 출력` : `🔕 새 주문 #${order.no} (소리 알림 꺼짐) · 접수 후 영수증 출력`);
+  } else if(order.pendingSync){
+    toast(`📤 #${order.no} 주문을 접수했어요 — 매장으로 전송 중…`);   // [v16 #80] 서버 저장 전에 '보냈어요'로 속이지 않는다
   } else {
     toast(`🧾 #${order.no} 주문을 보냈어요. 사장님 확인을 기다리는 중이에요.`);
   }
@@ -3853,7 +3888,7 @@ function acceptOrder(orderId){
   renderAll();
   const printAfter = !state.shopMeta || state.shopMeta.printTiming !== 'on_arrival'; // [v5 #21] 기본: 접수 확정 후 인쇄
   if(printAfter) autoPrintReceipt(o.id);
-  if(deducted && !isPeakTime()){   // [v13 #57] 피크시간(17:00~20:00)에는 재고 부족 자동 팝업 보류
+  if(deducted && stockWarnOn() && !isPeakTime()){   // [v13 #57] 피크시간(17:00~20:00)에는 재고 부족 자동 팝업 보류 · [v16 #76] 재고 경고 OFF면 자동 팝업 안 띄움
     const low = stockLowItems();
     if(low.length){ ui.modal = { type:'stockAlert', ids: low.map(x => x.id) }; renderModal(); }
   }
@@ -4480,7 +4515,12 @@ function renderMyOrders(){
     const isHall = o.orderType === 'DINE_IN';
     const items = o.items.map(it => `${esc(it.name)}${(!it.immediate && it.options && it.options.length) ? ` (${esc(optionsText(it.options))})` : ''}${it.immediate ? ' ⚡' : ''} × ${it.qty}`).join(' · ');
     let badge = '', status = '', sub = '';
-    if(isReservationOrder(o)){
+    if(o.pendingSync && !isReservationOrder(o)){   // [v16 #80] 아직 매장(Supabase)에 안 올라간 주문 — 성공처럼 속이지 않는다
+      const failed = !!o.syncError;
+      badge = failed ? '⚠️ 전송 실패' : '📤 전송 중…';
+      status = failed ? `⚠️ #${o.no} 주문이 매장 화면에 아직 도착하지 않았어요.` : `📤 #${o.no} 주문을 매장으로 보내는 중이에요…`;
+      sub = failed ? '자동으로 계속 다시 보내고 있어요. 안 되면 [다시 전송]을 눌러 주세요.' : '전송이 끝나면 사장님 화면에 표시돼요.';
+    } else if(isReservationOrder(o)){
       const isBulk = o.orderType === 'BULK_TAKEOUT';
       const res = o.reservation || {};
       const party = isBulk ? `${(o.items || []).reduce((s,it) => s + (it.qty || 0), 0)}개 메뉴` : `${Number(res.partySize) || 1}명`;
@@ -4495,7 +4535,9 @@ function renderMyOrders(){
         <div class="mo-sub">${sub}</div>
       </div>`;
     }
-    if(isHall){
+    if(o.pendingSync && !isReservationOrder(o)){
+      // [v16 #80] 위에서 설정한 '전송 중 / 전송 실패' 표시 유지
+    } else if(isHall){
       if(o.status === 'new'){
         badge = '주문 접수 대기 중';
         status = '⏳ 사장님이 주문을 확인하고 있어요. 잠시만 기다려 주세요.';
@@ -4557,12 +4599,13 @@ function renderMyOrders(){
         <button class="mo-cancel-btn" id="cancelOrderBtn-${esc(o.id)}" data-action="open-cancel-order" data-order-id="${esc(o.id)}" type="button"${cs.allowed ? '' : ' disabled aria-disabled="true"'}>주문 취소</button>
       </div>`;
     }
-    return `<div class="my-order status-${o.status}${isHall ? ' hall' : ''}" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}" id="myOrder-${esc(o.id)}">
+    return `<div class="my-order status-${o.status}${isHall ? ' hall' : ''}${o.pendingSync ? ' pending-sync' : ''}" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-order-type="${isHall ? 'DINE_IN' : 'TAKEOUT'}" id="myOrder-${esc(o.id)}">
       <div class="mo-head"><span class="mo-no">#${o.no} ${isHall ? `홀 · 테이블 ${o.tableNumber}번` : '포장'}</span><span class="mo-badge">${badge}</span></div>
       <div class="mo-items">${items}</div>
       ${!isHall && (Number(o.takeoutDiscount) || 0) > 0 ? `<div class="mo-discount" data-order-discount="1">정가 ${(Number(o.subtotal != null ? o.subtotal : (Number(o.total) || 0) + Number(o.takeoutDiscount))).toLocaleString()}원 · 포장 할인(치킨 ${orderDiscountQty(o)}마리) -${Number(o.takeoutDiscount).toLocaleString()}원 → 결제 ${(Number(o.total) || 0).toLocaleString()}원</div>` : ''}
       <div class="mo-status">${status}</div>
       ${sub ? `<div class="mo-sub">${sub}</div>` : ''}
+      ${o.pendingSync ? `<div class="mo-retry-row" data-retry-row="1">${o.syncError ? `<span class="mo-retry-err" data-sync-error="1">사유: ${esc(o.syncError)}</span>` : ''}<button class="mo-retry-btn" id="retryOrderBtn-${esc(o.id)}" data-action="v16-retry-order" data-order-id="${esc(o.id)}" type="button">📤 다시 전송</button></div>` : ''}
       ${cancelRow}
       ${isBulkOrder(o) ? '<div class="mo-bulk">🚨 대량 주문은 매장 확인 후 조리됩니다</div>' : ''}
     </div>`;
@@ -5907,9 +5950,10 @@ function renderBulkDoneModal(){
    ═══════════════════════════════════════════════════════════════ */
 function renderStockModal(){
   const st = state.shopMeta.stock || [];
-  const low = stockLowItems();
+  const warnOn = stockWarnOn();   // [v16 #76] 재고 경고 ON/OFF
+  const low = warnOn ? stockLowItems() : [];
   const rows = st.map(s => {
-    const isLow = Number(s.qty) <= Number(s.base);
+    const isLow = warnOn && Number(s.qty) <= Number(s.base);
     return `<div class="stock-row ${isLow ? 'low' : ''}" data-stock-id="${esc(s.id)}" data-qty="${Number(s.qty)}" data-base="${Number(s.base)}">
       <div class="stock-name">${esc(s.name)}<small>${esc(s.unit)}</small>${isLow ? ' <span style="color:#b91c1c;font-size:11px">⚠️ 발주 필요</span>' : ''}</div>
       <div class="stock-now">현재 ${Number(s.qty)}${esc(s.unit)}</div>
@@ -5924,8 +5968,12 @@ function renderStockModal(){
     <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="재고 현황">
       <div class="modal-head"><h3>📦 재고 현황 (직원 공용)</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
       <div class="modal-body">
+        <div class="v16-stockwarn-row">
+          <button class="v16-switch ${warnOn ? 'on' : ''}" id="v16StockWarnToggle" data-action="v16-stock-warn-toggle" type="button" aria-pressed="${warnOn ? 'true' : 'false'}">🔔 재고 경고 <b>${warnOn ? 'ON' : 'OFF'}</b></button>
+          <div class="v16-switch-note">ON이면 기준 수량 이하일 때 <b>관리 메뉴 빨간 배지</b>와 <b>재고 부족</b> 자동 팝업이 떠요. OFF면 경고 표시만 숨기고 <b>재고 차감·품절</b>은 그대로 동작해요. (기본 OFF)</div>
+        </div>
         <div class="md-desc" style="margin-top:0">판매(접수) 시 <b>치킨 = 생닭 −1 · 포장박스 −1</b>, <b>음료·주류 = 1병 차감</b>. 전화 주문·서비스·파손분은 <b>[실사 보정]</b>으로 맞춰 주세요. 기준 수량 이하가 되면 빨간 배지와 부족 팝업이 뜹니다.</div>
-        <div id="stockLowSummary" class="rv-geo ${low.length ? 'far' : 'ok'}">${low.length ? '⚠️ 부족 품목: ' + low.map(x => `${esc(x.name)} ${Number(x.qty)}${esc(x.unit)}`).join(' · ') : '✅ 모든 품목이 기준 수량보다 넉넉해요.'}</div>
+        <div id="stockLowSummary" class="rv-geo ${low.length ? 'far' : 'ok'}">${!warnOn ? '🔕 재고 경고 OFF — 부족 품목 경고 표시를 숨겨요 (재고 차감·품절은 그대로 동작)' : (low.length ? '⚠️ 부족 품목: ' + low.map(x => `${esc(x.name)} ${Number(x.qty)}${esc(x.unit)}`).join(' · ') : '✅ 모든 품목이 기준 수량보다 넉넉해요.')}</div>
         <div id="stockList">${rows}</div>
         <div class="ann-actions">
           <button class="mm-cancel" data-action="close-modal" type="button">닫기</button>
@@ -6816,7 +6864,7 @@ function renderShopModal(){
               <button class="sh-mode ${!d.gpsHallRestrict ? 'on' : ''}" data-action="sh-gps-hall" data-on="0" type="button" aria-pressed="${!d.gpsHallRestrict ? 'true' : 'false'}">OFF · 해제 (테스트용)</button>
             </div>
             <div class="sh-gps-hall-warn" id="shGpsHallWarn">※ 정식 오픈(mackan.co.kr) 전에는 반드시 ON(20m 제한)으로 되돌려 주세요.</div>
-            <div class="sh-hint">ON이면 매장 반경 <b>${esc(d.gpsRadiusM)}m</b> 밖에서 홀 주문을 시도할 때 <b>안내 팝업</b>을 띄우고 포장·예약 주문으로 안내합니다. 현재: <b id="shGpsHallSummary">${d.gpsHallRestrict ? 'ON · 매장 20m 제한' : 'OFF · 해제(테스트용)'}</b></div>
+            <div class="sh-hint">ON이면 매장 반경 <b>${esc(d.gpsRadiusM)}m</b> 밖에서 홀 주문을 시도할 때 <b>안내 팝업</b>을 띄우고 포장·예약 주문으로 안내합니다. 현재: <b id="shGpsHallSummary">${d.gpsHallRestrict ? `ON · 매장 ${esc(d.gpsRadiusM)}m 제한` : 'OFF · 해제(테스트용)'}</b></div>
           </div>
           <div class="sh-hint">일반 QR로 들어온 고객이 가게 반경 <b>${esc(d.gpsRadiusM)}m</b> 안이면 <b>[매장 식사 / 포장]</b> 선택 팝업, 밖이면 <b>[포장 주문]</b> 확인 팝업을 봅니다. 위치 권한 거부·실패 시에는 수동 선택 팝업으로 대체됩니다. <b>공통 QR 주소는 <code>?mode=hall</code></b> — 매장에 공통 QR 1장만 붙이고 손님이 테이블 번호를 골라요 (예전 테이블별 <code>?t=번호</code> 주소도 그대로 호환됩니다).</div>
         </div>
@@ -7403,7 +7451,8 @@ const cloud = {
   orderSigs: {},
   quickSig: '',
   quickLoaded: false,
-  shopMetaSig: '',        // [v5] 확장 설정(재고·휴무·인쇄시점·직원·지출) 시그니처
+  shopMetaSig: '',        // [v5] 확장 설정(재고·휴무·인쇄시점·직원·지출) 시그니처 (로컬 flat · push 비교용)
+  shopMetaRemoteSig: '',  // [v16 #79] 서버 __shop_meta__ canon(중첩) 시그니처 — 원격 비교 전용 (flat 시그니처와 섞으면 매 폴링 '변경됨' → renderAll 반복)
   shopMetaLoaded: false,
   localNew: new Set(),
   maxOrderNo: 0,
@@ -7451,6 +7500,8 @@ async function sbFetch(path, opts){
     if(!res.ok){
       const err = new Error('Supabase HTTP ' + res.status);
       err.status = res.status;
+      err.body = data;   // [v16 #80] 실패 원인 분류용 (409/23505 중복 order_no · 400 형식 오류 등)
+      err.code = (data && typeof data === 'object' && data.code) ? String(data.code) : '';
       throw err;
     }
     return data;
@@ -7480,7 +7531,7 @@ function makeOrderId(){
   return hex(8) + '-' + hex(4) + '-4' + hex(3) + '-a' + hex(3) + '-' + hex(12);
 }
 function cloudNoteLocalOrder(o){
-  if(o && o.id) cloud.localNew.add(String(o.id));
+  if(o && o.id){ cloud.localNew.add(String(o.id)); o.pendingSync = true; o.syncError = ''; o.syncTries = 0; }   // [v16 #80] 서버 INSERT 성공 전까지 '전송 대기(pendingSync)' — 성공처럼 속이지 않는다
 }
 
 /* ── #8 ⚡ 즉시 수령 실시간 동기화 (mackan_menu_items 예약 행 id='__quick_sales__') ──
@@ -7567,12 +7618,15 @@ function applyShopMetaPayload(p, initial){
   if(initial){
     applyNow();
     cloud.shopMetaSig = shopMetaSigLocal();
+    cloud.shopMetaRemoteSig = remoteSig;   // [v16 #79] 원격 시그니처(canon)는 따로 보관
     return true;
   }
   const localSig = shopMetaSigLocal();
-  if(remoteSig !== cloud.shopMetaSig && localSig === cloud.shopMetaSig){
+  // [v16 #79] remoteSig(canon) 와 cloud.shopMetaSig(flat) 를 섞어 비교하던 버그 → 매 폴링 changed=true → renderAll 반복(떨림). 원격은 shopMetaRemoteSig 와만 비교한다.
+  if(remoteSig !== cloud.shopMetaRemoteSig && localSig === cloud.shopMetaSig){
     applyNow();
     cloud.shopMetaSig = shopMetaSigLocal();
+    cloud.shopMetaRemoteSig = remoteSig;
     return true;
   }
   return false;
@@ -7580,7 +7634,7 @@ function applyShopMetaPayload(p, initial){
 function applyShopMetaRow(rows, initial){
   cloud.shopMetaLoaded = true;
   const meta = (Array.isArray(rows) ? rows : []).find(r => r && isShopMetaId(r.id));
-  if(!meta){ if(initial) cloud.shopMetaSig = ''; return false; }
+  if(!meta){ if(initial){ cloud.shopMetaSig = ''; cloud.shopMetaRemoteSig = ''; } return false; }
   return applyShopMetaPayload(meta.options_json, initial);
 }
 function migrateV5Drinks(){
@@ -7736,7 +7790,10 @@ function mergeRemoteOrders(rows, initial){
         // 첫 로드: DB 가 우선. (로컬 localStorage 가 오래돼도 DB 상태로 맞춘다)
         if(localSig !== remoteSig){ Object.assign(prev, mapped); changed = true; }
         cloud.orderSigs[id] = remoteSig;
-      } else if(known != null){
+      } else if(known == null){
+        // [v16 #80] 전송 대기 주문이 서버에 이미 있으면 서버값으로 확정
+        Object.assign(prev, mapped); cloud.orderSigs[id] = remoteSig; changed = true;
+      } else {
         if(remoteSig !== known && localSig === known){
           // 다른 기기에서 바뀐 상태 → 이 기기 반영 (접수 팝업·시간 변경 재팝업 자동 노출)
           const prevStatus = prev.status;
@@ -7747,22 +7804,23 @@ function mergeRemoteOrders(rows, initial){
           if(prevStatus !== 'cancelled' && mapped.status === 'cancelled' && ownerScreenVisible() && !cancelledFresh.some(x => x.id === id)) cancelledFresh.push(prev);   // [v7 #30]
         }
       }
-      // known == null: 이 기기에서 방금 만든 주문이 아직 INSERT 되기 전 → 건드리지 않는다
+      if(prev.pendingSync || prev.syncError){ prev.pendingSync = false; prev.syncError = ''; prev.syncTries = 0; changed = true; }   // [v16 #80] 서버에 있는 주문 = 전송 완료
     }
     cloud.maxOrderNo = Math.max(cloud.maxOrderNo, Number(row.order_no) || 0);
   }
   if(initial){
-    // 이 세션 전에 남아 있던 로컬 전용 주문(DB에 없음) 정리
+    // 이 세션 전에 남아 있던 로컬 전용 주문(DB에 없음) 정리 — [v16 #80] 전송 대기(pendingSync) 주문은 보존해 재전송
     const before = state.orders.length;
-    state.orders = state.orders.filter(o => remoteIds.has(o.id) || cloud.localNew.has(o.id));
+    state.orders = state.orders.filter(o => remoteIds.has(o.id) || cloud.localNew.has(o.id) || o.pendingSync === true);
     if(state.orders.length !== before) changed = true;
   } else {
-    // DB에서 사라진 주문(테스트 비우기 등) → cloud가 알고 있던 것만 제거
+    // DB에서 사라진 주문(테스트 비우기 등) · [v16 #78] 오래된 로컬 전용 캐시 정리 (전송 대기 주문은 보존)
     const before = state.orders.length;
     state.orders = state.orders.filter(o => {
       if(remoteIds.has(o.id)) return true;
+      if(o.pendingSync === true) return true;   // [v16 #80] 아직 전송 못 한 신규 주문은 함부로 버리지 않는다
       if(cloud.orderSigs[o.id] != null){ delete cloud.orderSigs[o.id]; return false; }
-      return true;
+      return false;
     });
     if(state.orders.length !== before) changed = true;
   }
@@ -7784,7 +7842,7 @@ function settingsSigFromLocal(){
     notice_text: String((state.announcement && state.announcement.text) || ''),
     gps_lat: Number(state.store.gpsLat),
     gps_lng: Number(state.store.gpsLng),
-    gps_radius_m: Math.round(Number(state.store.gpsRadiusM)),
+    gps_radius_m: Math.max(30, Math.round(Number(state.store.gpsRadiusM))),   // [v16 #80] DB check 제약(gps_radius_m 30~200) — 20 을 보내면 400 으로 거부돼 뒤 단계(주문 INSERT 포함)가 전부 막혔다. 서버로 보내는 값만 하한 30 (기기 로컬 홀 반경 계산은 state.store.gpsRadiusM 그대로)
     table_count: Math.round(Number(state.store.tableCount))
   });
 }
@@ -7799,7 +7857,7 @@ function settingsSigFromRow(row){
     notice_text: String(row.notice_text || ''),
     gps_lat: Number(row.gps_lat),
     gps_lng: Number(row.gps_lng),
-    gps_radius_m: Math.round(Number(row.gps_radius_m)),
+    gps_radius_m: Math.max(30, Math.round(Number(row.gps_radius_m))),   // [v16 #80] 위와 같은 하한 보정 (원격/로컬 시그니처 비교용)
     table_count: Math.round(Number(row.table_count))
   });
 }
@@ -7934,91 +7992,139 @@ function applyMenuRows(rows, initial){
 }
 
 /* ── 로컬 변경 → Supabase 밀어넣기 (차이 나는 것만) ── */
+/* [v16 #80] 단계별 격리 — 설정·메뉴·메타 push 가 HTTP 4xx 로 실패해도 주문 INSERT 가 막히지 않게 각 단계를 try/catch 로 분리한다.
+   (네트워크 오류처럼 HTTP 상태가 없는 실패는 기존처럼 던져서 오프라인 처리) */
+function v16StepErr(err){
+  cloud.lastErr = (err && err.message) ? err.message : String(err || 'error');
+  if(!err || !err.status) throw err;
+}
 async function cloudPushNow(){
   if(!cloud.started) return;
   // 1) 가게 설정
   if(cloud.settingsLoaded){
     const sig = settingsSigFromLocal();
     if(sig !== cloud.settingsSig){
-      const body = Object.assign(JSON.parse(sig), { updated_at: new Date().toISOString() });
-      await sbFetch('mackan_store_settings?id=eq.main', { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body });
-      cloud.settingsSig = sig;
+      try{
+        const body = Object.assign(JSON.parse(sig), { updated_at: new Date().toISOString() });
+        await sbFetch('mackan_store_settings?id=eq.main', { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body });
+        cloud.settingsSig = sig;
+      }catch(err){ v16StepErr(err); }
     }
   }
   // 2) 메뉴 (upsert / 삭제)
   if(cloud.menusLoaded){
     const lList = menuListSigLocal();
     if(lList !== cloud.menuListSig){
-      const newSigs = Object.assign({}, cloud.menuSigs);
-      const keepIds = new Set();
-      const upserts = [];
-      state.store.menus.forEach((m, i) => {
-        const id = String(m.id);
-        const sig = menuSig(m, i);
-        keepIds.add(id);
-        if(cloud.menuSigs[id] !== sig){ upserts.push(menuRowFromLocal(m, i)); }
-        newSigs[id] = sig;
-      });
-      const dels = Object.keys(cloud.menuSigs).filter(id => !keepIds.has(id) && !isQuickMetaId(id));
-      if(upserts.length){
-        await sbFetch('mackan_menu_items?on_conflict=id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: upserts });
-      }
-      for(const id of dels){
-        await sbFetch('mackan_menu_items?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } });
-      }
-      cloud.menuSigs = newSigs;
-      cloud.menuListSig = lList;
+      try{
+        const newSigs = Object.assign({}, cloud.menuSigs);
+        const keepIds = new Set();
+        const upserts = [];
+        state.store.menus.forEach((m, i) => {
+          const id = String(m.id);
+          const sig = menuSig(m, i);
+          keepIds.add(id);
+          if(cloud.menuSigs[id] !== sig){ upserts.push(menuRowFromLocal(m, i)); }
+          newSigs[id] = sig;
+        });
+        const dels = Object.keys(cloud.menuSigs).filter(id => !keepIds.has(id) && !isQuickMetaId(id));
+        if(upserts.length){
+          await sbFetch('mackan_menu_items?on_conflict=id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: upserts });
+        }
+        for(const id of dels){
+          await sbFetch('mackan_menu_items?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: { 'Prefer': 'return=minimal' } });
+        }
+        cloud.menuSigs = newSigs;
+        cloud.menuListSig = lList;
+      }catch(err){ v16StepErr(err); }
     }
   }
   // 2.5) #8 즉시 수령 — 예약 행(id='__quick_sales__') options_json 에 state.quickSales 배열 저장
   if(cloud.quickLoaded){
     const qSig = quickSalesSigLocal();
     if(qSig !== cloud.quickSig){
-      const qRow = {
-        id: QUICK_META_ID, name: QUICK_META_ID, category: '__meta__', price: 0, description: '',
-        dine_in_only: false, sold_out: true, is_recommended: false, image_url: null,
-        options_json: (state.quickSales || []).map(normQuickSale).filter(q => q.id), sort_order: 9999,
-        updated_at: new Date().toISOString()
-      };
-      await sbFetch('mackan_menu_items?on_conflict=id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: [qRow] });
-      cloud.quickSig = qSig;
+      try{
+        const qRow = {
+          id: QUICK_META_ID, name: QUICK_META_ID, category: '__meta__', price: 0, description: '',
+          dine_in_only: false, sold_out: true, is_recommended: false, image_url: null,
+          options_json: (state.quickSales || []).map(normQuickSale).filter(q => q.id), sort_order: 9999,
+          updated_at: new Date().toISOString()
+        };
+        await sbFetch('mackan_menu_items?on_conflict=id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: [qRow] });
+        cloud.quickSig = qSig;
+      }catch(err){ v16StepErr(err); }
     }
   }
   // 2.7) [v5] 확장 설정 — 예약 행(id='__shop_meta__') options_json
   if(cloud.shopMetaLoaded){
     const sSig = shopMetaSigLocal();
     if(sSig !== cloud.shopMetaSig){
-      const sRow = {
-        id: SHOP_META_ID, name: SHOP_META_ID, category: '__meta__', price: 0, description: '',
-        dine_in_only: false, sold_out: true, is_recommended: false, image_url: null,
-        options_json: shopMetaPayloadLocal(), sort_order: 9999,
-        updated_at: new Date().toISOString()
-      };
-      await sbFetch('mackan_menu_items?on_conflict=id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: [sRow] });
-      cloud.shopMetaSig = sSig;
+      try{
+        const sRow = {
+          id: SHOP_META_ID, name: SHOP_META_ID, category: '__meta__', price: 0, description: '',
+          dine_in_only: false, sold_out: true, is_recommended: false, image_url: null,
+          options_json: shopMetaPayloadLocal(), sort_order: 9999,
+          updated_at: new Date().toISOString()
+        };
+        await sbFetch('mackan_menu_items?on_conflict=id', { method: 'POST', headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' }, body: [sRow] });
+        cloud.shopMetaSig = sSig;
+        cloud.shopMetaRemoteSig = JSON.stringify(canonShopMetaPayload(shopMetaPayloadLocal()));   // [v16 #79] 방금 올린 내용과 서버가 같아짐
+      }catch(err){ v16StepErr(err); }
     }
   }
   // 3) 주문 (신규 INSERT / 변경 PATCH)
   for(const o of state.orders.slice()){
     const id = String(o.id);
-    const sig = orderSig(o);
+    let sig = orderSig(o);
     const known = cloud.orderSigs[id];
     if(known === sig) continue;
     if(known == null){
-      if(!cloud.localNew.has(id)) continue;   // 이 기기에서 만든 주문만 INSERT
-      const row = Object.assign(orderToRow(o), {
+      if(!cloud.localNew.has(id) && o.pendingSync !== true) continue;   // 이 기기에서 만든 주문만 · [v16 #80] 재접속 후에도 전송 대기(pendingSync) 주문은 재시도
+      const mkRow = () => Object.assign(orderToRow(o), {
         created_at: new Date(Number(o.createdAt) || Date.now()).toISOString(),
         updated_at: new Date().toISOString()
       });
-      await sbFetch('mackan_orders', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: row });
+      let insErr = null;
+      try{
+        await sbFetch('mackan_orders', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: mkRow() });
+      }catch(err){ insErr = err; }
+      if(insErr && v16IsDupOrderNo(insErr)){
+        // [v16 #80] ① 중복 order_no(409/23505) → 서버 최신 번호를 다시 조회해 새 번호로 1회 재삽입
+        try{
+          const mx = await sbFetch('mackan_orders?select=order_no&order=order_no.desc&limit=1');
+          const top = Math.max(0, Number((Array.isArray(mx) && mx[0] && mx[0].order_no) || 0));
+          cloud.maxOrderNo = Math.max(cloud.maxOrderNo, top);
+          const newNo = Math.max(Number(state.nextOrderNo) || 101, cloud.maxOrderNo + 1);
+          o.no = newNo;
+          state.nextOrderNo = newNo + 1;
+          await sbFetch('mackan_orders', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: mkRow() });
+          cloud.maxOrderNo = Math.max(cloud.maxOrderNo, newNo);
+          insErr = null;
+          v16PersistLocal();
+          try{ renderAll(); }catch(e){}
+          toast(`🔁 주문번호가 겹쳐 #${o.no}(으)로 자동 재접수했어요`);
+        }catch(err2){ insErr = err2; }
+      }
+      if(insErr){
+        // [v16 #80] ② 끝내 실패 → 로컬에만 성공처럼 남기지 않는다: pendingSync 유지 + 오류 안내 + [다시 전송]
+        v16OrderPushFailed(o, insErr);
+        if(!insErr.status) throw insErr;   // 네트워크 오류는 오프라인 표시 (다음 폴링·복귀 시 자동 재시도)
+        continue;
+      }
+      sig = orderSig(o);
       cloud.orderSigs[id] = sig;
       cloud.maxOrderNo = Math.max(cloud.maxOrderNo, Number(o.no) || 0);
+      v16OrderPushOk(o);
     } else {
       const row = orderToRow(o);
       row.updated_at = new Date().toISOString();
       delete row.id;
-      await sbFetch('mackan_orders?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: row });
-      cloud.orderSigs[id] = sig;
+      try{
+        await sbFetch('mackan_orders?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: row });
+        cloud.orderSigs[id] = sig;
+      }catch(err){
+        cloud.lastErr = (err && err.message) ? err.message : 'order patch error';
+        if(!err || !err.status) throw err;
+      }
     }
   }
   cloud.lastSyncAt = Date.now();
@@ -8101,9 +8207,10 @@ function startCloudSync(){
     cloud.pollBusy = true;
     cloudEnqueue(async () => { cloud.pollBusy = false; await cloudPollOnce(); });
   }, SB_POLL_MS);
-  document.addEventListener('visibilitychange', () => {
-    if(document.visibilityState === 'visible' && cloud.ready) cloudEnqueue(cloudPollOnce);
-  });
+  // [v16 #78] 복귀(탭 전환·앱 전환·뒤로가기 캐시) 즉시 Supabase 재조회 — 2.5초 폴링을 기다리지 않는다
+  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') v16WakePoll(); });
+  window.addEventListener('focus', v16WakePoll);
+  window.addEventListener('pageshow', () => v16WakePoll());
   window.addEventListener('online', () => { if(cloud.ready) cloudEnqueue(cloudPollOnce); });
 }
 
@@ -9193,9 +9300,9 @@ function renderPosView(){
         <input id="posPhoneInput" type="tel" inputmode="numeric" placeholder="연락처 (선택)" value="${esc(p.phone || '')}" aria-label="연락처 (선택)" autocomplete="off">
         <input id="posNoteInput" type="text" placeholder="요청 메모 (선택)" value="${esc(p.note || '')}" maxlength="120" aria-label="요청 메모 (선택)" autocomplete="off">
       </div>
-      <div class="pos-pay-row" role="group" aria-label="결제 수단">${V14_PAY_METHODS.map(mp => `<button class="pos-pay-btn ${p.pay === mp.id ? 'on' : ''}" data-action="pos-pay" data-method="${mp.id}" type="button" aria-pressed="${p.pay === mp.id ? 'true' : 'false'}">${mp.icon} ${mp.label}</button>`).join('')}</div>
+      <div class="pos-pay-row" role="group" aria-label="결제 수단">${V16_POS_PAY_METHODS.map(mp => `<button class="pos-pay-btn${mp.id === 'UNPAID' ? ' unpaid' : ''}${p.pay === mp.id ? ' on' : ''}" data-action="pos-pay" data-method="${mp.id}" type="button" aria-pressed="${p.pay === mp.id ? 'true' : 'false'}">${mp.icon} ${mp.label}</button>`).join('')}</div>
       <div class="pos-err${p.error ? '' : ' hidden'}" id="posError">${esc(p.error || '')}</div>
-      <button class="pos-submit" id="posSubmitBtn" data-action="pos-submit" type="button">🧾 주문 접수 · ${tot.toLocaleString()}원 (${v14MethodLabel(p.pay)})</button>
+      <button class="pos-submit" id="posSubmitBtn" data-action="pos-submit" type="button">🧾 주문 접수 · ${tot.toLocaleString()}원 (${v16PosPayLabel(p.pay)})</button>
     </div>
     ${v15PosBottomBarHTML(cnt, tot, p)}
   </div>`;
@@ -9243,7 +9350,8 @@ function posSubmit(){
   const subtotal = v14CartSubtotal(p.cart);
   const disc = v14CartDiscount(p.cart, p.orderType);
   const total = Math.max(0, subtotal - disc);
-  const payM = v14PayMethodId(p.pay);
+  const payM = v16PosPayId(p.pay);   // [v16 #77] 기본 'UNPAID'(미결제 · 나중 결제)
+  const paidNow = payM !== 'UNPAID';
   const order = {
     id: makeOrderId(),
     no: state.nextOrderNo,
@@ -9257,20 +9365,22 @@ function posSubmit(){
     note: String(p.note || '').trim(), immediate: false, status: 'new',
     createdAt: now, acceptedAt: null, readyAt: null, pickedAt: null, noshowAt: null,
     pickupMinutes: null, pickupAt: null, pendingMinutes: null, notifySeq: 0, reprints: 0,
-    payment: { method: payM, status: 'PAID', amount: total, pgProvider: null, pgTxId: null, paidAt: now }
+    payment: paidNow
+      ? { method: payM, status: 'PAID', amount: total, pgProvider: null, pgTxId: null, paidAt: now }
+      : { method: 'ONSITE', status: 'UNPAID', amount: total, pgProvider: null, pgTxId: null, paidAt: null }   // [v16 #77] 계산 전에는 결제완료로 찍지 않는다
   };
   state.nextOrderNo = (state.nextOrderNo || 101) + 1;
   state.orders.push(order);
   cloudNoteLocalOrder(order);
   const prevSeq = state.receiptView.seq || 0;
   state.receiptView = { orderId: order.id, kind: 'auto', seq: prevSeq + 1 };
-  p.cart = []; p.note = ''; p.error = ''; p.cartOpen = false;   // [v15 #68]
+  p.cart = []; p.note = ''; p.error = ''; p.cartOpen = false; p.pay = 'UNPAID';   // [v15 #68] · [v16 #77] 다음 주문은 다시 미결제 기본
   const noteEl = document.getElementById('posNoteInput'); if(noteEl) noteEl.value = '';
   const host = document.getElementById('posView'); if(host) host.dataset.sig = '';
   pushState();
   handleNewOrderEffects(order);
   renderAll();
-  toast(`🧾 포스 접수 #${order.no} · ${total.toLocaleString()}원 (${v14MethodLabel(payM)}) · ${dinein ? '홀 · 테이블 ' + order.tableNumber + '번' : '포장'}`);
+  toast(`🧾 메뉴별주문 접수 #${order.no} · ${total.toLocaleString()}원 (${paidNow ? v14MethodLabel(payM) + ' 결제완료' : '⏳ 미결제 · 나중 결제'}) · ${dinein ? '홀 · 테이블 ' + order.tableNumber + '번' : '포장'}`);
   return true;
 }
 
@@ -9748,7 +9858,7 @@ function v15SyncHeader(){
   }
   const badge = document.getElementById('v15AdminBadge');
   if(badge){
-    const n = (stockLowItems().length ? 1 : 0) + (todayResList().length ? 1 : 0) + ((state.quickSales || []).filter(q => q.remaining > 0).length);
+    const n = ((stockWarnOn() && stockLowItems().length) ? 1 : 0) + (todayResList().length ? 1 : 0) + ((state.quickSales || []).filter(q => q.remaining > 0).length);   // [v16 #76] 재고 경고 OFF면 재고 배지 제외
     const s = String(n);
     if(badge.textContent !== s) badge.textContent = s;
     badge.classList.toggle('hidden', n === 0);
@@ -9761,7 +9871,7 @@ function v15TileHTML(o){
   return `<button class="${cls}"${o.id ? ` id="${esc(o.id)}"` : ''} data-v15-tile="${esc(o.key)}"${o.action ? ` data-action="${esc(o.action)}"` : ''}${o.extra || ''} type="button"${toggle ? ` aria-pressed="${o.cls === 'on' ? 'true' : 'false'}"` : ''}>${o.badge ? `<span class="v15-tile-badge">${esc(String(o.badge))}</span>` : ''}<span class="v15-tile-ico">${o.icon}</span><span class="v15-tile-nm">${esc(o.name)}</span><span class="v15-tile-sub">${esc(o.sub || '')}</span></button>`;
 }
 function renderV15AdminModal(){
-  const lowStock = stockLowItems().length;
+  const lowStock = stockWarnOn() ? stockLowItems().length : 0;   // [v16 #76] 재고 경고 OFF면 빨간 배지·경고색 숨김
   const resPending = todayResList().length;
   const quickActive = (state.quickSales || []).filter(q => q.remaining > 0).length;
   const annOn = !!(state.announcement && state.announcement.on && String(state.announcement.text || '').trim());
@@ -10044,7 +10154,7 @@ function renderTableSheetModalV15(){
       <div class="modal-head"><h3>🪑 ${esc(label)}${meta.name ? ` <small class="ts-head-no">테이블 ${t}</small>` : ''}</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
       <div class="modal-body">
         <div class="v15-ts-tags">${meta.group ? '<span class="tm-badge group">단체석</span>' : ''}${meta.reserved ? '<span class="tm-badge reserved">📌 예약석</span>' : ''}${meta.reserved && meta.reservedNote ? `<span class="tm-res-note">${esc(meta.reservedNote)}</span>` : ''}</div>
-        ${g ? `<div class="tt-modal-summary" id="tableSheetSummary">🍽 ${cnt}건 · 합계 <b>${tot.toLocaleString()}원</b> · ${allPaid ? '✅ 결제완료' : `⏳ 미결제 ${unpaidOrders.length}건 ${unpaidAmt.toLocaleString()}원`}</div>
+        ${g ? `<div class="tt-modal-summary v16-ts-sum" id="tableSheetSummary"><span class="v16-ts-cnt">🍽 ${cnt}건</span><span class="v16-ts-total">합계 <b id="tableSheetTotal">${tot.toLocaleString()}원</b></span>${allPaid ? '<span class="v16-ts-paid" id="tableSheetPaidBadge">✅ 결제완료</span>' : `<span class="v16-ts-unpaid" id="tableSheetUnpaidBadge">⏳ 미결제 ${unpaidOrders.length}건 <b>${unpaidAmt.toLocaleString()}원</b></span>`}</div>
           <div class="ts-orders">${rows}</div>
           <div class="ts-actions">
             <button class="ts-btn add" id="tableSheetAddBtn" data-action="ts-add-order" data-table="${t}" type="button">➕ 추가 주문 입력</button>
@@ -10224,6 +10334,88 @@ function v15OwnerCancelConfirm(orderId, reasonArg){
   return true;
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   [v16] #74 메뉴 이름 · #75 금액 강조 · #76 재고 경고 ON/OFF · #77 메뉴별주문 미결제
+         · #78 복귀 시 즉시 재조회 + 오래된 로컬 캐시 정리 · #79 폴링 떨림 제거
+         · #80 주문 전송 실패 처리(order_no 재채번 · pendingSync · [다시 전송])
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── [v16 #76] 재고 경고 ON/OFF ── */
+function stockWarnOn(){ return !!(state.shopMeta && state.shopMeta.stockWarn); }
+function v16StockWarnToggle(){
+  state.shopMeta.stockWarn = !stockWarnOn();
+  pushState();
+  renderModal();
+  toast(state.shopMeta.stockWarn ? '🔔 재고 경고 ON — 기준 이하 품목을 알려 드려요' : '🔕 재고 경고 OFF — 경고 표시를 숨겨요 (재고 차감·품절은 그대로)');
+  return state.shopMeta.stockWarn;
+}
+
+/* ── [v16 #77] 메뉴별주문 결제 선택 — ⏳ 미결제(나중 결제)가 맨 앞 기본 ── */
+const V16_POS_PAY_METHODS = [{ id:'UNPAID', label:'미결제', icon:'⏳' }].concat(V14_PAY_METHODS);
+function v16PosPayId(m){ return (m === 'UNPAID' || m === 'CARD' || m === 'CASH' || m === 'TRANSFER') ? m : 'UNPAID'; }
+function v16PosPayLabel(pay){ return pay === 'UNPAID' ? '⏳ 미결제 · 나중 결제' : v14MethodLabel(pay); }
+
+/* ── [v16 #80] 주문 전송 상태(pendingSync) · 실패 원인 분류 · 다시 전송 ── */
+function v16SyncErrText(err){
+  if(!err) return '알 수 없는 오류';
+  const code = String(err.code || '');
+  if(err.status === 409 || code === '23505') return '같은 주문번호 충돌';
+  if(err.status === 400 || err.status === 422) return '주문 형식 오류 (HTTP ' + err.status + ')';
+  if(err.status >= 500) return '서버 오류 (HTTP ' + err.status + ')';
+  if(!err.status) return '네트워크 연결 오류';
+  return 'HTTP ' + err.status;
+}
+function v16IsDupOrderNo(err){
+  if(!err) return false;
+  if(err.status !== 409 && err.code !== '23505') return false;
+  const body = err.body ? JSON.stringify(err.body) : '';
+  return /order_no/i.test(body + ' ' + String(err.message || ''));
+}
+function v16PersistLocal(){ try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){} }
+function v16OrderPushFailed(o, err){
+  const txt = v16SyncErrText(err);
+  const first = o.pendingSync !== true || o.syncError !== txt;
+  o.pendingSync = true;
+  o.syncError = txt;
+  o.syncTries = (Number(o.syncTries) || 0) + 1;
+  cloud.lastErr = 'order#' + o.no + ': ' + (err && err.message ? err.message : 'error');
+  v16PersistLocal();
+  if(first){
+    try{ renderAll(); renderModalIfNeeded(); }catch(e){}
+    if(ownerScreenVisible()) toast(`⚠️ #${o.no} 주문을 서버로 보내지 못했어요 (${txt}) — 자동으로 다시 시도합니다`);
+    else toast(`⚠️ #${o.no} 주문이 매장 화면에 아직 도착하지 않았어요 — 자동으로 다시 보내고 있어요`);
+  }
+}
+function v16OrderPushOk(o){
+  const was = (o.pendingSync === true || !!o.syncError);
+  o.pendingSync = false; o.syncError = ''; o.syncTries = 0;
+  if(was){
+    v16PersistLocal();
+    try{ renderAll(); renderModalIfNeeded(); }catch(e){}
+    toast(`✅ #${o.no} 주문이 매장으로 전송됐어요`);
+  }
+}
+function v16RetryOrder(orderId){
+  const o = findOrder(orderId);
+  if(!o) return false;
+  o.pendingSync = true; o.syncError = '';
+  cloud.localNew.add(String(o.id));
+  v16PersistLocal();
+  renderAll(); renderModalIfNeeded();
+  toast(`📤 #${o.no} 주문을 다시 전송해요…`);
+  if(cloud.started) cloudEnqueue(async () => { await cloudPushNow(); });
+  return true;
+}
+
+/* ── [v16 #78] 포그라운드 복귀 시 즉시 재조회 (2.5초 폴링을 기다리지 않음) ── */
+function v16WakePoll(){
+  if(!cloud.started) return;
+  const now = Date.now();
+  if(now - (cloud.v16WakeAt || 0) < 800) return;   // visibilitychange + focus + pageshow 중복 방지
+  cloud.v16WakeAt = now;
+  cloudEnqueue(cloudPollOnce);
+}
 /* ── 클릭 위임 ── */
 function handleClick(e){
   const modeBtn = e.target.closest('.mode-tab');
@@ -10535,7 +10727,7 @@ function handleClick(e){
     case 'pos-dec': if(v14CartAdjust(ui.pos.cart, el.dataset.key, -1)) renderPosView(); break;
     case 'pos-del': if(v14CartRemove(ui.pos.cart, el.dataset.key)) renderPosView(); break;
     case 'pos-clear': ui.pos.cart = []; ui.pos.error = ''; renderPosView(); toast('포스 주문 내역을 비웠어요.'); break;
-    case 'pos-pay': ui.pos.pay = v14PayMethodId(el.dataset.method); renderPosView(); break;
+    case 'pos-pay': ui.pos.pay = v16PosPayId(el.dataset.method); renderPosView(); break;   // [v16 #77] 'UNPAID' 허용
     case 'pos-submit': posSubmit(); break;
     case 'v14-opt-open': openV14OptionModal(el.dataset.ctx, el.dataset.menuId); break;
     case 'v14-opt-toggle': v14OptionToggle(el.dataset.group, el.dataset.opt, el.dataset.type); break;
@@ -10582,6 +10774,9 @@ function handleClick(e){
     case 'owner-cancel-open': v15OwnerCancelOpen(orderId); break;
     case 'v15-cancel-reason': if(ui.modal && ui.modal.type === 'v15Cancel'){ ui.modal.reason = el.dataset.reason || ''; ui.modal.error = ''; renderModal(); } break;
     case 'v15-cancel-confirm': v15OwnerCancelConfirm(orderId); break;
+    /* ── [v16] #76 재고 경고 ON/OFF · #80 다시 전송 ── */
+    case 'v16-stock-warn-toggle': v16StockWarnToggle(); break;
+    case 'v16-retry-order': v16RetryOrder(orderId); break;
   }
 }
 
@@ -11606,7 +11801,21 @@ window.__chickenTest = {
   v15PrinterToggle: () => v15PrinterToggle(),
   v15OwnerCancel: (id, reason) => v15OwnerCancelConfirm(id, reason || '기타'),
   v15ShopMetaPayload: () => shopMetaPayloadLocal(),
-  v15TableIsReserved: (no) => v15TableIsReserved(no)
+  v15TableIsReserved: (no) => v15TableIsReserved(no),
+  /* [v16] 검증용 훅 (#74~#80) */
+  v16: () => ({
+    stockWarnOn: stockWarnOn(),
+    posPay: ui.pos.pay,
+    pending: state.orders.filter(o => o.pendingSync).map(o => ({ id: o.id, no: o.no, syncError: o.syncError || '', syncTries: o.syncTries || 0 })),
+    nextOrderNo: state.nextOrderNo,
+    maxOrderNo: cloud.maxOrderNo,
+    lastErr: cloud.lastErr,
+    cloudStatus: cloud.status,
+    shopMetaRemoteSig: cloud.shopMetaRemoteSig,
+    shopMetaSig: cloud.shopMetaSig
+  }),
+  v16RetryOrder: (id) => v16RetryOrder(id),
+  v16WakePoll: () => { cloud.v16WakeAt = 0; v16WakePoll(); return true; }
 };
 
 init();
