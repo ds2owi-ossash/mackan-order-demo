@@ -1696,10 +1696,42 @@
   .cnb-txt{flex:1 1 auto; min-width:0;}
   .cnb-ack-btn{flex:0 0 auto; border:0; border-radius:7px; background:#fee2e2; color:#991b1b; border:1.5px solid #f87171; font-size:11.5px; font-weight:900; padding:6px 9px; min-height:32px; white-space:nowrap;}
 
-  /* #92 관리 메뉴 하단 버전 · #94 고객&재고관리 타일 */
-  .v18-custstock-btn{width:100%; display:flex; align-items:center; gap:10px; justify-content:center; flex-wrap:wrap; background:linear-gradient(135deg,#1d4ed8,#1e40af); color:#fff; border:2px solid #1e3a8a; border-radius:14px; padding:14px 12px; font-size:19px; font-weight:900; box-shadow:0 3px 10px rgba(29,78,216,.25);}
-  .v18-custstock-btn small{font-size:12px; font-weight:800; color:#dbeafe;}
+  /* #92 관리 메뉴 하단 버전 · [v19 #109] ⚙️ 관리 메뉴 3×3(9개) 통합 — 상단 파란 배너 제거 · 버튼 크기 약 10% 축소 · 한 화면 스크롤 0 */
   .v15-adm-ver{text-align:center; font-size:11.5px; font-weight:800; color:#94a3b8; padding:2px 0 4px; letter-spacing:.02em;}
+  .modal-card.v19-admin-modal{max-width:1080px;}
+  .v19-adm-body{padding:10px 14px 8px; gap:7px; max-height:calc(100vh - 78px); overflow:auto;}
+  .v19-adm-sec-title{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:900; color:#334155; margin-bottom:4px;}
+  .v19-adm-sec-title small{font-size:11px; font-weight:800; color:#94a3b8;}
+  .v19-adm-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px;}
+  .v19-tile{position:relative; min-height:clamp(84px, 16.5vh, 132px); padding:12px 8px 7px; border-radius:12px; border:2px solid #e2e8f0; background:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; text-align:center; box-shadow:0 2px 6px rgba(15,23,42,.04); min-width:0;}
+  .v19-tile .v15-tile-ico{font-size:24px;}
+  .v19-tile .v15-tile-nm{font-size:15.5px; line-height:1.15;}
+  .v19-tile .v15-tile-sub{font-size:11px; line-height:1.25; font-weight:800; color:#64748b; word-break:keep-all;}
+  .v19-tile.blue{border-color:#3b82f6; background:#eff6ff;}
+  .v19-tile.blue .v15-tile-nm{color:#1d4ed8;}
+  .v19-tile.orange{border-color:#f59e0b; background:#fffbeb;}
+  .v19-tile.orange .v15-tile-nm{color:#b45309;}
+  .v19-tile.gold{border-color:#eab308; background:#fef9c3;}
+  .v19-tile.gold .v15-tile-nm{color:#854d0e;}
+  .v19-tile.on{background:#dcfce7; border-color:#22c55e;}
+  .v19-tile.on .v15-tile-nm{color:#166534;}
+  .v19-tile.on .v15-tile-sub{color:#15803d;}
+  .v19-tile.off{background:#f1f5f9; border-color:#cbd5e1;}
+  .v19-tile.off .v15-tile-nm{color:#475569;}
+  .v19-tile-pill{position:absolute; top:5px; right:6px; font-size:10px; font-weight:900; padding:2px 6px; border-radius:999px; color:#fff; background:#3b82f6; white-space:nowrap;}
+  .v19-tile-pill.orange{background:#f59e0b;}
+  .v19-tile-pill.gold{background:#d97706;}
+  .v19-tile-badges{position:absolute; top:5px; left:6px; display:flex; flex-wrap:wrap; gap:3px; max-width:60%; justify-content:flex-start;}
+  .v19-tile-badge{font-size:10px; font-weight:900; padding:2px 6px; border-radius:999px; background:#dc2626; color:#fff; white-space:nowrap;}
+  .v19-tile-badge.orange{background:#ea580c;}
+  .v19-tile-badge.amber{background:#d97706;}
+  .v19-hub-tabs{display:flex; gap:6px; margin:0 0 10px; flex-wrap:wrap;}
+  .v19-hub-tab{flex:1 1 0; min-height:44px; border-radius:11px; border:2px solid #cbd5e1; background:#fff; font-size:14px; font-weight:900; color:#475569; padding:6px 10px; white-space:nowrap;}
+  .v19-hub-tab.on{background:#1e293b; border-color:#1e293b; color:#fff;}
+  .v19-hub-tab.kiosk{border-color:#fb923c; color:#9a3412; background:#fff7ed;}
+  .v19-hub-tab.kiosk.on{background:#ea580c; border-color:#ea580c; color:#fff;}
+  @media(max-width:760px){ .v19-adm-grid{grid-template-columns:repeat(2, minmax(0,1fr));} }
+  @media(max-width:420px){ .v19-adm-grid{grid-template-columns:minmax(0,1fr);} }
 
   /* #93 단체 예약 취소·숨김 */
   .res-card.cancelled{border-color:#fca5a5; border-left-color:#dc2626; background:#fef2f2;}
@@ -5690,6 +5722,7 @@ function renderModal(){
   else if(t === 'v18ReserveStatus') renderV18ReserveStatusModal();
   else if(t === 'v18PosMatch') renderV18PosMatchModal();
   else { ui.modal = null; closeModalRoot(); return; }
+  v19HubDecorate(t);   // [v19 #109] ⚙️ 관리 메뉴에서 연 통합 모달 상단 탭 1탭 전환
   if(mdRoot.dataset.v17ModalType !== t) mdRoot.dataset.v17ModalType = t;
   if(__v17Scroll.length) mmScrollRestore(__v17Scroll);   // [v17 #83] 재렌더 후 스크롤 복원
   // 화면에 실제로 보이는 모달 HTML 해시 — 같은 모달이 유지되면 값 불변 (검증·디버그용)
@@ -11310,6 +11343,70 @@ function v18OpenCustStock(){
   ui.modal = { type:'v18CustStock', tab:'cust', period:'today', anchor: Date.now(), last4:'' };
   renderModal();
 }
+/* ── [v19 #109] ⚙️ 관리 메뉴 3×3(9개) 통합 타일 · 하위 모달 통합 탭 헬퍼 ── */
+function v19AdminTileHTML(o){
+  const cls = ('v19-tile ' + (o.cls || '')).trim();
+  const toggle = (o.cls === 'on' || o.cls === 'off');
+  const badges = (o.badges || []).map(b => `<span class="v19-tile-badge${b.cls ? ' ' + b.cls : ''}">${esc(b.txt)}</span>`).join('');
+  const sub = esc(o.sub || '').split(' / ').join('<br>');
+  return `<button class="${cls}"${o.id ? ` id="${esc(o.id)}"` : ''} data-v19-tile="${esc(o.key)}" data-v15-tile="${esc(o.key)}"${o.action ? ` data-action="${esc(o.action)}"` : ''}${o.extra || ''} type="button"${toggle ? ` aria-pressed="${o.cls === 'on' ? 'true' : 'false'}"` : ''}>${o.pill ? `<span class="v19-tile-pill${o.pillCls ? ' ' + o.pillCls : ''}">${esc(o.pill)}</span>` : ''}${badges ? `<span class="v19-tile-badges">${badges}</span>` : ''}<span class="v15-tile-ico">${o.icon}</span><span class="v15-tile-nm">${esc(o.name)}</span><span class="v15-tile-sub">${sub}</span></button>`;
+}
+function v19HubTabsInfo(t){
+  const lowStock = stockWarnOn() ? stockLowItems().length : 0;
+  const resPending = todayResList().length;
+  const quickActive = (state.quickSales || []).filter(q => q.remaining > 0).length;
+  const annOn = !!(state.announcement && state.announcement.on && String(state.announcement.text || '').trim());
+  if(t === 'quick' || t === 'reservations') return { cur: t, tabs: [
+    { key:'quick', id:'v19HubTabQuick', label:'⚡ 즉시 수령' + (quickActive ? ` (${quickActive}건)` : '') },
+    { key:'reservations', id:'v19HubTabReserve', label:'📅 단체 예약' + (resPending ? ` (오늘 ${resPending}건)` : '') }
+  ] };
+  if(t === 'todaySetup' || t === 'menuManage') return { cur: t, tabs: [
+    { key:'todaySetup', id:'v19HubTabSetup', label:'📋 오늘 세팅' },
+    { key:'menuManage', id:'v19HubTabMenu', label:'🍽 메뉴 관리' + (lowStock ? ` (부족 ${lowStock}개)` : '') }
+  ] };
+  if(t === 'shop') return { cur: t, tabs: [
+    { key:'shop', id:'v19HubTabShop', label:'🛠 영업 설정' },
+    { key:'kiosk', id:'v19HubTabKiosk', label:'🖥️ 키오스크 모드 전환', cls:'kiosk' }
+  ] };
+  if(t === 'noticeHoliday' || t === 'qr') return { cur: t, tabs: [
+    { key:'noticeHoliday', id:'v19HubTabNotice', label:'📢 안내 · 휴무' + (annOn ? ' · 공지 ON' : '') },
+    { key:'qr', id:'v19HubTabQr', label:'📱 QR 관리' }
+  ] };
+  return null;
+}
+function v19HubDecorate(t){
+  if(!ui.v17AdminReturn) return;   // ⚙️ 관리 메뉴에서 연 하위 화면에만 통합 탭 표시
+  const info = v19HubTabsInfo(t);
+  if(!info) return;
+  const card = mdRoot.querySelector('.modal-card');
+  const body = card ? card.querySelector('.modal-body') : null;
+  if(!body || body.querySelector('.v19-hub-tabs')) return;
+  const bar = document.createElement('div');
+  bar.className = 'v19-hub-tabs';
+  bar.setAttribute('role', 'tablist');
+  bar.setAttribute('aria-label', '통합 메뉴 탭');
+  bar.innerHTML = info.tabs.map(x => `<button class="v19-hub-tab${x.key === info.cur ? ' on' : ''}${x.cls ? ' ' + x.cls : ''}" id="${x.id}" data-action="v19-hub-tab" data-tab="${x.key}" type="button" role="tab" aria-selected="${x.key === info.cur ? 'true' : 'false'}">${esc(x.label)}</button>`).join('');
+  body.insertBefore(bar, body.firstChild);
+}
+function v19HubTab(tab){
+  const cur = ui.modal;
+  if(cur && cur.type === 'shop' && shopModalRequestClose()) return false;   // 미저장 변경 → 저장/버리기 확인 바
+  if(cur && cur.type === tab) return true;
+  if(tab === 'kiosk'){
+    ui.v17AdminReturn = false;   // 키오스크 모드 전환(모달 닫힘) — 관리 메뉴로 되돌리지 않음
+    kioskReset();
+    setMode('kiosk');
+    return true;
+  }
+  if(tab === 'quick'){ openQuickModal(); return true; }
+  if(tab === 'reservations'){ ui.modal = { type:'reservations' }; renderModal(); return true; }
+  if(tab === 'todaySetup'){ ui.modal = { type:'todaySetup', error:'' }; renderModal(); return true; }
+  if(tab === 'menuManage'){ openMenuManage(); return true; }
+  if(tab === 'shop'){ openShopConfig(); return true; }
+  if(tab === 'noticeHoliday'){ openNoticeHolidayModal(); return true; }
+  if(tab === 'qr'){ openQrModal(); return true; }
+  return false;
+}
 function renderV15AdminModal(){
   const lowStock = stockWarnOn() ? stockLowItems().length : 0;   // [v16 #76] 재고 경고 OFF면 빨간 배지·경고색 숨김
   const resPending = todayResList().length;
@@ -11318,33 +11415,28 @@ function renderV15AdminModal(){
   const soundOn = !!state.soundOn;
   const printerOn = v15PrinterConnected();
   const wk = wakeLockState();
-  const g1 = [
-    { key:'stock', id:'v15TileStock', icon:'📦', name:'재고 관리', sub: lowStock ? `남은 수량 조정 · 부족 ${lowStock}개` : '남은 수량 조정', action:'open-stock', cls: lowStock ? 'warn' : '', badge: lowStock || 0 },
-    { key:'quick', id:'v15TileQuick', icon:'⚡', name:'즉시 수령', sub: quickActive ? `현장 바로 접수 · ${quickActive}건` : '현장 바로 접수', action:'open-quick', cls: quickActive ? 'warn' : '', badge: quickActive || 0 },
-    { key:'menumanage', id:'v15TileMenuManage', icon:'🍽️', name:'메뉴 품절', sub:'품절·비노출 설정', action:'open-menumanage', cls:'' },
-    { key:'reserve', id:'v15TileReserve', icon:'📅', name:'단체 예약', sub: resPending ? `예약 주문 확인 · 오늘 ${resPending}건` : '예약 주문 확인', action:'open-reservations', cls: resPending ? 'warn' : '', badge: resPending || 0 },
-    { key:'announce', id:'v15TileAnnounce', icon:'📢', name:'안내 / 휴무', sub: annOn ? '고객 공지 배너 · ON' : '고객 공지 배너', action:'open-announce', cls: annOn ? 'warn' : '' },
-    { key:'setuptoday', id:'v15TileSetup', icon:'📋', name:'오늘 세팅', sub:'오픈 전 점검', action:'open-today-setup', cls:'' }
+  const g1 = [   // [v19 #109] 1. 영업 · 주문 관리 (3개 · 한 줄) — 고객 우선 / 즉시 우선 / 세팅 우선
+    { key:'custstock', id:'v19TileCustStock', icon:'👥', name:'고객&재고관리', sub:'주문·취소 이력 검색 / 재고 수량 조정', action:'open-custstock', cls:'blue', pill:'고객 우선', badges: lowStock ? [{txt:`부족 ${lowStock}개`, cls:''}] : [] },
+    { key:'quickres', id:'v19TileQuickRes', icon:'⚡', name:'즉시수령&단체예약', sub:'현장 즉시 판매 / 대량 포장 · 매장 예약', action:'open-quick', cls:'orange', pill:'즉시 우선', pillCls:'orange', badges: [].concat(quickActive ? [{txt:`즉시 ${quickActive}건`, cls:'orange'}] : [], resPending ? [{txt:`오늘 ${resPending}건`, cls:'amber'}] : []) },
+    { key:'setupmenu', id:'v19TileSetupMenu', icon:'📋', name:'오늘세팅&메뉴관리', sub:'오픈 전 영업 · 휴무 · 예약 점검 / 품절 · 가격 · 옵션 · 스티커', action:'open-today-setup', cls:'', pill:'세팅 우선' }
   ];
-  const g2 = [
-    { key:'owner', id:'v15TileOwner', icon:'🔐', name:'대표자', sub:'매출 · 설정 잠금', action:'open-owner', cls:'owner' },
-    { key:'shopconfig', id:'v15TileShopConfig', icon:'🛠️', name:'영업 설정', sub:'시간 · GPS · 테이블', action:'open-shopconfig', cls:'' },
-    { key:'qr', id:'v15TileQr', icon:'📱', name:'QR 관리', sub:'QR 보기 · 인쇄', action:'open-qr', cls:'' },
-    { key:'kiosk', id:'v15TileKiosk', icon:'🖥️', name:'키오스크', sub:'손님 셀프 모드', action:'v14-mode', cls:'', extra:' data-mode="kiosk"' }
+  const g2 = [   // 2. 매장 · 기기 설정 (3개 · 한 줄)
+    { key:'owner', id:'v19TileOwner', icon:'🔐', name:'대표자', sub:'매출 통계 · 결제수단 · CSV / 매장 전화 · PIN 관리', action:'open-owner', cls:'gold', pill:'PIN 잠금', pillCls:'gold' },
+    { key:'shopkiosk', id:'v19TileShopKiosk', icon:'🛠️', name:'영업설정&키오스크', sub:'영업시간 · GPS · 테이블 / 셀프 키오스크 모드 전환', action:'open-shopconfig', cls:'', pill:'설정 우선' },
+    { key:'annqr', id:'v19TileAnnQr', icon:'📢', name:'안내휴무&QR관리', sub:'공지 배너 · 정기/임시 휴무 / 대량기준 · QR 보기·인쇄', action:'open-announce', cls:'', pill:'안내 우선', badges: annOn ? [{txt:'공지 ON', cls:'amber'}] : [] }
   ];
-  const g3 = [
-    { key:'sound', id:'v15TileSound', icon:'🔔', name:'소리 알림', sub: soundOn ? '● ON (켜짐)' : '○ OFF (꺼짐)', action:'sound-toggle', cls: soundOn ? 'on' : 'off' },
-    { key:'printer', id:'v15TilePrinter', icon:'🖨️', name:'영수증 프린터', sub: printerOn ? '● 연결됨' : '○ 해제됨', action:'v15-printer-toggle', cls: printerOn ? 'on' : 'off' },
-    { key:'wake', id:'v15TileWake', icon:'☀️', name:'화면 유지', sub: !wk.supported ? '○ 이 기기 미지원' : (wk.enabled ? '● ON (안 꺼짐)' : '○ OFF (꺼짐)'), action:'wake-lock-toggle', cls: (wk.supported && wk.enabled) ? 'on' : 'off' }
+  const g3 = [   // 3. 기기 상태 (1탭 ON / OFF, 3개 · 한 줄)
+    { key:'sound', id:'v19TileSound', icon:'🔔', name:'소리 알림', sub: soundOn ? '● ON (켜짐)' : '○ OFF (꺼짐)', action:'sound-toggle', cls: soundOn ? 'on' : 'off' },
+    { key:'printer', id:'v19TilePrinter', icon:'🖨️', name:'영수증 프린터', sub: printerOn ? '● 연결됨' : '○ 해제됨 (탭해서 연결)', action:'v15-printer-toggle', cls: printerOn ? 'on' : 'off' },
+    { key:'wake', id:'v19TileWake', icon:'☀️', name:'화면 유지', sub: !wk.supported ? '○ 이 기기 미지원' : (wk.enabled ? '● ON (안 꺼짐)' : '○ OFF (꺼짐)'), action:'wake-lock-toggle', cls: (wk.supported && wk.enabled) ? 'on' : 'off' }
   ];
   mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
-    <div class="modal-card v15-admin-modal" id="v15AdminModal" role="dialog" aria-modal="true" aria-label="관리 메뉴">
+    <div class="modal-card v15-admin-modal v19-admin-modal" id="v15AdminModal" role="dialog" aria-modal="true" aria-label="관리 메뉴">
       <div class="modal-head"><h3>⚙️ 관리 메뉴</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
-      <div class="modal-body v15-adm-body">
-        <button class="v18-custstock-btn" id="v18TileCustStock" data-action="open-custstock" type="button">👥 고객&amp;재고관리 <small>고객 주문·취소 이력 · 재고 관리 (PIN 없이 바로)</small></button>
-        <div><div class="v15-adm-sec-title">1. 영업 · 주문 관리</div><div class="v15-adm-grid3" id="v15AdminGroup1">${g1.map(v15TileHTML).join('')}</div></div>
-        <div><div class="v15-adm-sec-title">2. 매장 · 기기 설정</div><div class="v15-adm-grid4" id="v15AdminGroup2">${g2.map(v15TileHTML).join('')}</div></div>
-        <div><div class="v15-adm-sec-title">3. 기기 상태 (1탭 ON / OFF)</div><div class="v15-adm-grid3" id="v15AdminGroup3">${g3.map(v15TileHTML).join('')}</div></div>
+      <div class="modal-body v15-adm-body v19-adm-body">
+        <div><div class="v15-adm-sec-title v19-adm-sec-title">1. 영업 · 주문 관리 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup1">${g1.map(v19AdminTileHTML).join('')}</div></div>
+        <div><div class="v15-adm-sec-title v19-adm-sec-title">2. 매장 · 기기 설정 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup2">${g2.map(v19AdminTileHTML).join('')}</div></div>
+        <div><div class="v15-adm-sec-title v19-adm-sec-title">3. 기기 상태 (1탭 ON / OFF) <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup3">${g3.map(v19AdminTileHTML).join('')}</div></div>
         <div class="v15-adm-ver" id="v18AdminVersion">v19</div>
       </div>
     </div>
@@ -11942,6 +12034,7 @@ function handleClick(e){
     case 'v18-res-del-cancel': ui.modal = { type:'reservations' }; renderModal(); break;
     case 'v18-confirm-ok': v18ConfirmOk(); break;
     case 'open-custstock': v18OpenCustStock(); break;
+    case 'v19-hub-tab': v19HubTab(el.dataset.tab); break;   // [v19 #109] 통합 모달 탭 1탭 전환
     case 'v18-cs-tab': if(ui.modal && ui.modal.type === 'v18CustStock'){ ui.modal.tab = (el.dataset.tab === 'stock') ? 'stock' : 'cust'; renderModal(); } break;
     case 'v18-cs-period': if(ui.modal && ui.modal.type === 'v18CustStock'){ const pp = el.dataset.period; ui.modal.period = ['today','day','week','month'].includes(pp) ? pp : 'today'; ui.modal.anchor = Date.now(); renderModal(); } break;
     case 'v18-cs-nav': v18CustNav(Number(el.dataset.dir) || 0); break;
@@ -13441,7 +13534,22 @@ window.__chickenTest = {
   v18PosMatchPick: (i) => v18PosMatchPick(Number(i)),
   v18PosCopyRecent: (id) => v18PosCopyRecent(id),
   v18NoCookComplete: (id) => v18NoCookComplete(id),
-  v18OpenReserveStatus: () => { ui.modal = { type:'v18ReserveStatus' }; renderModal(); return ui.modal ? ui.modal.type : null; }
+  v18OpenReserveStatus: () => { ui.modal = { type:'v18ReserveStatus' }; renderModal(); return ui.modal ? ui.modal.type : null; },
+  /* [v19] 검증용 훅 (#108 · #109) */
+  v19: () => ({
+    adminReturn: !!ui.v17AdminReturn,
+    modal: ui.modal ? ui.modal.type : null,
+    ver: (function(){ const el = document.getElementById('v18AdminVersion'); return el ? el.textContent : ''; })(),
+    tiles: Array.from(document.querySelectorAll('#v15AdminModal .v19-tile')).map(b => ({ key: b.dataset.v19Tile, id: b.id, name: ((b.querySelector('.v15-tile-nm') || {}).textContent || '').trim(), pill: ((b.querySelector('.v19-tile-pill') || {}).textContent || '').trim(), sub: ((b.querySelector('.v15-tile-sub') || {}).textContent || '').trim(), badges: Array.from(b.querySelectorAll('.v19-tile-badge')).map(x => x.textContent) })),
+    groups: [1,2,3].map(g => document.querySelectorAll('#v15AdminGroup' + g + ' .v19-tile').length),
+    hubTabs: Array.from(document.querySelectorAll('#modalRoot .v19-hub-tabs .v19-hub-tab')).map(b => ({ tab: b.dataset.tab, label: b.textContent, on: b.classList.contains('on') })),
+    custTabs: Array.from(document.querySelectorAll('#v18CustStockModal .v18-cs-tab')).map(b => ({ tab: b.dataset.tab, on: b.classList.contains('on') })),
+    noteOpen: ui.pos ? !!ui.pos.noteOpen : false,
+    hasLast4Input: !!document.getElementById('posLast4Input'),
+    numPadKeys: document.querySelectorAll('.v18-pos-key').length
+  }),
+  v19HubTab: (t) => v19HubTab(String(t || '')),
+  v19AdminRect: () => { const m = document.getElementById('v15AdminModal'); if(!m) return null; const body = m.querySelector('.v19-adm-body'); const ver = document.getElementById('v18AdminVersion'); const r = m.getBoundingClientRect(); const vr = ver ? ver.getBoundingClientRect() : null; return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: window.innerHeight, vw: window.innerWidth, bodyScroll: body ? body.scrollHeight : 0, bodyClient: body ? body.clientHeight : 0, verBottom: vr ? Math.round(vr.bottom) : null, docScroll: document.documentElement.scrollHeight, docClient: document.documentElement.clientHeight }; }
 };
 
 init();
