@@ -1242,7 +1242,7 @@
   /* ── [v14 #59] 카운터 포스 주문 입력 ── */
   .pos-wrap{display:flex; gap:12px; align-items:flex-start;}
   .pos-left{flex:1 1 auto; min-width:0;}
-  .pos-right{flex:0 0 380px; max-width:100%; min-width:0; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px;}
+  .pos-right{flex:0 0 380px; max-width:100%; min-width:0; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:8px; position:sticky; top:10px; max-height:calc(100vh - 20px);}   /* [v19 #108] 슬림화 + 합계·[주문 접수] 하단 고정 */
   .pos-type-row{display:flex; gap:8px; margin-bottom:8px;}
   .pos-type-btn{flex:1 1 0; min-height:52px; border:2px solid #cbd5e1; border-radius:12px; background:#fff; font-size:16px; font-weight:900; color:#334155; min-width:0;}
   .pos-type-btn.on.takeout{background:#fff7ed; border-color:#e85d04; color:#c2410c;}
@@ -1261,9 +1261,10 @@
   .pos-menu-btn.soldout{background:#f1f5f9; opacity:.6; cursor:not-allowed;}
   .pos-menu-btn.soldout .pos-m-price{color:#b91c1c;}
   .pos-opt-btn{flex:0 0 44px; border:1.5px solid #fdba74; border-radius:12px; background:#fff7ed; font-size:18px; font-weight:900; color:#9a3412;}
-  .pos-cart-head{display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:900; color:#0f172a;}
+  .pos-cart-head{display:flex; justify-content:space-between; align-items:center; font-size:14px; font-weight:900; color:#0f172a; flex:0 0 auto;}
   .pos-clear{border:0; background:#fee2e2; color:#b91c1c; font-size:12px; font-weight:900; border-radius:8px; padding:7px 10px; min-height:34px;}
-  .pos-cart-list{display:flex; flex-direction:column; gap:6px; max-height:260px; overflow:auto;}
+  .pos-body{display:flex; flex-direction:column; gap:8px; flex:1 1 auto; min-height:0; overflow-y:auto; padding-right:2px;}
+  .pos-cart-list{display:flex; flex-direction:column; gap:6px; flex:0 0 auto;}
   .pos-empty{color:#94a3b8; font-weight:800; font-size:13px; text-align:center; padding:18px 0;}
   .pos-line{border:1px solid var(--line); border-radius:10px; padding:7px 9px; background:#f8fafc;}
   .pos-line-top{display:flex; justify-content:space-between; gap:8px; font-size:13.5px; font-weight:900; color:#0f172a; overflow-wrap:anywhere;}
@@ -1272,6 +1273,7 @@
   .pos-q-btn{width:38px; height:38px; border-radius:9px; border:1.5px solid #cbd5e1; background:#fff; font-size:20px; font-weight:900; flex:0 0 auto;}
   .pos-q-num{min-width:24px; text-align:center; font-size:15px; font-weight:900;}
   .pos-q-del{margin-left:auto; border:0; border-radius:8px; background:#fee2e2; color:#b91c1c; font-size:12px; font-weight:900; padding:8px 10px; min-height:36px;}
+  .pos-foot{flex:0 0 auto; display:flex; flex-direction:column; gap:8px; border-top:1.5px solid var(--line); padding-top:8px; background:#fff;}
   .pos-sum{border-top:1.5px dashed var(--line); padding-top:6px; display:flex; flex-direction:column; gap:2px;}
   .pos-sum-row{display:flex; justify-content:space-between; font-size:12.5px; font-weight:800; color:#475569;}
   .pos-sum-row.disc span:last-child{color:#b91c1c;}
@@ -1285,7 +1287,7 @@
   .pos-err{color:#b91c1c; font-size:12px; font-weight:900;}
   .pos-err.hidden{display:none;}
   .pos-submit{width:100%; min-height:56px; border:0; border-radius:12px; background:#e85d04; color:#fff; font-size:16px; font-weight:900;}
-  @media(max-width:900px){ .pos-wrap{flex-direction:column;} .pos-right{flex:1 1 auto; width:100%;} }
+  @media(max-width:900px){ .pos-wrap{flex-direction:column;} .pos-right{flex:1 1 auto; width:100%; position:static; top:auto; max-height:none;} }
   .v14-pay-stat{font-weight:900; color:#0f172a;}
 
   /* ── [v14 #61] 테이블 배치판 ── */
@@ -1804,16 +1806,18 @@
   .pill-btn.v18-res-toggle{background:#7e22ce;}
   .pill-btn.v18-res-toggle.off{background:#b91c1c;}
 
-  /* #104 포스 뒷 4자리 숫자패드 · 자동매칭 팝업 */
-  .v18-pos-l4{border:1.5px solid #cbd5e1; border-radius:11px; padding:8px; background:#f8fafc;}
-  .v18-pos-l4-head{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12px; font-weight:900; color:#334155; margin-bottom:5px;}
-  .v18-pos-l4-display{font-size:20px; font-weight:900; letter-spacing:.12em; color:#0f172a; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:2px 10px; min-width:96px; text-align:center;}
-  .v18-pos-l4-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px;}
-  .v18-pos-key{min-height:42px; border-radius:9px; border:1.5px solid #cbd5e1; background:#fff; font-size:17px; font-weight:900; color:#0f172a;}
-  .v18-pos-key.del{background:#fef3c7; border-color:#fcd34d; font-size:13px;}
-  .v18-pos-key.clr{background:#fee2e2; border-color:#fca5a5; font-size:13px;}
+  /* [v19 #108] 포스 뒷 4자리 1줄 입력칸 (큰 숫자패드 제거) · '+ 메모' 접기/펼치기 · 하단 고정 */
+  .v18-pos-l4{border:1.5px solid #cbd5e1; border-radius:11px; padding:7px 8px; background:#f8fafc;}
+  .v18-pos-l4-row{display:flex; align-items:center; gap:8px;}
+  .v18-pos-l4-lbl{font-size:12px; font-weight:900; color:#334155; white-space:nowrap;}
+  .v18-pos-l4-input{flex:1 1 auto; min-width:0; width:100%; font-size:18px; font-weight:900; letter-spacing:.12em; text-align:center; color:#0f172a; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:6px 10px;}
   .v18-pos-l4-note{font-size:10.5px; font-weight:700; color:#64748b; margin-top:4px; line-height:1.3;}
-  .v18-pos-chip{display:inline-block; background:#dcfce7; color:#166534; border-radius:6px; padding:2px 7px; font-size:11px; font-weight:900;}
+  .v18-pos-chip{display:inline-block; background:#dcfce7; color:#166534; border-radius:6px; padding:2px 7px; font-size:11px; font-weight:900; white-space:nowrap;}
+  .pos-memo-box{display:flex; flex-direction:column; gap:6px;}
+  .pos-memo-toggle{width:100%; min-height:40px; border:1.5px dashed #cbd5e1; border-radius:9px; background:#f8fafc; color:#334155; font-size:13.5px; font-weight:900; padding:8px 10px; text-align:left;}
+  .pos-memo-toggle.open{border-style:solid; background:#fff7ed; border-color:#fdba74; color:#9a3412;}
+  .pos-memo-preview{font-weight:800; color:#64748b; font-size:12px;}
+  @media(max-width:900px){ #posView .pos-right.v15-open{overflow:hidden;} }
   .v18-pm-modal{max-width:520px;}
   .v18-pm-list{display:flex; flex-direction:column; gap:7px;}
   .v18-pm-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; background:#fff;}
@@ -3402,7 +3406,7 @@ const ui = {
   phoneWarnBypass: new Set(),  // #44 경고를 확인하고 진행하기로 한 주문
   // [v14]
   tabletView: 'board',         // #59/#61 사장님 태블릿 하위 화면: board | pos | tables
-  pos: { orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', pay:'UNPAID', error:'', last4:'', custLabel:'' },   // #59 포스 입력 · [v16 #77] 기본 '미결제(나중 결제)' · [v18 #104] 뒷 4자리/단골 표시
+  pos: { orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', noteOpen:false, pay:'UNPAID', error:'', last4:'', custLabel:'' },   // #59 포스 입력 · [v16 #77] 기본 '미결제(나중 결제)' · [v18 #104] 뒷 4자리/단골 표시 · [v19 #108] 메모 접기/펼치기
   kiosk: { step:'start', orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', error:'', lastOrderNo:null, lastTotal:0, deadline:0, tickTimer:null },   // #66 키오스크
   v14BackForwardRestore: false   // #63 팝업 닫기 후 history.forward()로 가드 항목 복귀 중
 };
@@ -9583,10 +9587,11 @@ function renderPosView(){
     co: p.cartOpen ? 1 : 0,   // [v15 #68] 세로 화면 장바구니 펼침 상태
     tm: v15TableMeta().map(t => [t.no, t.name, t.hidden, t.group, t.reserved]),   // [v15 #71] 테이블 이름·예약석
     l4: String(p.last4 || ''), ph: String(p.phone || ''), cl: String(p.custLabel || ''),   // [v18 #104] 뒷 4자리·전화·단골 표시
+    mo: p.noteOpen ? 1 : 0,   // [v19 #108] '+ 메모' 접기/펼치기 상태
     m: menus.map(m => [m.id, m.name, Number(m.price) || 0, !!m.soldOut, m.takeout !== false, m.category || '', getOptionGroups(m).length]),
     c: (p.cart || []).map(l => [l.key, l.qty, l.unitPrice, l.name, l.options])
   });
-  if(el.dataset.sig === sig) return;
+  if(el.dataset.sig === sig){ v19PosFitRight(); return; }   // [v19 #108] 탭 복귀 등 재렌더 없이 보일 때도 높이 맞춤
   el.dataset.sig = sig;
   const takeout = p.orderType !== 'DINE_IN';
   const sub = v14CartSubtotal(p.cart);
@@ -9595,6 +9600,10 @@ function renderPosView(){
   const tot = Math.max(0, sub - disc);
   const cnt = (p.cart || []).reduce((s,l) => s + l.qty, 0);
   const tbBtns = v15PosTableBtnsHTML(p);   // [v15 #71] 테이블 이름 · 숨김 · 예약석 표시
+  const act = document.activeElement;   // [v19 #108] 폴링 재렌더 시 입력 중인 칸의 포커스·커서 보존
+  const focusId = (act && el.contains(act) && act.id) ? act.id : '';
+  let selStart = null, selEnd = null;
+  if(focusId){ try{ selStart = act.selectionStart; selEnd = act.selectionEnd; }catch(e){} }
   el.innerHTML = `<div class="pos-wrap">
     <div class="pos-left">
       <div class="pos-type-row" role="group" aria-label="주문 유형">
@@ -9607,27 +9616,63 @@ function renderPosView(){
     </div>
     <div class="pos-right${p.cartOpen ? ' v15-open' : ''}" id="posRight">
       <div class="pos-cart-head"><span>🛒 주문 내역 <b id="posCount">${cnt}</b>개</span><button class="pos-clear" data-action="pos-clear" type="button">비우기</button></div>
-      <div class="pos-cart-list" id="posCartList">${(p.cart && p.cart.length) ? p.cart.map(posCartLineHTML).join('') : '<div class="pos-empty">왼쪽 메뉴를 눌러 담아 주세요</div>'}</div>
-      <div class="pos-sum">
-        <div class="pos-sum-row"><span>정가 소계</span><span>${sub.toLocaleString()}원</span></div>
-        ${takeout ? `<div class="pos-sum-row disc"><span>포장 할인(치킨 ${discQty}마리)</span><span>-${disc.toLocaleString()}원</span></div>` : ''}
-        <div class="pos-total-row"><span>합계</span><strong id="posTotal">${tot.toLocaleString()}원</strong></div>
+      <div class="pos-body" id="posBody">
+        <div class="pos-cart-list" id="posCartList">${(p.cart && p.cart.length) ? p.cart.map(posCartLineHTML).join('') : '<div class="pos-empty">왼쪽 메뉴를 눌러 담아 주세요</div>'}</div>
+        <div class="v18-pos-l4" id="v18PosLast4Box">
+          <div class="v18-pos-l4-row">
+            <label class="v18-pos-l4-lbl" for="posLast4Input">📞 뒷 4자리</label>
+            <input class="v18-pos-l4-input" id="posLast4Input" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="0000" value="${esc(String(p.last4 || ''))}" aria-label="전화번호 뒷 4자리" autocomplete="off">
+            ${p.custLabel ? `<span class="v18-pos-chip" id="v18PosCustChip">${esc(p.custLabel)}</span>` : ''}
+          </div>
+          <div class="v18-pos-l4-note">4자리를 입력하면 이전 주문에서 자동 검색해요 · 신규 손님은 뒷 4자리만으로 접수 가능</div>
+        </div>   <!-- [v19 #108] 뒷 4자리 1줄 입력칸 (큰 숫자패드 제거) -->
+        <div class="pos-inputs">
+          <input id="posPhoneInput" type="tel" inputmode="numeric" placeholder="연락처 (선택)" value="${esc(p.phone || '')}" aria-label="연락처 (선택)" autocomplete="off">
+          <div class="pos-memo-box">
+            <button class="pos-memo-toggle${p.noteOpen ? ' open' : ''}" id="posMemoToggle" data-action="pos-memo-toggle" type="button" aria-expanded="${p.noteOpen ? 'true' : 'false'}" aria-controls="posNoteInput">${p.noteOpen ? '− 메모 접기' : '+ 메모'}${(!p.noteOpen && p.note) ? ` <span class="pos-memo-preview">· ${esc(String(p.note).length > 16 ? String(p.note).slice(0,16) + '…' : String(p.note))}</span>` : ''}</button>
+            ${p.noteOpen ? `<input id="posNoteInput" type="text" placeholder="요청 메모 (선택)" value="${esc(p.note || '')}" maxlength="120" aria-label="요청 메모 (선택)" autocomplete="off">` : ''}
+          </div>
+        </div>
       </div>
-      <div class="v18-pos-l4" id="v18PosLast4Box">
-        <div class="v18-pos-l4-head"><span>📞 전화번호 뒷 4자리</span><b class="v18-pos-l4-display" id="v18PosLast4Display">${esc(String(p.last4 || '').padEnd(4, '＿'))}</b></div>
-        <div class="v18-pos-l4-grid">${['1','2','3','4','5','6','7','8','9'].map(k => `<button class="v18-pos-key" data-action="v18-pos-key" data-key="${k}" type="button">${k}</button>`).join('')}<button class="v18-pos-key del" data-action="v18-pos-key" data-key="del" type="button">⌫ 지우기</button><button class="v18-pos-key" data-action="v18-pos-key" data-key="0" type="button">0</button><button class="v18-pos-key clr" data-action="v18-pos-key" data-key="clear" type="button">C</button></div>
-        <div class="v18-pos-l4-note">4자리를 누르면 이전 주문에서 같은 뒷 4자리를 자동 검색해요 · 신규 손님은 뒷 4자리만으로 접수 가능${p.custLabel ? ` · <span class="v18-pos-chip" id="v18PosCustChip">${esc(p.custLabel)}</span>` : ''}</div>
-      </div>   <!-- [v18 #104] 뒷 4자리 숫자패드 -->
-      <div class="pos-inputs">
-        <input id="posPhoneInput" type="tel" inputmode="numeric" placeholder="연락처 (선택)" value="${esc(p.phone || '')}" aria-label="연락처 (선택)" autocomplete="off">
-        <input id="posNoteInput" type="text" placeholder="요청 메모 (선택)" value="${esc(p.note || '')}" maxlength="120" aria-label="요청 메모 (선택)" autocomplete="off">
+      <div class="pos-foot" id="posFoot">
+        <div class="pos-sum">
+          <div class="pos-sum-row"><span>정가 소계</span><span>${sub.toLocaleString()}원</span></div>
+          ${takeout ? `<div class="pos-sum-row disc"><span>포장 할인(치킨 ${discQty}마리)</span><span>-${disc.toLocaleString()}원</span></div>` : ''}
+          <div class="pos-total-row"><span>합계</span><strong id="posTotal">${tot.toLocaleString()}원</strong></div>
+        </div>
+        <div class="pos-pay-row" role="group" aria-label="결제 수단">${V16_POS_PAY_METHODS.map(mp => `<button class="pos-pay-btn${mp.id === 'UNPAID' ? ' unpaid' : ''}${p.pay === mp.id ? ' on' : ''}" data-action="pos-pay" data-method="${mp.id}" type="button" aria-pressed="${p.pay === mp.id ? 'true' : 'false'}">${mp.icon} ${mp.label}</button>`).join('')}</div>
+        <div class="pos-err${p.error ? '' : ' hidden'}" id="posError">${esc(p.error || '')}</div>
+        <button class="pos-submit" id="posSubmitBtn" data-action="pos-submit" type="button">🧾 주문 접수 · ${tot.toLocaleString()}원 (${v16PosPayLabel(p.pay)})</button>
       </div>
-      <div class="pos-pay-row" role="group" aria-label="결제 수단">${V16_POS_PAY_METHODS.map(mp => `<button class="pos-pay-btn${mp.id === 'UNPAID' ? ' unpaid' : ''}${p.pay === mp.id ? ' on' : ''}" data-action="pos-pay" data-method="${mp.id}" type="button" aria-pressed="${p.pay === mp.id ? 'true' : 'false'}">${mp.icon} ${mp.label}</button>`).join('')}</div>
-      <div class="pos-err${p.error ? '' : ' hidden'}" id="posError">${esc(p.error || '')}</div>
-      <button class="pos-submit" id="posSubmitBtn" data-action="pos-submit" type="button">🧾 주문 접수 · ${tot.toLocaleString()}원 (${v16PosPayLabel(p.pay)})</button>
     </div>
     ${v15PosBottomBarHTML(cnt, tot, p)}
   </div>`;
+  if(focusId){
+    const fe = document.getElementById(focusId);
+    if(fe && el.contains(fe)){
+      try{ fe.focus({ preventScroll:true }); if(selStart != null && fe.setSelectionRange){ fe.setSelectionRange(selStart, selEnd); } }catch(e){}
+    }
+  }
+  v19PosFitRight();
+}
+function v19PosFitRight(){   // [v19 #108] 오른쪽 패널을 화면 안에 맞춰 합계·[주문 접수]가 항상 보이게
+  const el = document.getElementById('posView');
+  const pr = document.getElementById('posRight');
+  if(!el || !pr) return;
+  if(window.innerWidth <= 900 || el.classList.contains('hidden')){ pr.style.maxHeight = ''; return; }
+  const paneTop = el.getBoundingClientRect().top + window.scrollY;
+  const avail = Math.round(window.innerHeight - paneTop - 12 - 10);   // #posView padding-top 12 + 화면 아래 여유 10
+  pr.style.maxHeight = Math.max(300, avail) + 'px';
+}
+window.addEventListener('resize', () => { try{ v19PosFitRight(); }catch(e){} });
+function posToggleMemo(){
+  const p = ui.pos;
+  p.noteOpen = !p.noteOpen;
+  renderPosView();
+  if(p.noteOpen){
+    setTimeout(() => { const n = document.getElementById('posNoteInput'); if(n){ try{ n.focus(); }catch(e){} } }, 0);
+  }
+  return true;
 }
 function posSetType(t){
   const p = ui.pos;
@@ -9698,7 +9743,7 @@ function posSubmit(){
   cloudNoteLocalOrder(order);
   const prevSeq = state.receiptView.seq || 0;
   state.receiptView = { orderId: order.id, kind: 'auto', seq: prevSeq + 1 };
-  p.cart = []; p.note = ''; p.error = ''; p.cartOpen = false; p.pay = 'UNPAID';   // [v15 #68] · [v16 #77] 다음 주문은 다시 미결제 기본
+  p.cart = []; p.note = ''; p.error = ''; p.cartOpen = false; p.pay = 'UNPAID'; p.noteOpen = false;   // [v15 #68] · [v16 #77] 다음 주문은 다시 미결제 기본 · [v19 #108] 메모 기본 접힘
   p.last4 = ''; p.custLabel = '';   // [v18 #104] 다음 손님을 위해 뒷 4자리 초기화
   const noteEl = document.getElementById('posNoteInput'); if(noteEl) noteEl.value = '';
   const host = document.getElementById('posView'); if(host) host.dataset.sig = '';
@@ -11300,7 +11345,7 @@ function renderV15AdminModal(){
         <div><div class="v15-adm-sec-title">1. 영업 · 주문 관리</div><div class="v15-adm-grid3" id="v15AdminGroup1">${g1.map(v15TileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title">2. 매장 · 기기 설정</div><div class="v15-adm-grid4" id="v15AdminGroup2">${g2.map(v15TileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title">3. 기기 상태 (1탭 ON / OFF)</div><div class="v15-adm-grid3" id="v15AdminGroup3">${g3.map(v15TileHTML).join('')}</div></div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v18</div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v19</div>
       </div>
     </div>
   </div>`;
@@ -11730,18 +11775,6 @@ function v18PosAutoMatch(){
   renderModal();
   return true;
 }
-function v18PosKeyPress(key){
-  const p = ui.pos;
-  if(!p) return false;
-  key = String(key == null ? '' : key);
-  if(key === 'del') p.last4 = String(p.last4 || '').slice(0, -1);
-  else if(key === 'clear') p.last4 = '';
-  else if(/^\d$/.test(key)){ const cur = String(p.last4 || ''); if(cur.length < 4) p.last4 = cur + key; }
-  p.error = '';
-  renderPosView();
-  if(String(p.last4 || '').length === 4) v18PosAutoMatch();
-  return true;
-}
 function renderV18PosMatchModal(){
   const md = ui.modal;
   const digits = String(md.digits || '');
@@ -11929,7 +11962,7 @@ function handleClick(e){
     case 'v18-rs-assign': v18RsAssign(el.dataset.orderId, el.dataset.last4); break;
     case 'v18-reserve-toggle': v18ToggleReserveOn(); break;
     case 'v18-res-confirm-ack': v18ResConfirmAck(orderId); break;
-    case 'v18-pos-key': v18PosKeyPress(el.dataset.key); break;
+    case 'pos-memo-toggle': posToggleMemo(); break;
     case 'v18-pos-match-pick': v18PosMatchPick(Number(el.dataset.idx)); break;
     case 'v18-pos-copy-recent': v18PosCopyRecent(el.dataset.orderId); break;
     case 'v18-pos-match-continue': v18PosMatchContinue(); break;
@@ -12410,8 +12443,18 @@ document.addEventListener('input', (e) => {
   }
   if(ui.modal && ui.modal.type === 'smsAuth' && t.id === 'smsAuthCode'){ ui.modal.code = t.value; if(ui.modal.error){ ui.modal.error = ''; } return; }   // [v9 #34] 타이핑 중 재렌더 없음
   if(ui.modal && ui.modal.type === 'ownerPin' && t.id === 'ownerPinInput'){ ui.modal.pin = t.value; return; }
-  if(t.id === 'posPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.pos.phone = f; ui.pos.last4 = f.replace(/\D/g, '').slice(-4); ui.pos.custLabel = ''; return; }   // [v14 #59] · [v18 #104]
-  if(t.id === 'posNoteInput'){ ui.pos.note = t.value; return; }   // [v14 #59]
+  if(t.id === 'posPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.pos.phone = f; ui.pos.last4 = f.replace(/\D/g, '').slice(-4); ui.pos.custLabel = ''; const l4e = document.getElementById('posLast4Input'); if(l4e) l4e.value = ui.pos.last4; return; }   // [v14 #59] · [v18 #104] · [v19 #108]
+  if(t.id === 'posLast4Input'){
+    const d = String(t.value || '').replace(/\D/g, '').slice(0, 4);
+    if(d !== t.value) t.value = d;
+    const prev = String(ui.pos.last4 || '');
+    ui.pos.last4 = d;
+    if(d !== prev){ ui.pos.custLabel = ''; const chip = document.getElementById('v18PosCustChip'); if(chip) chip.remove(); }
+    ui.pos.error = '';
+    if(d.length === 4 && prev.length !== 4){ try{ t.blur(); }catch(e){} v18PosAutoMatch(); }   // [v19 #108] 1줄 입력 4자리 완성 시 자동매칭 팝업
+    return;
+  }
+  if(t.id === 'posNoteInput'){ ui.pos.note = t.value; return; }   // [v14 #59] · [v19 #108] '+ 메모' 펼침 입력
   if(t.id === 'ksPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.kiosk.phone = f; return; }   // [v14 #66]
   if(t.id === 'ksNoteInput'){ ui.kiosk.note = t.value; return; }   // [v14 #66]
   if(ui.modal && ui.modal.type === 'kioskPin' && t.id === 'kioskPinInput'){ ui.modal.pin = t.value; return; }   // [v14 #66]
@@ -12527,6 +12570,7 @@ document.addEventListener('keydown', (e) => {
   if(!t) return;
   if(t.id === 'ownerPinInput' && e.key === 'Enter'){ e.preventDefault(); submitOwnerPin(); return; }
   if(t.id === 'kioskPinInput' && e.key === 'Enter'){ e.preventDefault(); submitKioskPin(); return; }   // [v14 #66]
+  if(t.id === 'posLast4Input' && e.key === 'Enter'){ e.preventDefault(); v18PosAutoMatch(); return; }   // [v19 #108] 4자리 입력 후 닫았으면 Enter로 다시 검색
   if(t.id === 'waitDirectInput' && e.key === 'Enter'){ e.preventDefault(); applyWaitDirect(); return; }
   if(t.classList && t.classList.contains('time-direct-input') && e.key === 'Enter'){
     e.preventDefault();
