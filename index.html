@@ -2079,7 +2079,7 @@
         <h2 id="storeName">맥칸치킨</h2>
         <div class="phone-sub" id="storeSub">경기 고양시 덕양구 용현로35번길 19 1층 · 행신역 1번 출구 417m</div>
         <div class="phone-cta-row">
-          <a class="call-btn" id="callBtn" href="tel:0319387447" data-action="call-shop" aria-label="맥칸치킨 전화걸기 031-938-7447">📞 <span class="call-label">전화걸기 </span><b id="callBtnNum">031-938-7447</b></a>
+          <a class="call-btn" id="callBtn" href="tel:0319709400" data-action="call-shop" aria-label="맥칸치킨 전화걸기 031-970-9400">📞 <span class="call-label">전화걸기 </span><b id="callBtnNum">031-970-9400</b></a>
           <a class="nav-btn" id="navBtn" href="https://m.place.naver.com/restaurant/21148920/home" target="_blank" rel="noopener" data-action="nav-shop">📍 길찾기</a>
         </div>
         <div class="phone-hours" id="hoursLine">🕒 화~일 16:00~23:30 · 월 휴무</div>
@@ -2162,7 +2162,7 @@
         <div class="my-orders-home" id="myOrdersHome"><div class="my-orders" id="myOrders"></div><div class="v17-past-host hidden" id="v17PastOrders"></div></div>
         <div class="shop-footer" id="shopFooter">
           <div class="sf-grid">
-            <a class="sf-btn call" id="footerCallBtn" href="tel:0319387447" data-action="call-shop">📞 전화걸기</a>
+            <a class="sf-btn call" id="footerCallBtn" href="tel:0319709400" data-action="call-shop">📞 전화걸기</a>
             <a class="sf-btn nav" id="footerNavBtn" href="https://m.place.naver.com/restaurant/21148920/home" target="_blank" rel="noopener" data-action="nav-shop">📍 길찾기</a>
             <button class="sf-btn copy" id="copyAddrBtn" data-action="copy-address" type="button">📋 주소 복사</button>
           </div>
@@ -2529,7 +2529,7 @@ function defaultStore(){
   const mk = (o) => Object.assign({}, baseMenu, o);
   return {
     name: '맥칸치킨',
-    phone: '031-938-7447',
+    phone: '031-970-9400',
     address: '경기 고양시 덕양구 용현로35번길 19 1층',
     landmark: '행신역 1번 출구 417m',
     placeUrl: 'https://m.place.naver.com/restaurant/21148920/home',
@@ -6093,7 +6093,7 @@ function reserveGeoSim(km){
 function submitReserve(){
   const md = ui.modal;
   if(!md || md.type !== 'reserve') return;
-  if(!v18ReserveOn()){ md.error = '현재 매장 만석으로 예약이 마감되었습니다 (📞 031-938-7447)'; renderModal(); return; }   // [v18 #103]
+  if(!v18ReserveOn()){ md.error = '현재 매장 만석으로 예약이 마감되었습니다 (📞 ' + ((state.store && state.store.phone) || '031-970-9400') + ')'; renderModal(); return; }   // [v18 #103]
   const arriveAt = new Date(md.date + 'T' + (md.time || '00:00')).getTime();
   const party = Number(md.party);
   const phoneRaw = String(md.phone || '').trim();
@@ -7238,7 +7238,7 @@ function saveShopConfig(){
   const landmark = String(d.landmark || '').trim();
   const placeUrl = String(d.placeUrl || '').trim();
   const pickupNote = String(d.pickupNote || '').trim();
-  if(!phone || phone.replace(/\D/g,'').length < 8) return fail('전화번호를 숫자로 정확히 입력해 주세요. (예: 031-938-7447)');
+  if(!phone || phone.replace(/\D/g,'').length < 8) return fail('전화번호를 숫자로 정확히 입력해 주세요. (예: 031-970-9400)');
   if(!address) return fail('가게 주소를 입력해 주세요.');
   if(placeUrl && !/^https?:\/\//i.test(placeUrl)) return fail('길찾기 링크는 https:// 로 시작하는 주소를 입력해 주세요.');
   if(timeToMin(d.openTime) == null || timeToMin(d.closeTime) == null) return fail('영업 시작·종료 시간을 입력해 주세요. (예: 16:00 / 23:30)');
@@ -11529,7 +11529,7 @@ function v18SyncReserveClosed(){
   const note = document.getElementById('v18ReserveClosedNote');
   if(note){
     note.classList.toggle('hidden', !off);
-    if(off) note.textContent = '현재 매장 만석으로 예약이 마감되었습니다 (📞 031-938-7447)';
+    if(off) note.textContent = '현재 매장 만석으로 예약이 마감되었습니다 (📞 ' + ((state.store && state.store.phone) || '031-970-9400') + ')';
   }
 }
 function v18ToggleReserveOn(){
@@ -11681,7 +11681,7 @@ function v18ResConfirmPopupHTML(o){
   const res = o.reservation || {};
   const isBulk = o.orderType === 'BULK_TAKEOUT';
   const tbl = v18ResConfirmTableInfo(o);
-  const v18tel = '031-938-7447';   // [v18 #102] 매장 대표 전화 (brief 확정)
+  const v18tel = (state.store && state.store.phone) || '031-970-9400';   // [v18 #102] 매장 대표 전화 ([v18 보정] 031-970-9400 통일)
   return `<div class="popup-card v18-rc-card" id="v18ResConfirmPopup" role="alertdialog" aria-modal="true" aria-labelledby="v18ResConfirmTitle" data-order-id="${esc(o.id)}" data-order-no="${o.no}">
     <div class="pp-ring" style="background:#16a34a">✅</div>
     <div class="pp-tag">예약 확정</div>
@@ -12127,7 +12127,7 @@ function handleClick(e){
     /* ── [v5] #12~#22 ── */
     case 'popup-ready-close': closeReadyPopup(orderId || el.dataset.orderId); break;
     case 'holiday-close': ui.holidayAcked = true; renderHolidayPopup(); break;
-    case 'open-reserve': if(!v18ReserveOn()){ toast('현재 매장 만석으로 예약이 마감되었습니다 (📞 031-938-7447)'); break; } openReserveModal(); break;   // [v18 #103]
+    case 'open-reserve': if(!v18ReserveOn()){ toast('현재 매장 만석으로 예약이 마감되었습니다 (📞 ' + ((state.store && state.store.phone) || '031-970-9400') + ')'); break; } openReserveModal(); break;   // [v18 #103]
     case 'reserve-geo-sim': reserveGeoSim(Number(el.dataset.km)); break;
     case 'reserve-geo-check': checkReserveGeo(); break;
     case 'reserve-geo-manual': if(ui.modal && ui.modal.type === 'reserve'){ ui.modal.geoStatus = 'manual'; ui.modal.error = ''; renderModal(); } break;
