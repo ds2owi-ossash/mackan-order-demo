@@ -1672,6 +1672,166 @@
   .v17-oc-card .pp-time{border-color:#fca5a5; color:#b91c1c; background:#fef2f2;}
   .v17-oc-card .v17-oc-call{display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; background:#fff7ed; color:#9a3412; border:2px solid #f97316;}
   .v17-oc-card .v17-oc-ok{margin-top:8px;}
+  /* ══ [v18] #91~#107 ══ */
+  /* #95 메뉴 이미지 연출 안내 · #99 메뉴명 +20% · #106 가격 '원' 줄바꿈 고정 */
+  .v18-menu-notice{font-size:10.5px; font-weight:700; color:#94a3b8; text-align:center; margin:8px 2px 2px; line-height:1.4;}
+  .menu-name{font-size:15.6px; line-height:1.22;}
+  .fr-name{font-size:16.2px; line-height:1.22;}
+  .menu-price{white-space:nowrap; display:flex; flex-direction:column; align-items:flex-start; line-height:1.15; min-width:0;}
+  .menu-price .menu-price-orig{display:block; white-space:nowrap; margin-right:0; line-height:1.1;}
+  .menu-price .menu-price-sale{display:block; white-space:nowrap; line-height:1.12;}
+  .menu-foot{align-items:flex-end; gap:6px;}
+  .menu-add-btn{flex:0 0 auto;}
+  .fr-price{flex:0 0 auto; white-space:nowrap;}
+  .fr-name-line{row-gap:2px;}
+  .menu-price-orig, .menu-price-sale{white-space:nowrap;}
+
+  /* #91 취소 알림 확인/삭제 버튼 */
+  .cnb-head-btns{margin-left:auto; display:flex; gap:5px; flex-wrap:wrap;}
+  .cnb-mini{border:1.5px solid #fca5a5; background:#fff; color:#b91c1c; border-radius:8px; font-size:11px; font-weight:900; padding:5px 8px; min-height:30px; white-space:nowrap;}
+  .cnb-mini.hist{background:#fff7ed; border-color:#fdba74; color:#9a3412;}
+  .cnb-item{display:flex; align-items:center; gap:8px;}
+  .cnb-txt{flex:1 1 auto; min-width:0;}
+  .cnb-ack-btn{flex:0 0 auto; border:0; border-radius:7px; background:#fee2e2; color:#991b1b; border:1.5px solid #f87171; font-size:11.5px; font-weight:900; padding:6px 9px; min-height:32px; white-space:nowrap;}
+
+  /* #92 관리 메뉴 하단 버전 · #94 고객&재고관리 타일 */
+  .v18-custstock-btn{width:100%; display:flex; align-items:center; gap:10px; justify-content:center; flex-wrap:wrap; background:linear-gradient(135deg,#1d4ed8,#1e40af); color:#fff; border:2px solid #1e3a8a; border-radius:14px; padding:14px 12px; font-size:19px; font-weight:900; box-shadow:0 3px 10px rgba(29,78,216,.25);}
+  .v18-custstock-btn small{font-size:12px; font-weight:800; color:#dbeafe;}
+  .v15-adm-ver{text-align:center; font-size:11.5px; font-weight:800; color:#94a3b8; padding:2px 0 4px; letter-spacing:.02em;}
+
+  /* #93 단체 예약 취소·숨김 */
+  .res-card.cancelled{border-color:#fca5a5; border-left-color:#dc2626; background:#fef2f2;}
+  .res-card.cancelled .res-when{color:#991b1b;}
+  .v18-res-cancel-tag{background:#fee2e2 !important; color:#b91c1c !important;}
+  .v18-res-cancel-line{color:#b91c1c; font-weight:900;}
+  .res-btns{flex-wrap:wrap;}
+  .btn.v18-res-cancel-btn{background:#fee2e2; border-color:#fca5a5; color:#b91c1c;}
+  .btn.v18-res-del-btn{background:#f1f5f9; border-color:#cbd5e1; color:#475569;}
+
+  /* #100 / #93 확인 팝업 */
+  .v18-confirm-modal{max-width:480px;}
+  .v18-confirm-title{font-size:18px; font-weight:900; color:#0f172a; text-align:center; margin:6px 0 8px; line-height:1.35;}
+  .v18-confirm-desc{font-size:13px; font-weight:700; color:#475569; text-align:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:10px; margin-bottom:10px; line-height:1.4;}
+
+  /* #101 예약 현황 요약 바 · 상세 팝업 */
+  .v18-reserve-bar{margin:0 12px 8px;}
+  .v18-reserve-bar.hidden{display:none;}
+  .v18-rb-btn{width:100%; display:flex; align-items:center; gap:6px; flex-wrap:wrap; text-align:left; background:#faf5ff; border:1.5px solid #a855f7; color:#4c1d95; border-radius:12px; padding:8px 12px; font-size:13px; font-weight:900; min-height:40px;}
+  .v18-rb-dot{color:#a855f7;}
+  .v18-rb-go{margin-left:auto; color:#7e22ce; font-size:12px; white-space:nowrap;}
+  .v18-rb-pend{color:#b45309;}
+  .v18-rs-modal{max-width:640px;}
+  .v18-rs-sec-title{font-size:13px; font-weight:900; color:#475569; margin:10px 0 6px;}
+  .v18-rs-list{display:flex; flex-direction:column; gap:8px;}
+  .v18-rs-card{border:1.5px solid #d8b4fe; background:#faf5ff; border-radius:12px; padding:9px 11px; display:flex; flex-direction:column; gap:6px;}
+  .v18-rs-card.pend{border-color:#fdba74; background:#fff7ed;}
+  .v18-rs-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13.5px; font-weight:900; color:#0f172a;}
+  .v18-rs-tag{font-size:11.5px; font-weight:900; background:#ede9fe; color:#5b21b6; border-radius:6px; padding:2px 7px;}
+  .v18-rs-tag.off{background:#f1f5f9; color:#64748b;}
+  .v18-rs-line{font-size:12px; font-weight:800; color:#7c2d12; overflow-wrap:anywhere;}
+  .v18-rs-row{display:flex; gap:5px; flex-wrap:wrap; align-items:center;}
+  .v18-rs-note-input, .v18-rs-move-select, .v18-rs-assign-select{flex:1 1 120px; min-width:0; font-size:12.5px; font-weight:800; padding:7px 8px; border:1.5px solid #cbd5e1; border-radius:8px; background:#fff;}
+  .v18-rs-btn{border:0; border-radius:8px; padding:8px 10px; font-size:12px; font-weight:900; background:#e2e8f0; color:#334155; white-space:nowrap; min-height:34px;}
+  .v18-rs-btn.save{background:#7e22ce; color:#fff;}
+  .v18-rs-btn.goto{background:#2563eb; color:#fff;}
+  .v18-rs-btn.off{background:#fee2e2; color:#b91c1c;}
+  .v18-rs-empty{font-size:12px; font-weight:700; color:#64748b; padding:6px 2px;}
+
+  /* #94 고객&재고관리 */
+  .v18-cs-modal{max-width:860px;}
+  .v18-cs-tabs{display:flex; gap:6px; margin-bottom:10px;}
+  .v18-cs-tab{flex:1 1 0; min-height:46px; border-radius:11px; border:2px solid #cbd5e1; background:#fff; font-size:15px; font-weight:900; color:#475569;}
+  .v18-cs-tab.on{background:#1d4ed8; border-color:#1d4ed8; color:#fff;}
+  .v18-cs-periods{display:flex; flex-direction:column; gap:6px; margin-bottom:8px;}
+  .v18-cs-period-tabs{display:flex; gap:5px;}
+  .v18-cs-ptab{flex:1 1 0; min-height:38px; border-radius:9px; border:1.5px solid #cbd5e1; background:#fff; font-size:13px; font-weight:900; color:#475569;}
+  .v18-cs-ptab.on{background:#0f172a; border-color:#0f172a; color:#fff;}
+  .v18-cs-nav{display:flex; align-items:center; justify-content:space-between; gap:8px; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:9px; padding:4px 6px;}
+  .v18-cs-nav b{font-size:13px; font-weight:900; color:#0f172a;}
+  .v18-cs-nav-btn{width:38px; height:36px; border-radius:8px; border:1.5px solid #cbd5e1; background:#fff; font-size:18px; font-weight:900; color:#334155;}
+  .v18-cs-search{display:flex; gap:6px; margin-bottom:8px;}
+  .v18-cs-input{flex:1 1 auto; min-width:0; font-size:16px; font-weight:900; padding:10px 11px; border:2px solid #94a3b8; border-radius:10px; letter-spacing:.06em;}
+  .v18-cs-clear{border:0; border-radius:9px; padding:0 12px; background:#e2e8f0; color:#334155; font-size:12.5px; font-weight:900;}
+  .v18-cs-summary{font-size:12.5px; font-weight:900; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:9px; padding:7px 10px; margin-bottom:7px;}
+  .v18-cs-list{display:flex; flex-direction:column; gap:6px; max-height:46vh; overflow:auto;}
+  .v18-cs-card{border:1.5px solid #e2e8f0; border-radius:11px; padding:8px 10px; background:#fff; display:flex; flex-direction:column; gap:3px;}
+  .v18-cs-card.cancelled{border-color:#fca5a5; background:#fef2f2;}
+  .v18-cs-top{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13px; font-weight:900; color:#0f172a;}
+  .v18-cs-amt{margin-left:auto;}
+  .v18-cs-badge{font-size:10.5px; font-weight:900; padding:2px 6px; border-radius:6px; background:#e2e8f0; color:#334155;}
+  .v18-cs-badge.cancelled{background:#fee2e2; color:#b91c1c;}
+  .v18-cs-badge.picked{background:#dcfce7; color:#166534;}
+  .v18-cs-badge.ready{background:#dbeafe; color:#1d4ed8;}
+  .v18-cs-badge.cooking{background:#fef3c7; color:#92400e;}
+  .v18-cs-sub{font-size:11.5px; font-weight:700; color:#64748b;}
+  .v18-cs-items{font-size:12px; font-weight:800; color:#334155; overflow-wrap:anywhere;}
+  .v18-cs-cancel{font-size:11.5px; font-weight:900; color:#b91c1c;}
+  .v18-cs-note{font-size:11px; font-weight:700; color:#64748b; margin-top:8px; line-height:1.4;}
+  .v18-cs-empty{padding:14px; text-align:center; font-size:12.5px; font-weight:800; color:#64748b;}
+
+  /* #96 선택 옵션 편집 · #97 스티커(배지) */
+  .v18-badge-chips{display:flex; flex-wrap:wrap; gap:5px; align-items:center;}
+  .v18-badge-chip{min-height:36px; padding:6px 11px; border-radius:999px; border:1.5px solid #cbd5e1; background:#fff; font-size:12.5px; font-weight:900; color:#334155;}
+  .v18-badge-chip.on{background:#ea580c; border-color:#ea580c; color:#fff;}
+  .v18-badge-custom{flex:1 1 100px; min-width:80px; font-size:12.5px; font-weight:800; padding:7px 9px; border:1.5px solid #cbd5e1; border-radius:9px;}
+  .v18-form-hint{font-size:10.5px; font-weight:700; color:#64748b; margin-top:4px; line-height:1.35;}
+  .v18-eg-wrap{display:flex; flex-direction:column; gap:7px;}
+  .v18-eg-group{border:1.5px solid #cbd5e1; border-radius:10px; padding:8px; background:#f8fafc; display:flex; flex-direction:column; gap:5px;}
+  .v18-eg-head{display:flex; gap:4px; align-items:center; flex-wrap:wrap;}
+  .v18-eg-title{flex:1 1 120px; min-width:0; font-size:12.5px; font-weight:900; padding:7px 8px; border:1.5px solid #94a3b8; border-radius:8px; background:#fff;}
+  .v18-eg-opts{display:flex; flex-direction:column; gap:4px;}
+  .v18-eg-opt{display:flex; gap:4px; align-items:center; flex-wrap:wrap; background:#fff; border:1px solid #e2e8f0; border-radius:8px; padding:4px 5px;}
+  .v18-eg-label{flex:1 1 110px; min-width:0; font-size:12px; font-weight:800; padding:6px 7px; border:1.5px solid #cbd5e1; border-radius:7px;}
+  .v18-eg-price{width:70px; font-size:12px; font-weight:800; padding:6px 6px; border:1.5px solid #cbd5e1; border-radius:7px;}
+  .v18-eg-won{font-size:11px; font-weight:900; color:#64748b;}
+  .v18-eg-btn{border:0; border-radius:7px; background:#e2e8f0; color:#334155; font-size:11px; font-weight:900; padding:6px 7px; min-height:30px;}
+  .v18-eg-btn.del{background:#fee2e2; color:#b91c1c;}
+  .v18-eg-btn:disabled{opacity:.4;}
+  .v18-eg-add-opt{align-self:flex-start; border:1.5px dashed #94a3b8; background:#fff; color:#334155; border-radius:8px; font-size:11.5px; font-weight:900; padding:6px 9px;}
+  .v18-eg-add-group{align-self:flex-start; border:2px solid #1d4ed8; background:#eff6ff; color:#1d4ed8; border-radius:9px; font-size:12.5px; font-weight:900; padding:8px 11px;}
+  .v18-eg-empty{font-size:11.5px; font-weight:700; color:#64748b;}
+
+  /* #98 GPS 미승인 홀 잠금 */
+  .v18-gps-lock-note{background:#fef2f2; border:1.5px solid #fca5a5; color:#991b1b; border-radius:10px; padding:8px 10px; font-size:12.5px; font-weight:900; text-align:center; margin:8px 0; line-height:1.4;}
+  .entry-btn.dinein.v18-locked, .entry-btn.v18-locked{background:#e2e8f0 !important; color:#64748b !important; border-color:#cbd5e1 !important; box-shadow:none !important;}
+  .entry-btn.v18-geo-recheck{background:#eff6ff; color:#1d4ed8; border:1.5px solid #93c5fd;}
+  .ms-btn.v18-locked{opacity:.55; filter:grayscale(.4);}
+
+  /* #103 예약 접수 OFF */
+  .v18-res-closed-note{margin:6px 0 2px; background:#fef2f2; border:1.5px solid #fca5a5; color:#991b1b; border-radius:10px; padding:8px 10px; font-size:12.5px; font-weight:900; text-align:center;}
+  .v18-res-closed-note.hidden{display:none;}
+  .eo-btn.reserve:disabled, .eo-btn.reserve.locked{opacity:.5; filter:grayscale(.5);}
+  .pill-btn.v18-res-toggle{background:#7e22ce;}
+  .pill-btn.v18-res-toggle.off{background:#b91c1c;}
+
+  /* #104 포스 뒷 4자리 숫자패드 · 자동매칭 팝업 */
+  .v18-pos-l4{border:1.5px solid #cbd5e1; border-radius:11px; padding:8px; background:#f8fafc;}
+  .v18-pos-l4-head{display:flex; align-items:center; justify-content:space-between; gap:6px; font-size:12px; font-weight:900; color:#334155; margin-bottom:5px;}
+  .v18-pos-l4-display{font-size:20px; font-weight:900; letter-spacing:.12em; color:#0f172a; background:#fff; border:1.5px solid #94a3b8; border-radius:8px; padding:2px 10px; min-width:96px; text-align:center;}
+  .v18-pos-l4-grid{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:5px;}
+  .v18-pos-key{min-height:42px; border-radius:9px; border:1.5px solid #cbd5e1; background:#fff; font-size:17px; font-weight:900; color:#0f172a;}
+  .v18-pos-key.del{background:#fef3c7; border-color:#fcd34d; font-size:13px;}
+  .v18-pos-key.clr{background:#fee2e2; border-color:#fca5a5; font-size:13px;}
+  .v18-pos-l4-note{font-size:10.5px; font-weight:700; color:#64748b; margin-top:4px; line-height:1.3;}
+  .v18-pos-chip{display:inline-block; background:#dcfce7; color:#166534; border-radius:6px; padding:2px 7px; font-size:11px; font-weight:900;}
+  .v18-pm-modal{max-width:520px;}
+  .v18-pm-list{display:flex; flex-direction:column; gap:7px;}
+  .v18-pm-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap; border:1.5px solid #cbd5e1; border-radius:11px; padding:9px 10px; background:#fff;}
+  .v18-pm-info{flex:1 1 150px; min-width:0;}
+  .v18-pm-phone{font-size:15px; font-weight:900; color:#0f172a;}
+  .v18-pm-meta{font-size:11.5px; font-weight:800; color:#64748b;}
+  .v18-pm-btn{border:0; border-radius:9px; padding:9px 11px; font-size:12.5px; font-weight:900; background:#1d4ed8; color:#fff; min-height:40px; white-space:nowrap;}
+  .v18-pm-btn.copy{background:#fff7ed; color:#9a3412; border:1.5px solid #f97316;}
+  .v18-pm-big{background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:11px; text-align:center;}
+  .v18-pm-big .v18-pm-phone{font-size:21px;}
+  .v18-pm-actions{display:flex; gap:7px; margin-top:10px; flex-wrap:wrap;}
+  .v18-pm-actions .v18-pm-btn{flex:1 1 140px;}
+
+  /* #102 예약 확정 팝업 */
+  .v18-rc-card .pp-tag{background:#16a34a;}
+  .v18-rc-card .v18-rc-table{background:#dcfce7; border-color:#86efac; color:#166534;}
+  .v18-rc-card .v18-rc-call{display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; background:#fff7ed; color:#9a3412; border:2px solid #f97316;}
+  .v18-rc-card .v18-rc-ok{margin-top:8px;}
 
 </style>
 </head>
@@ -1938,6 +2098,7 @@
         <button class="eo-btn reserve" id="reserveOpenBtn" data-action="open-reserve" type="button">📅 매장 예약</button>
         <button class="eo-btn bulk" id="bulkOpenBtn" data-action="open-bulk" type="button">📦 포장 대량 주문</button>
       </div>
+      <div class="v18-res-closed-note hidden" id="v18ReserveClosedNote" data-reserve-closed-note="1"></div>   <!-- [v18 #103] 예약 접수 OFF 안내 -->
       <div class="gps-demo-bar" id="gpsDemoBar">
         <span class="gd-label">🧪 로컬 시연용 GPS</span>
         <button class="gd-btn" data-action="geo-sim" data-dist="20" type="button">매장 안(20m)</button>
@@ -1973,6 +2134,7 @@
         <div class="cat-chips" id="catChips"></div>
         <div class="notice-banner hidden" id="drinkPriceNote" style="border-radius:10px;margin-bottom:8px;"></div>
         <div id="menuList" class="menu-grid"></div>
+        <div class="v18-menu-notice" id="v18MenuNotice">※ 메뉴 이미지는 연출된 사진으로 실제와 다를 수 있습니다.</div>   <!-- [v18 #95] -->
         <div class="cart-box" id="cartBox">
           <div class="cart-head"><h3>🛒 장바구니</h3><span class="cart-count" id="cartCount"></span></div>
           <div id="cartList"></div>
@@ -2071,9 +2233,11 @@
         </div>
         <div id="tableTotalBar" class="table-total-bar hidden" aria-live="polite"></div>
         <div id="cancelNoticeBar" class="cancel-notice-bar hidden" aria-live="polite" data-cancel-notice="1"></div>
+        <div id="v18ReserveBar" class="v18-reserve-bar hidden" aria-live="polite" data-reserve-bar="1"></div>   <!-- [v18 #101] 📌 예약 현황 요약 바 -->
         <div class="tab-filter-bar" id="tabFilterBar">
           <div class="tf-chips" id="statusFilterChips" role="group" aria-label="주문 상태 필터"></div>
           <div class="tf-actions">
+            <button class="pill-btn v18-res-toggle on" id="v18ReserveToggle" data-action="v18-reserve-toggle" type="button" aria-pressed="true">📅 예약 접수 ON</button>   <!-- [v18 #103] -->
             <button class="pill-btn" id="collapseAllBtn" data-action="collapse-all" type="button">▲ 모두 접기</button>
             <button class="pill-btn" id="expandAllBtn" data-action="expand-all" type="button">▼ 모두 펴기</button>
           </div>
@@ -2260,17 +2424,17 @@ const GROUP_MIN_CHICKEN_CHIPS = [2, 3, 4, 5];
 const GROUP_MIN_AMOUNT_CHIPS = [30000, 50000, 70000, 100000];
 /* [v10 #40] 실물 매장 메뉴판(2026-12-28 사진) 기준 1회 마이그레이션 대상 행 */
 const V10_BOARD_ROWS = {
-  fried:        { name:'후라이드치킨',        price:17000, desc:'국내산 · 바삭하게 튀겨낸 옛날식 후라이드치킨 (뼈)', badge:'' },
-  yangnyeom:    { name:'양념치킨',            price:18000, desc:'국내산 · 달콤새콤 수제 양념 소스 치킨 (뼈)', badge:'인기' },
-  banban:       { name:'반반치킨',            price:18000, desc:'국내산 · 후라이드 반 + 양념 반, 한 마리로 두 가지 맛 (뼈)', badge:'' },
-  dakgangjeong: { name:'뼈가 있는 닭강정',    price:19000, desc:'국내산 · 바삭한 뼈 있는 닭강정', badge:'' },
+  fried:        { name:'후라이드치킨',        price:17000, desc:'바삭하게 튀겨낸 옛날식 후라이드치킨 (뼈)', badge:'' },
+  yangnyeom:    { name:'양념치킨',            price:18000, desc:'달콤새콤 수제 양념 소스 치킨 (뼈)', badge:'인기' },
+  banban:       { name:'반반치킨',            price:18000, desc:'후라이드 반 + 양념 반, 한 마리로 두 가지 맛 (뼈)', badge:'' },
+  dakgangjeong: { name:'뼈가 있는 닭강정',    price:19000, desc:'바삭한 뼈 있는 닭강정', badge:'' },
   golbaengi:    { name:'골뱅이무침+사리',     price:19000, desc:'새콤달콤 골뱅이무침 + 사리', badge:'' },
-  morae:        { name:'닭모래주머니튀김',    price:11000, desc:'국내산 · 쫄깃바삭 닭모래주머니튀김', badge:'' },
-  ojingeo:      { name:'오징어땅콩',          price:14000, desc:'국내산 · 쫄깃한 오징어와 고소한 땅콩', badge:'' },
-  meoktae:      { name:'먹태',                price:13000, desc:'러시아산 · 불향 가득 촉촉한 먹태', badge:'' },
-  hanchi:       { name:'한치땅콩',            price:12000, desc:'베트남산 · 한치와 땅콩을 버무린 안주', badge:'' },
-  nogari:       { name:'노가리',              price:10000, desc:'중국산 · 고소하고 담백한 노가리', badge:'' },
-  jwipo:        { name:'쥐포땅콩',            price:8000,  desc:'베트남산 · 달콤쫄깃 쥐포와 땅콩', badge:'' },
+  morae:        { name:'닭모래주머니튀김',    price:11000, desc:'쫄깃바삭 닭모래주머니튀김', badge:'' },
+  ojingeo:      { name:'오징어땅콩',          price:14000, desc:'쫄깃한 오징어와 고소한 땅콩', badge:'' },
+  meoktae:      { name:'먹태',                price:13000, desc:'불향 가득 촉촉한 먹태', badge:'' },
+  hanchi:       { name:'한치땅콩',            price:12000, desc:'한치와 땅콩을 버무린 안주', badge:'' },
+  nogari:       { name:'노가리',              price:10000, desc:'고소하고 담백한 노가리', badge:'' },
+  jwipo:        { name:'쥐포땅콩',            price:8000,  desc:'달콤쫄깃 쥐포와 땅콩', badge:'' },
   hwangdo:      { name:'황도',                price:8000,  desc:'달콤한 황도 통조림 (후식)', badge:'' },
   cola500:      { name:'콜라 500ml',          price:2000,  desc:'시원한 콜라 500ml', badge:'' },
   cola125:      { name:'콜라 1.25L',          price:3000,  desc:'콜라 1.25L (PET)', badge:'' },
@@ -2395,19 +2559,19 @@ function defaultStore(){
       /* 추천 세트 */
       mk({ id:'set_yang_gol', category:'세트', name:'양념치킨 + 골뱅이사리 세트', desc:'양념치킨과 골뱅이무침의 환상 조합', price:37000, badge:'추천 세트', img:'yangnyeom', featured:true }),
       /* 치킨 (포장 가능 · [v10 #40] 실물 메뉴판 기준 / 포장 시 1마리당 -2,000원) */
-      mk({ id:'fried', category:'치킨', name:'후라이드치킨', desc:'국내산 · 바삭하게 튀겨낸 옛날식 후라이드치킨 (뼈)', price:17000, img:'fried' }),
-      mk({ id:'yangnyeom', category:'치킨', name:'양념치킨', desc:'국내산 · 달콤새콤 수제 양념 소스 치킨 (뼈)', price:18000, badge:'인기', img:'yangnyeom' }),
-      mk({ id:'banban', category:'치킨', name:'반반치킨', desc:'국내산 · 후라이드 반 + 양념 반, 한 마리로 두 가지 맛 (뼈)', price:18000, img:'banban' }),
-      mk({ id:'dakgangjeong', category:'치킨', name:'뼈가 있는 닭강정', desc:'국내산 · 바삭한 뼈 있는 닭강정', price:19000, img:'ganjang' }),
+      mk({ id:'fried', category:'치킨', name:'후라이드치킨', desc:'바삭하게 튀겨낸 옛날식 후라이드치킨 (뼈)', price:17000, img:'fried' }),
+      mk({ id:'yangnyeom', category:'치킨', name:'양념치킨', desc:'달콤새콤 수제 양념 소스 치킨 (뼈)', price:18000, badge:'인기', img:'yangnyeom' }),
+      mk({ id:'banban', category:'치킨', name:'반반치킨', desc:'후라이드 반 + 양념 반, 한 마리로 두 가지 맛 (뼈)', price:18000, img:'banban' }),
+      mk({ id:'dakgangjeong', category:'치킨', name:'뼈가 있는 닭강정', desc:'바삭한 뼈 있는 닭강정', price:19000, img:'ganjang' }),
       /* 안주·사이드 (포장 가능) */
       mk({ id:'golbaengi', category:'안주·사이드', name:'골뱅이무침+사리', desc:'새콤달콤 골뱅이무침 + 사리', price:19000, img:'anju' }),
-      mk({ id:'morae', category:'안주·사이드', name:'닭모래주머니튀김', desc:'국내산 · 쫄깃바삭 닭모래주머니튀김', price:11000, img:'cheeseball' }),
-      mk({ id:'ojingeo', category:'안주·사이드', name:'오징어땅콩', desc:'국내산 · 쫄깃한 오징어와 고소한 땅콩', price:14000, img:'anju' }),
-      mk({ id:'meoktae', category:'안주·사이드', name:'먹태', desc:'러시아산 · 불향 가득 촉촉한 먹태', price:13000, img:'anju' }),
-      mk({ id:'hanchi', category:'안주·사이드', name:'한치땅콩', desc:'베트남산 · 한치와 땅콩을 버무린 안주', price:12000, img:'anju' }),
-      mk({ id:'nogari', category:'안주·사이드', name:'노가리', desc:'중국산 · 고소하고 담백한 노가리', price:10000, img:'anju' }),
+      mk({ id:'morae', category:'안주·사이드', name:'닭모래주머니튀김', desc:'쫄깃바삭 닭모래주머니튀김', price:11000, img:'cheeseball' }),
+      mk({ id:'ojingeo', category:'안주·사이드', name:'오징어땅콩', desc:'쫄깃한 오징어와 고소한 땅콩', price:14000, img:'anju' }),
+      mk({ id:'meoktae', category:'안주·사이드', name:'먹태', desc:'불향 가득 촉촉한 먹태', price:13000, img:'anju' }),
+      mk({ id:'hanchi', category:'안주·사이드', name:'한치땅콩', desc:'한치와 땅콩을 버무린 안주', price:12000, img:'anju' }),
+      mk({ id:'nogari', category:'안주·사이드', name:'노가리', desc:'고소하고 담백한 노가리', price:10000, img:'anju' }),
       mk({ id:'donkatsu', category:'안주·사이드', name:'돈까스', desc:'바삭한 수제 돈까스', price:8000, img:'cutlet' }),
-      mk({ id:'jwipo', category:'안주·사이드', name:'쥐포땅콩', desc:'베트남산 · 달콤쫄깃 쥐포와 땅콩', price:8000, img:'anju' }),
+      mk({ id:'jwipo', category:'안주·사이드', name:'쥐포땅콩', desc:'달콤쫄깃 쥐포와 땅콩', price:8000, img:'anju' }),
       mk({ id:'hwangdo', category:'안주·사이드', name:'황도', desc:'달콤한 황도 통조림 (후식)', price:8000, img:'peach' }),
       /* 추가 옵션 ([v10 #40] 실물 메뉴판 — 양념소스 추가 500 · 땅콩추가 2,000 · 사리추가 2,000) */
       mk({ id:'add_sauce', category:'추가 옵션', name:'양념소스 추가', desc:'치킨에 곁들이는 양념소스 추가', price:500, img:'default' }),
@@ -2659,6 +2823,7 @@ function defaultShopMeta(){
     smsAuthEnabled: false,         // [v9 #34] 첫 주문 SMS 인증 (기본 OFF · 사장님 설정에서 ON/OFF)
     takeoutChickenDiscount: 2000,  // [v10 #36] 치킨 포장 할인 금액 (0/1000/2000/3000 · 기본 2000)
     receiptPhoneFull: false,       // [v12 #49] 영수증 전화번호 전체 표출 (false = 비표출 010-****-1234 · 뒤 4자리는 항상 표시)
+    reserveOn: true,               // [v18 #103] 매장 예약 접수 ON/OFF (false = 만석·예약 불가 · __shop_meta__ 동기화)
     gpsHallRestrict: true,         // [v13 #58] 홀 주문 매장 20m 제한 (기본 ON · 대표 해제 가능)
     gpsV13: false,                 // [v13 #58] 홀 주문 GPS 반경 20m 1회 마이그레이션 완료 플래그
     stockWarn: false,              // [v16 #76] 재고 부족 경고(관리 메뉴 배지 · 부족 자동 팝업) ON/OFF — 기본 OFF (재고 차감·품절은 항상 동작)
@@ -2702,6 +2867,7 @@ function normalizeShopMeta(m){
   o.smsAuthEnabled = !!m.smsAuthEnabled;   // [v9 #34] 첫 주문 SMS 인증 ON/OFF (기본 OFF)
   o.takeoutChickenDiscount = (m.takeoutChickenDiscount != null && TAKEOUT_DISCOUNT_OPTIONS.includes(Number(m.takeoutChickenDiscount))) ? Number(m.takeoutChickenDiscount) : TAKEOUT_DISCOUNT_DEFAULT;   // [v10 #36]
   o.receiptPhoneFull = !!m.receiptPhoneFull;   // [v12 #49] 영수증 전화번호 전체 표출 여부 (뒤 4자리는 항상 표시)
+  o.reserveOn = (m.reserveOn === false) ? false : true;   // [v18 #103] 예약 접수 ON/OFF (기본 ON)
   o.gpsHallRestrict = (m.gpsHallRestrict === false) ? false : true;   // [v13 #58] 홀 주문 GPS 20m 제한 (기본 ON)
   o.gpsV13 = !!m.gpsV13;   // [v13 #58] 홀 주문 GPS 반경 20m 1회 마이그레이션 완료 플래그
   o.stockWarn = !!m.stockWarn;   // [v16 #76] 재고 부족 경고 ON/OFF (기본 OFF)
@@ -3236,7 +3402,7 @@ const ui = {
   phoneWarnBypass: new Set(),  // #44 경고를 확인하고 진행하기로 한 주문
   // [v14]
   tabletView: 'board',         // #59/#61 사장님 태블릿 하위 화면: board | pos | tables
-  pos: { orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', pay:'UNPAID', error:'' },   // #59 포스 입력 · [v16 #77] 기본 '미결제(나중 결제)'
+  pos: { orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', pay:'UNPAID', error:'', last4:'', custLabel:'' },   // #59 포스 입력 · [v16 #77] 기본 '미결제(나중 결제)' · [v18 #104] 뒷 4자리/단골 표시
   kiosk: { step:'start', orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', error:'', lastOrderNo:null, lastTotal:0, deadline:0, tickTimer:null },   // #66 키오스크
   v14BackForwardRestore: false   // #63 팝업 닫기 후 history.forward()로 가드 항목 복귀 중
 };
@@ -4182,7 +4348,7 @@ function renderEntryOverlay(){
   let html = '';
   if(!businessStatus().open){ /* [v9 #32] 영업 마감 중에는 진입·테이블 선택 팝업 숨김 (메뉴 구경만) */ }
   else if(ui.tablePicker){
-    const btns = v15TableMeta().filter(t => !t.hidden).map(t => `<button class="table-btn ${ui.tableNumber === t.no ? 'on' : ''}${t.reserved ? ' reserved' : ''}${t.group ? ' group' : ''}" data-action="pick-table" data-table="${t.no}" type="button" aria-pressed="${ui.tableNumber === t.no ? 'true' : 'false'}">${esc(t.name || (t.no + '번'))}${t.reserved ? '<small>📌 예약석</small>' : (t.group ? '<small>단체석</small>' : '')}</button>`).join('');
+    const btns = v15TableMeta().filter(t => !t.hidden).map(t => `<button class="table-btn ${ui.tableNumber === t.no ? 'on' : ''}${t.reserved ? ' reserved' : ''}${t.group ? ' group' : ''}" data-action="pick-table" data-table="${t.no}" type="button" aria-pressed="${ui.tableNumber === t.no ? 'true' : 'false'}">${esc(t.name || (t.no + '번'))}${t.reserved ? '<small>📌 ' + esc(t.reservedNote ? v18ResNoteLabel(t.reservedNote) : '예약석') + '</small>' : (t.group ? '<small>단체석</small>' : '')}</button>`).join('');   /* [v18 #101] 예약 9874번 */
     html = `<div class="popup-card table-card" id="tablePickerBox" role="dialog" aria-modal="true" aria-label="테이블 번호 선택">
       <div class="pp-ring">🪑</div>
       <div class="pp-tag">매장 식사 · 테이블 선택</div>
@@ -4227,10 +4393,12 @@ function renderEntryOverlay(){
         <div class="pp-ring">📍</div>
         <div class="pp-tag">GPS 위치 확인 불가 · 수동 선택</div>
         <div class="pp-title" id="geoEntryTitle">매장 식사인가요,<br>포장인가요?</div>
-        <div class="pp-sub">${reason} 매장 안이라면 [매장 식사], 가져가실 거면 [포장 주문]을 골라 주세요.</div>
+        <div class="pp-sub">${reason} 위치가 확인되면 홀(매장 식사) 주문을 할 수 있어요. 포장 주문은 위치 없이도 바로 가능합니다.</div>
+        <div class="v18-gps-lock-note" id="v18GpsHallLockNote">📍 위치 허용 후 다시 시도해 주세요 (안 되시면 카운터에 말씀해 주세요)</div>
         <div class="entry-actions">
-          <button class="entry-btn dinein" id="geoChooseDinein" data-action="geo-choose-dinein" type="button">🪑 매장 식사 (홀 · 테이블 선택)</button>
+          <button class="entry-btn dinein v18-locked" id="geoChooseDinein" data-action="geo-choose-dinein" type="button" aria-disabled="true" disabled>🪑 매장 식사 (위치 허용 필요)</button>
           <button class="entry-btn takeout" id="geoChooseTakeout" data-action="geo-choose-takeout" type="button">🥡 포장 주문</button>
+          <button class="entry-btn ghost v18-geo-recheck" id="v18GeoRecheckBtn" data-action="geo-recheck" type="button">📍 위치 다시 확인</button>
         </div>
       </div>`;
     }
@@ -4382,6 +4550,8 @@ function renderCustomer(){
     }
   }
   v17RenderAddHomeBar();   // [v17 #82] 홈 화면 추가 1줄 안내
+  v18SyncReserveClosed();   // [v18 #103] 예약 접수 OFF → 고객 [📅 매장 예약] 잠금 + 안내 표시
+  v18SyncHallSwitch();   // [v18 #98] GPS 미승인 시 홀 전환 잠금 표시
   renderReorderCard();   // [v9 #35] 내 폰 번호 기반 다시 주문하기 카드 (포장 메뉴 맨 위)
   renderFeaturedSet();
   renderMenuList();
@@ -4719,6 +4889,14 @@ function renderPhonePopup(){
       if(!ownerCancelTarget || (o.cancelledAt || 0) > (ownerCancelTarget.cancelledAt || 0)) ownerCancelTarget = o;
     }
   }
+  /* [v18 #102] 예약·대량 확인 완료(res-done→picked) → 확인 전까지 예약 확정 팝업 1회 */
+  const v18rAck = v18ResConfirmAckLoad();
+  let resDoneTarget = null;
+  for(const o of my){
+    if(isReservationOrder(o) && o.status === 'picked' && !v18rAck[o.id]){
+      if(!resDoneTarget || (o.pickedAt || 0) > (resDoneTarget.pickedAt || 0)) resDoneTarget = o;
+    }
+  }
   let key = '', html = '', kind = '';
   // [v6.1] renderKey 는 '화면에 실제로 보이는 값'만으로 만든다.
   //   (폴링 메타데이터·단순 타임스탬프·새로 생성되는 값은 제외 → 같은 화면이면 key 불변 → 깜박임 0)
@@ -4729,6 +4907,10 @@ function renderPhonePopup(){
     key = 'v17cancel:' + [ownerCancelTarget.id, ownerCancelTarget.no, ownerCancelTarget.cancelReason || '', fmtTime(ownerCancelTarget.cancelledAt), state.store.phone || ''].join('|');
     html = v17OwnerCancelPopupHTML(ownerCancelTarget);
     kind = 'ownerCancel';
+  } else if(resDoneTarget){
+    key = 'v18resdone:' + [resDoneTarget.id, resDoneTarget.no, fmtTime(resDoneTarget.pickupAt), state.store.phone || '', String(v18ResConfirmTableInfo(resDoneTarget).no || '')].join('|');
+    html = v18ResConfirmPopupHTML(resDoneTarget);
+    kind = 'resConfirm';
   } else if(readyTarget){
     key = 'ready:' + [readyTarget.id, isHallPopup(readyTarget) ? 'HALL' : 'TAKEOUT',
            isHallPopup(readyTarget) ? (readyTarget.tableNumber || '') : (readyTarget.last4 || ''),
@@ -4767,7 +4949,7 @@ function renderPhonePopup(){
     overlay.dataset.renderKey = key;
   }
   if(overlay.dataset.kind !== kind) overlay.dataset.kind = kind;
-  const popupOrderId = ownerCancelTarget ? ownerCancelTarget.id : (readyTarget ? readyTarget.id : (acceptTarget ? acceptTarget.id : ''));
+  const popupOrderId = ownerCancelTarget ? ownerCancelTarget.id : (resDoneTarget ? resDoneTarget.id : (readyTarget ? readyTarget.id : (acceptTarget ? acceptTarget.id : '')));
   if(overlay.dataset.orderId !== popupOrderId) overlay.dataset.orderId = popupOrderId;
   if(key !== ui.lastPopupKey){
     ui.lastPopupKey = key;
@@ -5037,6 +5219,7 @@ function renderTablet(){
   renderTableTotalBar();   // #7 🪑 테이블별 합계 요약 바 (미결제 홀 주문이 있을 때만 노출)
   renderCancelNoticeBar();   // [v7 #30] 고객 취소 주문 배너 (취소됨 배지 · 재고 복구 · 매출 제외)
   v17RenderGroupBoard();   // [v17 #84] 단체주문(포장 대량·매장 예약)도 주문접수 화면에 바로 노출
+  v18RenderReserveBar();   // [v18 #101] 📌 예약 현황 요약 바 · [v18 #103] 예약 접수 ON/OFF 스위치
 
   const colNew = kitchenOrders.filter(o => o.status === 'new').sort((a,b) => b.createdAt - a.createdAt);
   const colCook = kitchenOrders.filter(o => o.status === 'cooking').sort((a,b) => (a.acceptedAt || 0) - (b.acceptedAt || 0));
@@ -5065,16 +5248,18 @@ function renderTablet(){
     ['new', '미접수', colNew.length],
     ['cooking', '조리중', colCook.length],
     ['ready', '픽업대기', colReady.length],
-    ['done', '완료', finished.length]
+    ['done', '완료', finished.length],
+    ['cancel', '취소 이력', cancelledOrders.length]   // [v18 #91] 취소 이력만 따로 보기
   ];
   const fcEl = document.getElementById('statusFilterChips');
   if(fcEl) fcEl.innerHTML = filterChips.map(([k, label, n]) =>
     `<button class="tf-chip ${tFilter === k ? 'on' : ''}" data-action="status-filter" data-filter="${k}" type="button" aria-pressed="${tFilter === k ? 'true' : 'false'}">${label} <b>${n}</b></button>`).join('');
   const tabColsEl = document.getElementById('tabCols');
-  if(tabColsEl) tabColsEl.className = 'tab-cols' + (tFilter !== 'all' ? ' filter-' + tFilter : '');
+  if(tabColsEl) tabColsEl.className = 'tab-cols' + (tFilter !== 'all' ? ' filter-' + (tFilter === 'cancel' ? 'done' : tFilter) : '');   // [v18 #91] 취소 이력 필터 → 완료 컬럼에 취소만
   const doneBody = document.getElementById('colDoneBody');
   if(doneBody){
-    doneBody.innerHTML = finished.length ? finished.slice(0, 40).map(o => {
+    const v18DoneRows = (tFilter === 'cancel') ? finished.filter(o => o.status === 'cancelled') : finished;   // [v18 #91] 취소 이력만 모아 보기
+    doneBody.innerHTML = v18DoneRows.length ? v18DoneRows.slice(0, 40).map(o => {
       const isHallDone = o.orderType === 'DINE_IN';
       const isNs = o.status === 'noshow';
       const isCancel = o.status === 'cancelled';   // [v7 #30] 고객 취소 주문 — 완료 목록에 취소됨 배지로 보관
@@ -5087,7 +5272,7 @@ function renderTablet(){
         <span class="done-items">${esc((o.items[0] ? o.items[0].name + ' × ' + o.items[0].qty : '') + (o.items.length > 1 ? ` 외 ${o.items.length - 1}건` : ''))}</span>
         <span class="done-meta">${o.total.toLocaleString()}원 · ${metaTxt}</span>
       </div>`;
-    }).join('') : '<div class="empty-col">완료된 주문이 없어요</div>';
+    }).join('') : '<div class="empty-col">' + (tFilter === 'cancel' ? '취소된 주문이 없어요' : '완료된 주문이 없어요') + '</div>';
   }
   const dcEl = document.getElementById('colDoneCount'); if(dcEl) dcEl.textContent = finished.length;
   const pd = document.getElementById('pickedDetails');
@@ -5179,6 +5364,9 @@ function collapsedCardHTML(o){
       ? `<button class="btn green co-mini-action" data-action="picked" data-order-id="${esc(o.id)}" type="button">🍽 서빙 완료</button>`
       : `<button class="btn green co-mini-action" data-action="picked" data-order-id="${esc(o.id)}" type="button">✅ 수령 완료</button>`;
   }
+  if(v18IsNoCookOrder(o) && ['new','cooking','ready'].includes(o.status)){
+    actionBtn = `<button class="btn green co-mini-action v18-nocook-btn" data-action="v18-nocook-complete" data-order-id="${esc(o.id)}" type="button">✅ 확인</button>`;
+  }
   const cRisk = orderRiskBadgesHTML(o);   // [v9 #34] 접힌 카드에도 첫 주문·고액·노쇼 경고 유지
   const cDisc = (!isHall && (Number(o.takeoutDiscount) || 0) > 0) ? `<span class="co-sum-disc" data-order-discount="1">포장 할인 -${Number(o.takeoutDiscount).toLocaleString()}원</span>` : '';   // [v10 #36]
   const cTableBtn = (isHall && ['new','cooking','ready'].includes(o.status)) ? `<button class="btn gray co-mini-action co-table-change" data-action="open-table-change" data-order-id="${esc(o.id)}" type="button" title="테이블 번호 변경 (사장님 전용)">🪑 테이블 변경</button>` : '';   // [v10 #38]
@@ -5263,6 +5451,11 @@ function orderCardHTML(o){
         <div class="co-btns"><button class="btn green" data-action="picked" data-order-id="${esc(o.id)}" type="button">✅ 수령 완료</button></div>
         <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button>${noshowButtonsHTML(o)}${ownerCancelBtnHTML(o)}</div>`;
     }
+  }
+  if(v18IsNoCookOrder(o) && ['new','cooking','ready'].includes(o.status)){
+    actions = `<div class="co-time-row"><span class="co-time-info">🍹 비조리(주류·음료) 주문 · [확인] 1탭으로 바로 완료</span></div>
+      <div class="co-btns"><button class="btn green v18-nocook-btn" data-action="v18-nocook-complete" data-order-id="${esc(o.id)}" type="button">✅ 확인</button></div>
+      <div class="co-btns secondary"><button class="btn gray" data-action="reprint" data-order-id="${esc(o.id)}" type="button">재인쇄</button>${ownerCancelBtnHTML(o)}</div>`;
   }
   const pay = o.payment || { method:'ONSITE', status:'UNPAID' };
   const typeBanner = isHall
@@ -5487,6 +5680,11 @@ function renderModal(){
   else if(t === 'v15Reserved') renderV15ReservedModal();
   else if(t === 'v15Cancel') renderV15CancelModal();
   else if(t === 'v17TodayGroup') renderV17TodayGroupModal();   // [v17 #85] 당일 오픈 단체주문·예약 확인 팝업
+  /* [v18] */
+  else if(t === 'v18Confirm') renderV18ConfirmModal();
+  else if(t === 'v18CustStock') renderV18CustStockModal();
+  else if(t === 'v18ReserveStatus') renderV18ReserveStatusModal();
+  else if(t === 'v18PosMatch') renderV18PosMatchModal();
   else { ui.modal = null; closeModalRoot(); return; }
   if(mdRoot.dataset.v17ModalType !== t) mdRoot.dataset.v17ModalType = t;
   if(__v17Scroll.length) mmScrollRestore(__v17Scroll);   // [v17 #83] 재렌더 후 스크롤 복원
@@ -5626,6 +5824,10 @@ function renderMenuManageModal(){
   let formHtml = '';
   if(f){
     const editing = !!f.menuId;
+    /* [v18 #96/#97] 스티커(배지) · 선택 옵션(extraGroups) 편집 상태 */
+    const v18fm = editing ? findMenu(f.menuId) : null;
+    if(f.badge == null) f.badge = v18fm ? String(v18fm.badge || '') : '';
+    if(f.extra == null) f.extra = v18fm ? deepClone(v18fm.extraGroups || []) : [];
     const catOpts = menuCategories();
     if(f.category && !catOpts.includes(f.category)) catOpts.push(f.category);
     const preview = f.photo
@@ -5659,6 +5861,8 @@ function renderMenuManageModal(){
             <label class="mm-check"><input id="mfSpice" type="checkbox" ${f.spiceEnabled ? 'checked' : ''}> 매운맛 선택 (기본/매운맛/불맛 +1,000원)</label>
             <label class="mm-check"><input id="mfAddon" type="checkbox" ${f.addonEnabled ? 'checked' : ''}> 추가 선택 (소스·무·음료 추가)</label>
           </div></div>
+        <div class="mm-field full"><label>스티커(배지)</label>${v18BadgeFormHTML(f)}</div>   <!-- [v18 #97] -->
+        <div class="mm-field full"><label>선택 옵션 관리 (세부 옵션)</label>${v18ExtraGroupsFormHTML(f)}</div>   <!-- [v18 #96] -->
       </div>
       ${f.error ? `<div class="mm-error" id="mmFormError">${esc(f.error)}</div>` : ''}
       <div class="mm-form-actions">
@@ -5889,6 +6093,7 @@ function reserveGeoSim(km){
 function submitReserve(){
   const md = ui.modal;
   if(!md || md.type !== 'reserve') return;
+  if(!v18ReserveOn()){ md.error = '현재 매장 만석으로 예약이 마감되었습니다 (📞 031-938-7447)'; renderModal(); return; }   // [v18 #103]
   const arriveAt = new Date(md.date + 'T' + (md.time || '00:00')).getTime();
   const party = Number(md.party);
   const phoneRaw = String(md.phone || '').trim();
@@ -7319,6 +7524,8 @@ function saveMenuForm(){
     m.takeout = f.takeout !== false;
     m.takeoutDiscount = !!f.takeoutDiscount;   // [v12 #51] 메뉴별 포장 할인 적용/제외
     m.boneEnabled = !!f.boneEnabled; m.boneExtra = boneExtra; m.spiceEnabled = !!f.spiceEnabled; m.addonEnabled = !!f.addonEnabled;
+    m.badge = String(f.badge || '').trim().slice(0, 12);   // [v18 #97] 스티커(배지)
+    m.extraGroups = v18CleanExtraGroups(f.extra);   // [v18 #96] 선택 옵션(extraGroups) → options_json.extraGroups
     if(f.photoChanged) m.photo = f.photo || null;
     md.form = null;
     pushState();
@@ -7327,8 +7534,8 @@ function saveMenuForm(){
   } else {
     const m = {
       id: 'm_' + Date.now().toString(36) + Math.random().toString(36).slice(2,5),
-      category: f.category, name, desc, price, badge:'', img:'default', photo: f.photo || null, soldOut:false, takeout: f.takeout !== false, takeoutDiscount: !!f.takeoutDiscount, featured:false, hidden:false,
-      boneEnabled: !!f.boneEnabled, boneExtra: boneExtra || 0, spiceEnabled: !!f.spiceEnabled, addonEnabled: !!f.addonEnabled, extraGroups:[]
+      category: f.category, name, desc, price, badge: String(f.badge || '').trim().slice(0, 12), img:'default', photo: f.photo || null, soldOut:false, takeout: f.takeout !== false, takeoutDiscount: !!f.takeoutDiscount, featured:false, hidden:false,
+      boneEnabled: !!f.boneEnabled, boneExtra: boneExtra || 0, spiceEnabled: !!f.spiceEnabled, addonEnabled: !!f.addonEnabled, extraGroups: v18CleanExtraGroups(f.extra)
     };
     state.store.menus.push(m);
     md.form = null;
@@ -7364,6 +7571,12 @@ function toggleMenuTakeout(id){
 /* [v10 #37] toggleMenuHidden 은 아래 [v10] 헬퍼 구역에 정의 (pushState → v8.1 스크롤 유지 헬퍼 그대로 작동) */
 function setHoursMode(mode){
   if(!HOURS_MODES.includes(mode)) return;
+  /* [v18 #100] 오늘 임시 휴무(singleDates)가 강제 열기보다 우선 → 확인 팝업 후 해제 + FORCE_OPEN */
+  if(mode === 'open'){
+    const v18h = normalizeHoliday(state.store.holiday);
+    const v18k = dateKeyOf(Date.now());
+    if(v18h.singleDates.includes(v18k)){ ui.modal = { type:'v18Confirm', kind:'holidayOpen', dateKey:v18k }; renderModal(); return; }
+  }
   state.store.hours = normalizeHours(Object.assign({}, state.store.hours, { mode }));
   pushState();
   v17MaybeShowTodayGroupPopup(true);   // [v17 #85] 영업 오픈(강제 열기/자동) 시 오늘 단체주문·예약 확인 팝업
@@ -9369,6 +9582,7 @@ function renderPosView(){
     t: p.orderType, tb: p.tableNumber, cat: p.cat, pay: p.pay, err: p.error, tc: Math.max(1, Number(state.store.tableCount) || 12),
     co: p.cartOpen ? 1 : 0,   // [v15 #68] 세로 화면 장바구니 펼침 상태
     tm: v15TableMeta().map(t => [t.no, t.name, t.hidden, t.group, t.reserved]),   // [v15 #71] 테이블 이름·예약석
+    l4: String(p.last4 || ''), ph: String(p.phone || ''), cl: String(p.custLabel || ''),   // [v18 #104] 뒷 4자리·전화·단골 표시
     m: menus.map(m => [m.id, m.name, Number(m.price) || 0, !!m.soldOut, m.takeout !== false, m.category || '', getOptionGroups(m).length]),
     c: (p.cart || []).map(l => [l.key, l.qty, l.unitPrice, l.name, l.options])
   });
@@ -9399,6 +9613,11 @@ function renderPosView(){
         ${takeout ? `<div class="pos-sum-row disc"><span>포장 할인(치킨 ${discQty}마리)</span><span>-${disc.toLocaleString()}원</span></div>` : ''}
         <div class="pos-total-row"><span>합계</span><strong id="posTotal">${tot.toLocaleString()}원</strong></div>
       </div>
+      <div class="v18-pos-l4" id="v18PosLast4Box">
+        <div class="v18-pos-l4-head"><span>📞 전화번호 뒷 4자리</span><b class="v18-pos-l4-display" id="v18PosLast4Display">${esc(String(p.last4 || '').padEnd(4, '＿'))}</b></div>
+        <div class="v18-pos-l4-grid">${['1','2','3','4','5','6','7','8','9'].map(k => `<button class="v18-pos-key" data-action="v18-pos-key" data-key="${k}" type="button">${k}</button>`).join('')}<button class="v18-pos-key del" data-action="v18-pos-key" data-key="del" type="button">⌫ 지우기</button><button class="v18-pos-key" data-action="v18-pos-key" data-key="0" type="button">0</button><button class="v18-pos-key clr" data-action="v18-pos-key" data-key="clear" type="button">C</button></div>
+        <div class="v18-pos-l4-note">4자리를 누르면 이전 주문에서 같은 뒷 4자리를 자동 검색해요 · 신규 손님은 뒷 4자리만으로 접수 가능${p.custLabel ? ` · <span class="v18-pos-chip" id="v18PosCustChip">${esc(p.custLabel)}</span>` : ''}</div>
+      </div>   <!-- [v18 #104] 뒷 4자리 숫자패드 -->
       <div class="pos-inputs">
         <input id="posPhoneInput" type="tel" inputmode="numeric" placeholder="연락처 (선택)" value="${esc(p.phone || '')}" aria-label="연락처 (선택)" autocomplete="off">
         <input id="posNoteInput" type="text" placeholder="요청 메모 (선택)" value="${esc(p.note || '')}" maxlength="120" aria-label="요청 메모 (선택)" autocomplete="off">
@@ -9448,7 +9667,9 @@ function posSubmit(){
   }
   const raw = String(p.phone || '').trim();
   const digits = raw.replace(/\D/g, '');
+  const v18code = String(p.last4 || '').replace(/\D/g, '').slice(-4);   // [v18 #104] 뒷 4자리 숫자패드
   if(digits){ const pc = phoneCheck(raw); if(!pc.ok){ p.error = pc.msg || PHONE_GUIDE_MSG; renderPosView(); return false; } }
+  if(!digits && !v18code && (p.custLabel || '').indexOf('신규') >= 0){ p.error = '뒷 4자리를 입력해 주세요.'; renderPosView(); return false; }
   const now = Date.now();
   const subtotal = v14CartSubtotal(p.cart);
   const disc = v14CartDiscount(p.cart, p.orderType);
@@ -9461,7 +9682,7 @@ function posSubmit(){
     channel: 'PHONE',   // 카운터(전화·현장) 직원 직접 입력
     orderType: dinein ? 'DINE_IN' : 'TAKEOUT',
     tableNumber: dinein ? Number(p.tableNumber) : null,
-    phone: raw, phoneNorm: digits, last4: digits.length >= 4 ? digits.slice(-4) : '',
+    phone: digits ? raw : '', phoneNorm: digits.length >= 4 ? digits : '', last4: digits.length >= 4 ? digits.slice(-4) : v18code,   // [v18 #104] 뒷 4자리만으로도 접수 가능
     items: p.cart.map(l => ({ menuId: l.menuId, category: l.category || (findMenu(l.menuId) || {}).category || '', name: l.name, basePrice: l.basePrice, unitPrice: l.unitPrice, qty: l.qty,
       options: (l.options || []).map(o => ({ label: o.label, price: o.price })), immediate: false, quickSaleId: null })),
     total, subtotal, takeoutDiscount: disc, takeoutDiscountPerUnit: disc > 0 ? takeoutDiscountSetting() : 0,
@@ -9478,6 +9699,7 @@ function posSubmit(){
   const prevSeq = state.receiptView.seq || 0;
   state.receiptView = { orderId: order.id, kind: 'auto', seq: prevSeq + 1 };
   p.cart = []; p.note = ''; p.error = ''; p.cartOpen = false; p.pay = 'UNPAID';   // [v15 #68] · [v16 #77] 다음 주문은 다시 미결제 기본
+  p.last4 = ''; p.custLabel = '';   // [v18 #104] 다음 손님을 위해 뒷 4자리 초기화
   const noteEl = document.getElementById('posNoteInput'); if(noteEl) noteEl.value = '';
   const host = document.getElementById('posView'); if(host) host.dataset.sig = '';
   pushState();
@@ -9650,7 +9872,9 @@ function kitchenCardHTML(o){
   const isHall = o.orderType === 'DINE_IN';
   const items = (o.items || []).map(it => `<div class="kv-item"><span>${esc(it.name)}${it.immediate ? ' ⚡' : ''}</span><b>× ${it.qty}</b></div>`).join('');
   let btns = '';
-  if(o.status === 'new'){
+  if(v18IsNoCookOrder(o)){
+    btns = `<div class="kv-btns"><button class="kv-btn ready v18-nocook-btn" data-action="v18-nocook-complete" data-order-id="${esc(o.id)}" type="button">✅ 확인 (비조리)</button></div>`;   // [v18 #107]
+  } else if(o.status === 'new'){
     btns = `<div class="kv-btns"><button class="kv-btn start" data-action="kitchen-start" data-order-id="${esc(o.id)}" type="button">🔥 조리 시작</button></div>`;
   } else if(!o.immediate && !o.cookStartedAt){
     btns = `<div class="kv-btns"><button class="kv-btn start" data-action="start-cooking" data-order-id="${esc(o.id)}" type="button">🔥 조리 시작</button></div>`;
@@ -10166,7 +10390,7 @@ function v15TableHide(no){
 function v15PosTableBtnsHTML(p){
   return v15TableMeta().filter(t => !t.hidden).map(t => {
     const on = Number(p.tableNumber) === t.no;
-    return `<button class="pos-tb ${on ? 'on' : ''}${t.reserved ? ' reserved' : ''}${t.group ? ' group' : ''}" data-action="pos-table" data-table="${t.no}" type="button" aria-pressed="${on ? 'true' : 'false'}">${esc(t.name || (t.no + '번'))}${t.reserved ? ' 📌' : ''}</button>`;
+    return `<button class="pos-tb ${on ? 'on' : ''}${t.reserved ? ' reserved' : ''}${t.group ? ' group' : ''}" data-action="pos-table" data-table="${t.no}" type="button" aria-pressed="${on ? 'true' : 'false'}">${esc(t.name || (t.no + '번'))}${t.reserved ? (' 📌' + (t.reservedNote ? ' ' + esc(v18ResNoteLabel(t.reservedNote)) : '')) : ''}</button>`;
   }).join('');
 }
 function v15SelectCustomerTable(tno){
@@ -10203,7 +10427,7 @@ function renderTableViewV15(){
     const label = esc(t.name || `${t.no}번`);
     const sub = t.name ? `<span class="tm-no-sub">테이블 ${t.no}</span>` : '';
     const badges = `${t.group ? '<span class="tm-badge group">단체석</span>' : ''}${t.reserved ? '<span class="tm-badge reserved">📌 예약석</span>' : ''}`;
-    const note = (t.reserved && t.reservedNote) ? `<span class="tm-res-note">${esc(t.reservedNote)}</span>` : '';
+    const note = (t.reserved && t.reservedNote) ? `<span class="tm-res-note">${esc(v18ResNoteLabel(t.reservedNote))}</span>` : '';   /* [v18 #101] 예약 9874번 */
     const rCls = `${t.reserved ? ' reserved' : ''}${t.group ? ' group' : ''}`;
     if(g){
       const allPaid = g.orders.every(o => (o.payment || {}).status === 'PAID');
@@ -10257,7 +10481,7 @@ function renderTableSheetModalV15(){
     <div class="modal-card ts-modal" id="tableSheetModal" data-table="${t}" role="dialog" aria-modal="true" aria-label="테이블 ${t}번 메뉴">
       <div class="modal-head"><h3>🪑 ${esc(label)}${meta.name ? ` <small class="ts-head-no">테이블 ${t}</small>` : ''}</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
       <div class="modal-body">
-        <div class="v15-ts-tags">${meta.group ? '<span class="tm-badge group">단체석</span>' : ''}${meta.reserved ? '<span class="tm-badge reserved">📌 예약석</span>' : ''}${meta.reserved && meta.reservedNote ? `<span class="tm-res-note">${esc(meta.reservedNote)}</span>` : ''}</div>
+        <div class="v15-ts-tags">${meta.group ? '<span class="tm-badge group">단체석</span>' : ''}${meta.reserved ? '<span class="tm-badge reserved">📌 예약석</span>' : ''}${meta.reserved && meta.reservedNote ? `<span class="tm-res-note">${esc(v18ResNoteLabel(meta.reservedNote))}</span>` : ''}</div>
         ${g ? `<div class="tt-modal-summary v16-ts-sum" id="tableSheetSummary"><span class="v16-ts-cnt">🍽 ${cnt}건</span><span class="v16-ts-total">합계 <b id="tableSheetTotal">${tot.toLocaleString()}원</b></span>${allPaid ? '<span class="v16-ts-paid" id="tableSheetPaidBadge">✅ 결제완료</span>' : `<span class="v16-ts-unpaid" id="tableSheetUnpaidBadge">⏳ 미결제 ${unpaidOrders.length}건 <b>${unpaidAmt.toLocaleString()}원</b></span>`}</div>
           <div class="ts-orders">${rows}</div>
           <div class="ts-actions">
@@ -10388,7 +10612,8 @@ function v15OwnerCancelOpen(orderId){
   if(!['new','cooking','ready'].includes(o.status)){ toast('이미 완료되었거나 취소된 주문이에요.'); return; }
   const md = ui.modal;
   const fromTable = (md && md.type === 'tableSheet' && md.tableNumber != null) ? Number(md.tableNumber) : null;
-  ui.modal = { type:'v15Cancel', orderId: o.id, reason:'', error:'', fromTable };
+  const fromRes = !!(md && md.type === 'reservations');   // [v18 #93] 단체 예약 목록에서 취소 → 목록으로 복귀
+  ui.modal = { type:'v15Cancel', orderId: o.id, reason:'', error:'', fromTable, fromRes };
   renderModal();
 }
 function renderV15CancelModal(){
@@ -10422,6 +10647,7 @@ function v15OwnerCancelConfirm(orderId, reasonArg){
   if(!['new','cooking','ready'].includes(o.status)){ toast('이미 완료되었거나 취소된 주문이에요.'); ui.modal = null; renderModal(); return false; }
   const reason = String((reasonArg != null ? reasonArg : ((md && md.reason) || '')) || '기타');
   const fromTable = (md && md.type === 'v15Cancel') ? md.fromTable : null;
+  const fromRes = !!(md && md.type === 'v15Cancel' && md.fromRes);   // [v18 #93]
   const now = Date.now();
   o.status = 'cancelled';
   o.cancelledAt = now;
@@ -10431,7 +10657,7 @@ function v15OwnerCancelConfirm(orderId, reasonArg){
   if(ui.openTimePanels) ui.openTimePanels.delete(o.id);
   if(ui.expandedCards) ui.expandedCards.delete(o.id);
   if(ui.noshowConfirmId === o.id) ui.noshowConfirmId = null;
-  ui.modal = null;
+  ui.modal = fromRes ? { type:'reservations' } : null;   // [v18 #93] 예약 목록에서 취소하면 목록으로 복귀
   pushState();
   if(fromTable) v15OpenTableSheet(fromTable);   // 테이블 상세에서 취소한 경우 같은 테이블 상세로 복귀
   toast(`⛔ #${o.no} 주문을 취소했어요 (${reason})${restored ? ' · 사용 재고를 1회 복구했어요' : ''}`);
@@ -10871,6 +11097,791 @@ document.addEventListener('focusout', (e) => {
   }
   try{ el.dispatchEvent(new Event('input', { bubbles: true })); }catch(err){}
 });
+/* ═══════════════════════════════════════════════════════════════
+   [v18] (2027-01-02) #91~#107
+   #91 취소 알림 확인/삭제 + 취소 이력 필터 · #92 관리 메뉴 대표자 복귀 + 버전 표시
+   #93 단체 예약 취소·숨김 · #94 고객&재고관리(고객 관리 · 재고 관리 탭) · #95 연출 안내
+   #96 선택 옵션(extraGroups) 편집 · #97 스티커(배지) 원탭 · #98 GPS 미승인 홀 잠금
+   #99 메뉴명 +20% · #100 임시 휴무 해제 확인 · #101 예약 현황 요약 바 · #102 예약 확정 팝업
+   #103 예약 접수 ON/OFF · #104 포스 뒷 4자리 자동매칭 · #105 원산지 접두사 제거
+   #106 가격 줄바꿈 고정 · #107 비조리(주류·음료) 1탭 확인
+   ═══════════════════════════════════════════════════════════════ */
+const V18_CANCEL_ACK_KEY = 'chicken_v18_cancel_notice_ack_v1';
+const V18_RES_HIDDEN_KEY = 'chicken_v18_res_hidden_v1';
+const V18_RES_CONFIRM_ACK_KEY = 'chicken_v18_res_confirm_ack_v1';
+
+/* ── [v18 #91] 주문 취소 알림 — 확인/삭제(배너에서 숨김 · DB 기록 보존) + 취소 이력 유지 ── */
+function v18CancelAckLoad(){
+  try{ const o = JSON.parse(localStorage.getItem(V18_CANCEL_ACK_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+}
+function v18CancelAck(orderId){
+  const m = v18CancelAckLoad(); m[String(orderId)] = Date.now();
+  try{ localStorage.setItem(V18_CANCEL_ACK_KEY, JSON.stringify(m)); }catch(e){}
+  renderTablet();
+  return true;
+}
+function v18CancelAckAll(){
+  const now = Date.now();
+  const list = state.orders.filter(o => !isReservationOrder(o) && o.status === 'cancelled' && sameDay(o.cancelledAt || o.createdAt, now));
+  const m = v18CancelAckLoad(); list.forEach(o => { m[String(o.id)] = now; });
+  try{ localStorage.setItem(V18_CANCEL_ACK_KEY, JSON.stringify(m)); }catch(e){}
+  renderTablet();
+  toast('⛔ 취소 알림을 모두 확인 처리했어요 · 취소 이력은 [완료] 탭과 [취소 이력 보기]에 남아 있어요');
+  return true;
+}
+function renderCancelNoticeBar(){
+  const el = document.getElementById('cancelNoticeBar');
+  if(!el) return;
+  const now = Date.now();
+  const all = state.orders.filter(o => !isReservationOrder(o) && o.status === 'cancelled' && sameDay(o.cancelledAt || o.createdAt, now))
+    .sort((a,b) => (b.cancelledAt || 0) - (a.cancelledAt || 0));
+  const ack = v18CancelAckLoad();
+  const list = all.filter(o => !ack[String(o.id)]);
+  if(!list.length){
+    if(!el.classList.contains('hidden')) el.classList.add('hidden');
+    if(el.innerHTML) el.innerHTML = '';
+    return;
+  }
+  if(el.classList.contains('hidden')) el.classList.remove('hidden');
+  el.innerHTML = `<div class="cnb-head">⛔ 주문 취소 알림 <small>취소된 주문 · 매출·통계에서 제외</small>
+      <span class="cnb-head-btns"><button class="cnb-mini hist" id="v18CancelHistBtn" data-action="v18-cancel-history" type="button">취소 이력 보기</button><button class="cnb-mini ack" id="v18CancelAckAllBtn" data-action="v18-cancel-ack-all" type="button">모두 확인</button></span></div>
+    <div class="cnb-list">${list.slice(0, 4).map(o => {
+      const isHall = o.orderType === 'DINE_IN';
+      const items = (o.items || []).map(it => `${it.name} × ${it.qty}`).join(' · ');
+      return `<div class="cnb-item" data-order-no="${o.no}" data-order-id="${esc(o.id)}"><span class="cnb-txt">⛔ <b>#${o.no}</b> 취소됨 · ${isHall ? `홀 · 테이블 ${esc(o.tableNumber)}번` : esc(o.last4) + '님'} · ${esc(items)} · ${Number(o.total || 0).toLocaleString()}원 · ${fmtTime(o.cancelledAt)} ${o.cancelledBy === 'owner' ? '매장 취소' : '고객 취소'}${o.stockRestored ? ' · 재고 복구' : ''}</span><button class="cnb-ack-btn" data-action="v18-cancel-ack" data-order-id="${esc(o.id)}" type="button">확인</button></div>`;
+    }).join('')}</div>`;
+}
+
+/* ── [v18 #93] 단체 예약 · 포장 대량 주문 — ⛔ 취소(사유 선택 · v15 #73 재사용) · 🗑 목록에서 삭제(숨김) ── */
+function v18ResHiddenLoad(){
+  try{ const a = JSON.parse(localStorage.getItem(V18_RES_HIDDEN_KEY) || '[]'); return Array.isArray(a) ? a.map(String) : []; }catch(e){ return []; }
+}
+function v18ResHiddenSave(arr){
+  try{ localStorage.setItem(V18_RES_HIDDEN_KEY, JSON.stringify(Array.from(new Set((arr || []).map(String))))); }catch(e){}
+}
+function v18ResHideOrder(orderId){
+  const arr = v18ResHiddenLoad(); arr.push(String(orderId)); v18ResHiddenSave(arr);
+  ui.modal = { type:'reservations' };
+  renderModal();
+  toast('🗑 예약을 목록에서 숨겼어요 · 주문 기록·DB는 그대로 보존됩니다');
+  return true;
+}
+function renderReservationsModal(){
+  const hidden = new Set(v18ResHiddenLoad());
+  const all = state.orders.filter(isReservationOrder);
+  const list = all.filter(o => !hidden.has(String(o.id))).sort((a,b) => (a.pickupAt || 0) - (b.pickupAt || 0));
+  const hiddenCnt = all.length - list.length;
+  const rows = list.map(o => {
+    const isBulk = o.orderType === 'BULK_TAKEOUT';
+    const res = o.reservation || {};
+    const done = o.status === 'picked';
+    const isCancel = o.status === 'cancelled';
+    const isToday = o.pickupAt && sameDay(o.pickupAt, Date.now());
+    const items = (o.items || []).map(it => `${esc(it.name)} × ${it.qty}`).join(' · ');
+    const qty = (o.items || []).reduce((s,it) => s + (it.qty || 0), 0);
+    const rCookSoon = !done && !isCancel && cookRemindActive(o);
+    return `<div class="res-card ${isBulk ? 'bulk' : ''}${isCancel ? ' cancelled' : ''}${rCookSoon ? ' cook-soon' : ''}" data-res-id="${esc(o.id)}" data-order-type="${o.orderType}" data-res-done="${done ? '1' : '0'}" data-res-status="${esc(o.status)}"${rCookSoon ? ' data-cook-soon="1"' : ''}>
+      <div class="res-top"><span class="res-tag">${isBulk ? '📦 포장 대량 주문' : '📅 매장 예약'}</span>${isToday ? '<span class="res-done-tag" style="background:#fef3c7;color:#92400e">오늘</span>' : ''}<b>#${o.no}</b>${done ? '<span class="res-done-tag">확인 완료</span>' : ''}${isCancel ? '<span class="res-done-tag v18-res-cancel-tag">⛔ 취소</span>' : ''}${rCookSoon ? '<span class="res-done-tag" style="background:#ffedd5;color:#c2410c">🔥 조리 임박</span>' : ''}</div>
+      <div class="res-when">${esc(fmtDateTime(o.pickupAt))}</div>
+      ${rCookSoon ? `<div class="co-cook-soon" data-cook-remind="1">🔥 지금 조리 시작! 도착 ${cookRemindMinutes(o)}분 전</div>` : ''}
+      <div class="res-line">${isBulk ? items + ` · 총 ${qty}개 · ${Number(o.total).toLocaleString()}원` : `${Number(res.partySize) || 1}명 예약`}${o.note ? ' · 요청: ' + esc(o.note) : ''}</div>
+      <div class="res-line">📞 ${tabletPhoneLinkHTML(o) || esc(maskPhone(o.phone))}</div>
+      ${isCancel ? `<div class="res-line v18-res-cancel-line">⛔ ${esc(fmtTime(o.cancelledAt))} 취소 · 사유: ${esc(o.cancelReason || '기타')} (${o.cancelledBy === 'owner' ? '매장 취소' : '고객 취소'}) · 매출·통계 제외</div>` : ''}
+      ${(done || isCancel) ? '' : phoneConfirmBadgeHTML(o)}
+      <div class="res-btns">
+        ${(done || isCancel) ? '' : `<button class="btn green" data-action="res-done" data-order-id="${esc(o.id)}" type="button">✅ 확인 완료</button>`}
+        ${(done || isCancel) ? '' : `<button class="btn v18-res-cancel-btn" data-action="owner-cancel-open" data-order-id="${esc(o.id)}" type="button">⛔ 취소</button>`}
+        <button class="btn gray v17-print-btn" data-action="print-receipt" data-order-id="${esc(o.id)}" type="button">🖨 인쇄</button>
+        ${(done || isCancel) ? `<button class="btn v18-res-del-btn" data-action="v18-res-del-open" data-order-id="${esc(o.id)}" data-order-no="${o.no}" type="button">🗑 목록에서 삭제(숨김)</button>` : ''}
+      </div>
+    </div>`;
+  }).join('') || '<div class="cart-empty">등록된 매장 예약·대량 주문이 없어요.</div>';
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card wide" role="dialog" aria-modal="true" aria-label="단체 예약 · 대량 주문">
+      <div class="modal-head"><h3>📅 단체 예약 · 포장 대량 주문</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="md-desc" style="margin-top:0">오늘 예약 <b>${todayResList().length}건</b> · 표시 ${list.length}건${hiddenCnt ? ` · 숨긴 기록 ${hiddenCnt}건(보존)` : ''} · <span style="color:#7c3aed;font-weight:900">보라 = 매장 예약</span> · <span style="color:#1e3a8a;font-weight:900">남색/주황 = 포장 대량 주문</span></div>
+        <div style="display:flex;flex-direction:column;gap:8px" id="resList">${rows}</div>
+        <div class="v18-cs-note">🗑 목록에서 삭제(숨김)해도 주문 기록·DB는 보존되며, 숨긴 예약은 이 목록에서만 안 보입니다.</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── [v18 #100/#93] 앱 안 확인 팝업 (임시 휴무 해제 · 예약 목록 숨김) ── */
+function renderV18ConfirmModal(){
+  const md = ui.modal;
+  const isHol = md.kind === 'holidayOpen';
+  const isRes = md.kind === 'resHide';
+  const o = isRes ? findOrder(md.orderId) : null;
+  let title = '', desc = '', okLabel = '확인';
+  if(isHol){
+    title = '🟢 오늘 임시 휴무를 해제하고 영업할까요?';
+    desc = `${md.dateKey || dateKeyOf(Date.now())} 이(가) 임시 휴무(singleDates)로 잡혀 있어요. 해제하고 지금 영업 중(강제 열기)으로 전환합니다.`;
+    okLabel = '임시 휴무 해제하고 영업';
+  } else if(isRes){
+    title = `🗑 예약 #${o ? o.no : ''}을(를) 목록에서 숨길까요?`;
+    desc = '목록에서만 숨겨지고 주문 기록·DB는 그대로 보존돼요.';
+    okLabel = '목록에서 숨기기';
+  }
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card v18-confirm-modal" id="v18ConfirmModal" data-kind="${esc(md.kind || '')}" role="dialog" aria-modal="true" aria-label="확인">
+      <div class="modal-head"><h3>확인</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="v18-confirm-title" id="v18ConfirmTitle">${esc(title)}</div>
+        <div class="v18-confirm-desc" id="v18ConfirmDesc">${esc(desc)}</div>
+        <div class="ann-actions">
+          <button class="mm-cancel" id="v18ConfirmCancelBtn" data-action="${isRes ? 'v18-res-del-cancel' : 'close-modal'}" type="button">취소</button>
+          <button class="mm-save${isHol ? '' : ' cancel-danger'}" id="v18ConfirmOkBtn" data-action="v18-confirm-ok" type="button">${esc(okLabel)}</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+function v18ConfirmOk(){
+  const md = ui.modal;
+  if(!md || md.type !== 'v18Confirm') return false;
+  if(md.kind === 'holidayOpen'){
+    const k = md.dateKey || dateKeyOf(Date.now());
+    const h = normalizeHoliday(state.store.holiday);
+    h.singleDates = h.singleDates.filter(x => x !== k);
+    state.store.holiday = normalizeHoliday(h);
+    state.store.hours = normalizeHours(Object.assign({}, state.store.hours, { mode:'open' }));
+    ui.modal = null;
+    pushState();
+    v17MaybeShowTodayGroupPopup(true);
+    toast('🟢 오늘 임시 휴무를 해제하고 영업을 시작했어요');
+    return true;
+  }
+  if(md.kind === 'resHide'){
+    return v18ResHideOrder(md.orderId);
+  }
+  ui.modal = null; renderModal();
+  return false;
+}
+
+/* ── [v18 #92/#94] ⚙️ 관리 메뉴 — 고객&재고관리 타일 + 하단 v18 버전 표시 ── */
+function v18OpenCustStock(){
+  ui.modal = { type:'v18CustStock', tab:'cust', period:'today', anchor: Date.now(), last4:'' };
+  renderModal();
+}
+function renderV15AdminModal(){
+  const lowStock = stockWarnOn() ? stockLowItems().length : 0;   // [v16 #76] 재고 경고 OFF면 빨간 배지·경고색 숨김
+  const resPending = todayResList().length;
+  const quickActive = (state.quickSales || []).filter(q => q.remaining > 0).length;
+  const annOn = !!(state.announcement && state.announcement.on && String(state.announcement.text || '').trim());
+  const soundOn = !!state.soundOn;
+  const printerOn = v15PrinterConnected();
+  const wk = wakeLockState();
+  const g1 = [
+    { key:'stock', id:'v15TileStock', icon:'📦', name:'재고 관리', sub: lowStock ? `남은 수량 조정 · 부족 ${lowStock}개` : '남은 수량 조정', action:'open-stock', cls: lowStock ? 'warn' : '', badge: lowStock || 0 },
+    { key:'quick', id:'v15TileQuick', icon:'⚡', name:'즉시 수령', sub: quickActive ? `현장 바로 접수 · ${quickActive}건` : '현장 바로 접수', action:'open-quick', cls: quickActive ? 'warn' : '', badge: quickActive || 0 },
+    { key:'menumanage', id:'v15TileMenuManage', icon:'🍽️', name:'메뉴 품절', sub:'품절·비노출 설정', action:'open-menumanage', cls:'' },
+    { key:'reserve', id:'v15TileReserve', icon:'📅', name:'단체 예약', sub: resPending ? `예약 주문 확인 · 오늘 ${resPending}건` : '예약 주문 확인', action:'open-reservations', cls: resPending ? 'warn' : '', badge: resPending || 0 },
+    { key:'announce', id:'v15TileAnnounce', icon:'📢', name:'안내 / 휴무', sub: annOn ? '고객 공지 배너 · ON' : '고객 공지 배너', action:'open-announce', cls: annOn ? 'warn' : '' },
+    { key:'setuptoday', id:'v15TileSetup', icon:'📋', name:'오늘 세팅', sub:'오픈 전 점검', action:'open-today-setup', cls:'' }
+  ];
+  const g2 = [
+    { key:'owner', id:'v15TileOwner', icon:'🔐', name:'대표자', sub:'매출 · 설정 잠금', action:'open-owner', cls:'owner' },
+    { key:'shopconfig', id:'v15TileShopConfig', icon:'🛠️', name:'영업 설정', sub:'시간 · GPS · 테이블', action:'open-shopconfig', cls:'' },
+    { key:'qr', id:'v15TileQr', icon:'📱', name:'QR 관리', sub:'QR 보기 · 인쇄', action:'open-qr', cls:'' },
+    { key:'kiosk', id:'v15TileKiosk', icon:'🖥️', name:'키오스크', sub:'손님 셀프 모드', action:'v14-mode', cls:'', extra:' data-mode="kiosk"' }
+  ];
+  const g3 = [
+    { key:'sound', id:'v15TileSound', icon:'🔔', name:'소리 알림', sub: soundOn ? '● ON (켜짐)' : '○ OFF (꺼짐)', action:'sound-toggle', cls: soundOn ? 'on' : 'off' },
+    { key:'printer', id:'v15TilePrinter', icon:'🖨️', name:'영수증 프린터', sub: printerOn ? '● 연결됨' : '○ 해제됨', action:'v15-printer-toggle', cls: printerOn ? 'on' : 'off' },
+    { key:'wake', id:'v15TileWake', icon:'☀️', name:'화면 유지', sub: !wk.supported ? '○ 이 기기 미지원' : (wk.enabled ? '● ON (안 꺼짐)' : '○ OFF (꺼짐)'), action:'wake-lock-toggle', cls: (wk.supported && wk.enabled) ? 'on' : 'off' }
+  ];
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card v15-admin-modal" id="v15AdminModal" role="dialog" aria-modal="true" aria-label="관리 메뉴">
+      <div class="modal-head"><h3>⚙️ 관리 메뉴</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body v15-adm-body">
+        <button class="v18-custstock-btn" id="v18TileCustStock" data-action="open-custstock" type="button">👥 고객&amp;재고관리 <small>고객 주문·취소 이력 · 재고 관리 (PIN 없이 바로)</small></button>
+        <div><div class="v15-adm-sec-title">1. 영업 · 주문 관리</div><div class="v15-adm-grid3" id="v15AdminGroup1">${g1.map(v15TileHTML).join('')}</div></div>
+        <div><div class="v15-adm-sec-title">2. 매장 · 기기 설정</div><div class="v15-adm-grid4" id="v15AdminGroup2">${g2.map(v15TileHTML).join('')}</div></div>
+        <div><div class="v15-adm-sec-title">3. 기기 상태 (1탭 ON / OFF)</div><div class="v15-adm-grid3" id="v15AdminGroup3">${g3.map(v15TileHTML).join('')}</div></div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v18</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── [v18 #94] ⚙️ 관리 메뉴 → 👥 고객&재고관리 (고객 관리 기본 탭 + 재고 관리 탭) ── */
+function v18PeriodInfo(md){
+  const now = Date.now();
+  const anchor = Number(md.anchor) || now;
+  const period = md.period || 'today';
+  const d = new Date(anchor);
+  const day0 = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  if(period === 'today'){ const s = day0(new Date(now)); return { start:s, end:s + 86400000, label:'오늘 · ' + dateKeyOf(s) }; }
+  if(period === 'day'){ const s = day0(d); return { start:s, end:s + 86400000, label:dateKeyOf(s) + ' (' + WEEK_LABELS[new Date(s).getDay()] + ')' }; }
+  if(period === 'week'){
+    const dow = (d.getDay() + 6) % 7;
+    const s = day0(d) - dow * 86400000;
+    return { start:s, end:s + 7 * 86400000, label:`${dateKeyOf(s)} ~ ${dateKeyOf(s + 6 * 86400000)} (주간)` };
+  }
+  const s = new Date(d.getFullYear(), d.getMonth(), 1).getTime();
+  const e = new Date(d.getFullYear(), d.getMonth() + 1, 1).getTime();
+  return { start:s, end:e, label:`${d.getFullYear()}년 ${d.getMonth() + 1}월` };
+}
+function v18OrderLast4(o){
+  if(!o) return '';
+  return String(o.last4 || ((o.phoneNorm || normalizePhone(o.phone) || '').slice(-4)) || '');
+}
+function v18CustOrders(md){
+  const rg = v18PeriodInfo(md);
+  const q = String(md.last4 || '').replace(/\D/g, '');
+  let list = (state.orders || []).filter(o => { const ts = Number(o.createdAt) || 0; return ts >= rg.start && ts < rg.end; });
+  if(q) list = list.filter(o => v18OrderLast4(o).endsWith(q));
+  return list.sort((a,b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+function v18CustStatusInfo(o){
+  if(o.status === 'cancelled') return { txt:'취소', cls:'cancelled' };
+  if(o.status === 'picked') return { txt:'완료', cls:'picked' };
+  if(o.status === 'ready') return { txt:'대기', cls:'ready' };
+  if(o.status === 'noshow') return { txt:'노쇼', cls:'cancelled' };
+  if(o.status === 'cooking') return { txt:'조리중', cls:'cooking' };
+  return { txt:'미접수', cls:'' };
+}
+function v18CustSummaryText(list, rg, q){
+  const canc = list.filter(o => o.status === 'cancelled').length;
+  const ord = list.length - canc;
+  return `<div>📋 ${esc(rg.label)} · 조회 <b>${list.length}건</b> (주문 ${ord}건${canc ? ` · 취소 ${canc}건` : ''})${q ? ` · 뒷 4자리 <b>${esc(q)}</b>` : ''}</div>`;
+}
+function v18CustCardsHTML(list){
+  if(!list.length) return '<div class="v18-cs-empty">조건에 맞는 주문·취소 이력이 없어요.</div>';
+  return list.map(o => {
+    const st = v18CustStatusInfo(o);
+    const isHall = o.orderType === 'DINE_IN';
+    const isRes = isReservationOrder(o);
+    const res = o.reservation || {};
+    const itemsTxt = isRes
+      ? (o.orderType === 'BULK_TAKEOUT' ? ((o.items || []).map(it => `${it.name} × ${it.qty}`).join(' · ') || '포장 대량 주문') : `${Number(res.partySize) || 1}명 예약`)
+      : ((o.items || []).map(it => `${it.name} × ${it.qty}`).join(' · ') || '-');
+    const ts = o.status === 'cancelled' ? (o.cancelledAt || o.createdAt) : o.createdAt;
+    const when = fmtDateTime(ts);
+    const phone = maskPhone(o.phone || '') || `뒷4 ${v18OrderLast4(o)}`;
+    const where = isRes ? (o.orderType === 'BULK_TAKEOUT' ? '예약 · 포장 대량' : '예약 · 매장') : (isHall ? `홀 · 테이블 ${esc(o.tableNumber)}번` : '포장');
+    const cancelLine = o.status === 'cancelled' ? `<div class="v18-cs-cancel">⛔ 취소 · ${esc(o.cancelReason || '기타')} (${o.cancelledBy === 'owner' ? '매장 취소' : '고객 취소'})</div>` : '';
+    return `<div class="v18-cs-card ${st.cls}" data-order-id="${esc(o.id)}" data-order-no="${o.no}" data-status="${esc(o.status)}" data-order-type="${esc(o.orderType)}">
+      <div class="v18-cs-top"><b>#${o.no}</b><span class="v18-cs-badge ${st.cls}">${esc(st.txt)}</span><span>${where}</span><span class="v18-cs-amt">${Number(o.total || 0).toLocaleString()}원</span></div>
+      <div class="v18-cs-sub">${esc(when)} · ${esc(phone)}</div>
+      <div class="v18-cs-items">${esc(itemsTxt)}</div>
+      ${cancelLine}
+    </div>`;
+  }).join('');
+}
+function v18CustPaneHTML(md){
+  const per = md.period || 'today';
+  const rg = v18PeriodInfo(md);
+  const list = v18CustOrders(md);
+  const q = String(md.last4 || '').replace(/\D/g, '');
+  const ptab = (k, label) => `<button class="v18-cs-ptab ${per === k ? 'on' : ''}" data-action="v18-cs-period" data-period="${k}" type="button" aria-pressed="${per === k ? 'true' : 'false'}">${label}</button>`;
+  return `<div class="v18-cs-cust" data-period="${esc(per)}">
+    <div class="v18-cs-periods">
+      <div class="v18-cs-period-tabs" role="group" aria-label="기간 선택">${ptab('today','오늘')}${ptab('day','일별')}${ptab('week','주별')}${ptab('month','월별')}</div>
+      <div class="v18-cs-nav"><button class="v18-cs-nav-btn" id="v18CustPrevBtn" data-action="v18-cs-nav" data-dir="-1" type="button" aria-label="이전 기간">‹</button><b id="v18CustRangeLabel">${esc(rg.label)}</b><button class="v18-cs-nav-btn" id="v18CustNextBtn" data-action="v18-cs-nav" data-dir="1" type="button" aria-label="다음 기간">›</button></div>
+    </div>
+    <div class="v18-cs-search">
+      <input id="v18CustLast4" class="v18-cs-input" type="tel" inputmode="numeric" maxlength="4" placeholder="전화번호 뒷 4자리 검색 (예: 9874)" value="${esc(q)}" aria-label="전화번호 뒷 4자리 검색" autocomplete="off">
+      <button class="v18-cs-clear" id="v18CustClearBtn" data-action="v18-cs-clear" type="button">지우기</button>
+    </div>
+    <div class="v18-cs-summary" id="v18CustSummary">${v18CustSummaryText(list, rg, q)}</div>
+    <div class="v18-cs-list" id="v18CustList">${v18CustCardsHTML(list)}</div>
+    <div class="v18-cs-note">🔒 총매출 통계·결제수단 비중·CSV 다운로드는 기존 <b>대표자(PIN) → 매출 관리</b>에 그대로 있어요. 여기서는 주문·취소 이력과 뒷 4자리 검색만 조회합니다.</div>
+  </div>`;
+}
+function v18CustTypeRefresh(){
+  const md = ui.modal;
+  if(!md || md.type !== 'v18CustStock' || md.tab === 'stock') return;
+  const rg = v18PeriodInfo(md);
+  const list = v18CustOrders(md);
+  const q = String(md.last4 || '').replace(/\D/g, '');
+  const lab = document.getElementById('v18CustRangeLabel'); if(lab) lab.textContent = rg.label;
+  const sum = document.getElementById('v18CustSummary'); if(sum) sum.innerHTML = v18CustSummaryText(list, rg, q);
+  const lis = document.getElementById('v18CustList'); if(lis) lis.innerHTML = v18CustCardsHTML(list);
+}
+function v18CustNav(delta){
+  const md = ui.modal;
+  if(!md || md.type !== 'v18CustStock') return;
+  let period = md.period || 'today';
+  if(period === 'today') period = 'day';
+  md.period = period;
+  const cur = new Date(Number(md.anchor) || Date.now());
+  if(period === 'day') md.anchor = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + delta, 12).getTime();
+  else if(period === 'week') md.anchor = new Date(cur.getFullYear(), cur.getMonth(), cur.getDate() + 7 * delta, 12).getTime();
+  else md.anchor = new Date(cur.getFullYear(), cur.getMonth() + delta, 15, 12).getTime();
+  renderModal();
+}
+function v18StockPaneHTML(){
+  const st = state.shopMeta.stock || [];
+  const warnOn = stockWarnOn();
+  const low = warnOn ? stockLowItems() : [];
+  const rows = st.map(s => {
+    const isLow = warnOn && Number(s.qty) <= Number(s.base);
+    return `<div class="stock-row ${isLow ? 'low' : ''}" data-stock-id="${esc(s.id)}" data-qty="${Number(s.qty)}" data-base="${Number(s.base)}">
+      <div class="stock-name">${esc(s.name)}<small>${esc(s.unit)}</small>${isLow ? ' <span style="color:#b91c1c;font-size:11px">⚠️ 발주 필요</span>' : ''}</div>
+      <div class="stock-now">현재 ${Number(s.qty)}${esc(s.unit)}</div>
+      <input class="stock-input" data-stock-id="${esc(s.id)}" type="number" min="0" step="1" value="${Number(s.qty)}" aria-label="${esc(s.name)} 실사 수량">
+      <button class="stock-mini apply" data-action="stock-apply" data-stock-id="${esc(s.id)}" type="button">실사 보정</button>
+      <span style="font-size:11px;font-weight:900;color:#64748b">기준</span>
+      <input class="stock-base-input" data-stock-id="${esc(s.id)}" type="number" min="0" step="1" value="${Number(s.base)}" aria-label="${esc(s.name)} 기준 수량">
+      <button class="stock-mini base" data-action="stock-base-set" data-stock-id="${esc(s.id)}" type="button">기준 저장</button>
+    </div>`;
+  }).join('');
+  return `<div class="v18-stock-pane" id="v18StockPane">
+    <div class="v16-stockwarn-row">
+      <button class="v16-switch ${warnOn ? 'on' : ''}" id="v16StockWarnToggle" data-action="v16-stock-warn-toggle" type="button" aria-pressed="${warnOn ? 'true' : 'false'}">🔔 재고 경고 <b>${warnOn ? 'ON' : 'OFF'}</b></button>
+      <div class="v16-switch-note">ON이면 기준 수량 이하일 때 <b>관리 메뉴 빨간 배지</b>와 <b>재고 부족</b> 자동 팝업이 떠요. OFF면 경고 표시만 숨기고 <b>재고 차감·품절</b>은 그대로 동작해요. (기본 OFF)</div>
+    </div>
+    <div class="md-desc" style="margin-top:0">판매(접수) 시 <b>치킨 = 생닭 −1 · 포장박스 −1</b>, <b>음료·주류 = 1병 차감</b>. 전화 주문·서비스·파손분은 <b>[실사 보정]</b>으로 맞춰 주세요. 기준 수량 이하가 되면 빨간 배지와 부족 팝업이 뜹니다.</div>
+    <div id="stockLowSummary" class="rv-geo ${low.length ? 'far' : 'ok'}">${!warnOn ? '🔕 재고 경고 OFF — 부족 품목 경고 표시를 숨겨요 (재고 차감·품절은 그대로 동작)' : (low.length ? '⚠️ 부족 품목: ' + low.map(x => `${esc(x.name)} ${Number(x.qty)}${esc(x.unit)}`).join(' · ') : '✅ 모든 품목이 기준 수량보다 넉넉해요.')}</div>
+    <div id="stockList">${rows}</div>
+    <div class="ann-actions"><button class="mm-cancel" data-action="close-modal" type="button">닫기</button></div>
+  </div>`;
+}
+function renderV18CustStockModal(){
+  const md = ui.modal;
+  const tab = md.tab === 'stock' ? 'stock' : 'cust';
+  const tabs = `<div class="v18-cs-tabs" role="tablist" aria-label="고객&재고관리 탭">
+    <button class="v18-cs-tab ${tab === 'cust' ? 'on' : ''}" id="v18CsTabCust" data-action="v18-cs-tab" data-tab="cust" type="button" role="tab" aria-selected="${tab === 'cust' ? 'true' : 'false'}">👥 고객 관리</button>
+    <button class="v18-cs-tab ${tab === 'stock' ? 'on' : ''}" id="v18CsTabStock" data-action="v18-cs-tab" data-tab="stock" type="button" role="tab" aria-selected="${tab === 'stock' ? 'true' : 'false'}">📦 재고 관리</button>
+  </div>`;
+  const body = tab === 'stock' ? v18StockPaneHTML() : v18CustPaneHTML(md);
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card wide v18-cs-modal" id="v18CustStockModal" data-tab="${tab}" role="dialog" aria-modal="true" aria-label="고객&amp;재고관리">
+      <div class="modal-head"><h3>👥 고객&amp;재고관리</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">${tabs}<div class="v18-cs-pane" id="v18CsPane">${body}</div></div>
+    </div>
+  </div>`;
+}
+
+/* ── [v18 #96/#97] 메뉴 관리 — 선택 옵션(extraGroups) · 스티커(배지) ── */
+function v18CleanExtraGroups(arr){
+  const out = [];
+  (Array.isArray(arr) ? arr : []).forEach((g, gi) => {
+    if(!g) return;
+    const opts = (Array.isArray(g.options) ? g.options : []).map((o, oi) => ({
+      id: String((o && o.id) || ('opt' + (gi + 1) + '_' + (oi + 1) + '_' + Date.now().toString(36))),
+      label: String((o && o.label) || '').trim(), price: Math.round(Number(o && o.price) || 0)
+    })).filter(o => o.label);
+    const title = String(g.title || '').trim();
+    if(!title && !opts.length) return;
+    out.push({ id: String(g.id || ('eg' + (gi + 1) + '_' + Date.now().toString(36))), title: title || '선택 옵션', type: (g.type === 'multi' ? 'multi' : 'single'), options: opts });
+  });
+  return out;
+}
+function v18ExtraGroupsFormHTML(f){
+  const groups = Array.isArray(f.extra) ? f.extra : [];
+  const gHtml = groups.length ? groups.map((g, gi) => {
+    const opts = Array.isArray(g.options) ? g.options : [];
+    return `<div class="v18-eg-group" data-gi="${gi}">
+      <div class="v18-eg-head">
+        <input class="v18-eg-title" data-gi="${gi}" type="text" maxlength="30" placeholder="옵션 그룹 이름 (예: 종류 선택)" value="${esc(g.title || '')}" aria-label="옵션 그룹 이름">
+        <button class="v18-eg-btn" data-action="mf-eg-move-group" data-gi="${gi}" data-dir="-1" type="button" ${gi === 0 ? 'disabled' : ''} aria-label="그룹 위로">▲</button>
+        <button class="v18-eg-btn" data-action="mf-eg-move-group" data-gi="${gi}" data-dir="1" type="button" ${gi === groups.length - 1 ? 'disabled' : ''} aria-label="그룹 아래로">▼</button>
+        <button class="v18-eg-btn del" data-action="mf-eg-del-group" data-gi="${gi}" type="button">그룹 삭제</button>
+      </div>
+      <div class="v18-eg-opts">${opts.map((o, oi) => `<div class="v18-eg-opt" data-gi="${gi}" data-oi="${oi}">
+        <input class="v18-eg-label" data-gi="${gi}" data-oi="${oi}" type="text" maxlength="30" placeholder="옵션 이름 (예: 처음처럼)" value="${esc(o.label || '')}" aria-label="옵션 이름">
+        <span class="v18-eg-won">+</span><input class="v18-eg-price" data-gi="${gi}" data-oi="${oi}" type="number" min="0" step="100" placeholder="0" value="${o.price == null || o.price === '' ? '' : esc(String(o.price))}" aria-label="추가금 (원)"><span class="v18-eg-won">원</span>
+        <button class="v18-eg-btn" data-action="mf-eg-move-opt" data-gi="${gi}" data-oi="${oi}" data-dir="-1" type="button" ${oi === 0 ? 'disabled' : ''} aria-label="옵션 위로">▲</button>
+        <button class="v18-eg-btn" data-action="mf-eg-move-opt" data-gi="${gi}" data-oi="${oi}" data-dir="1" type="button" ${oi === opts.length - 1 ? 'disabled' : ''} aria-label="옵션 아래로">▼</button>
+        <button class="v18-eg-btn del" data-action="mf-eg-del-opt" data-gi="${gi}" data-oi="${oi}" type="button">삭제</button>
+      </div>`).join('')}</div>
+      <button class="v18-eg-add-opt" data-action="mf-eg-add-opt" data-gi="${gi}" type="button">+ 옵션 항목 추가</button>
+    </div>`;
+  }).join('') : '<div class="v18-eg-empty">등록된 선택 옵션이 없어요. [+ 선택 옵션 그룹 추가]로 만들어 보세요.</div>';
+  return `<div class="v18-eg-wrap" id="v18EgWrap">${gHtml}</div>
+    <button class="v18-eg-add-group" id="v18EgAddGroupBtn" data-action="mf-eg-add-group" type="button">+ 선택 옵션 그룹 추가</button>
+    <div class="v18-form-hint">소주 종류 선택 같은 세부 옵션을 추가·수정·삭제·순서 변경할 수 있어요 · 저장하면 options_json.extraGroups 및 DB에 즉시 반영됩니다.</div>`;
+}
+function v18BadgeFormHTML(f){
+  const cur = String(f.badge || '').trim();
+  const chips = [['','없음'],['인기','인기'],['추천','추천'],['NEW','NEW'],['BEST','BEST']];
+  return `<div class="v18-badge-chips" id="v18BadgeChips" role="group" aria-label="메뉴 스티커 선택">
+    ${chips.map(([v, l]) => `<button class="v18-badge-chip ${cur === v ? 'on' : ''}" data-action="mf-badge" data-badge="${esc(v)}" type="button" aria-pressed="${cur === v ? 'true' : 'false'}">${esc(l)}</button>`).join('')}
+    <input id="mfBadgeCustom" class="v18-badge-custom" type="text" maxlength="12" placeholder="직접 입력" value="${esc(cur)}" aria-label="스티커 직접 입력">
+  </div>
+  <div class="v18-form-hint">선택 즉시 고객 메뉴판 사진 왼쪽 위 스티커(.menu-badge)에 반영돼요 · 저장하면 DB에도 반영됩니다.</div>`;
+}
+
+/* ── [v18 #98] GPS 미승인/실패 시 홀 주문 잠금 (포장은 그대로 가능) ── */
+function v18GpsHallAllowed(){
+  if(ui.tableLocked && ui.tableNumber) return true;   // 테이블 QR(?t=N)은 매장 안으로 간주
+  const g = ui.geo || {};
+  return g.status === 'inside';
+}
+function v18SyncHallSwitch(){
+  const sd = document.getElementById('switchDinein');
+  if(!sd) return;
+  const ok = v18GpsHallAllowed();
+  sd.classList.toggle('v18-locked', !ok);
+  sd.setAttribute('aria-disabled', ok ? 'false' : 'true');
+}
+
+/* ── [v18 #103] 예약 접수 ON/OFF (만석·예약 불가) ── */
+function v18ReserveOn(){ return !(state.shopMeta && state.shopMeta.reserveOn === false); }
+function v18SyncReserveClosed(){
+  const off = !v18ReserveOn();
+  const btn = document.getElementById('reserveOpenBtn');
+  if(btn){ btn.disabled = off; btn.classList.toggle('locked', off); btn.setAttribute('aria-disabled', off ? 'true' : 'false'); }
+  const note = document.getElementById('v18ReserveClosedNote');
+  if(note){
+    note.classList.toggle('hidden', !off);
+    if(off) note.textContent = '현재 매장 만석으로 예약이 마감되었습니다 (📞 031-938-7447)';
+  }
+}
+function v18ToggleReserveOn(){
+  const next = !v18ReserveOn();
+  state.shopMeta.reserveOn = next;
+  pushState();
+  toast(next ? '📅 예약 접수 ON — 고객 화면 [📅 매장 예약]이 열렸어요' : '📅 예약 접수 OFF (만석·예약 불가) — 고객 화면 예약 버튼이 잠겼어요 (포장 주문은 그대로 가능)');
+  return next;
+}
+
+/* ── [v18 #101] 📌 예약 현황 요약 바 + 상세·테이블 지정 ── */
+function v18ResNoteLabel(note){
+  const s = String(note || '').trim();
+  if(!s) return '';
+  return /^\d{4}$/.test(s) ? `예약 ${s}번` : `예약 ${s}`;
+}
+function v18ReservedTables(){ return v15TableMeta().filter(t => t.reserved && !t.hidden); }
+function v18SyncReserveToggleBtn(){
+  const b = document.getElementById('v18ReserveToggle');
+  if(!b) return;
+  const on = v18ReserveOn();
+  b.classList.toggle('on', on);
+  b.classList.toggle('off', !on);
+  b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  const t = on ? '📅 예약 접수 ON' : '📅 예약 접수 OFF (만석)';
+  if(b.textContent !== t) b.textContent = t;
+}
+function v18RenderReserveBar(){
+  v18SyncReserveToggleBtn();
+  const el = document.getElementById('v18ReserveBar');
+  if(!el) return;
+  const rs = v18ReservedTables();
+  const pend = todayResList();
+  if(!rs.length && !pend.length){
+    if(!el.classList.contains('hidden')) el.classList.add('hidden');
+    if(el.innerHTML) el.innerHTML = '';
+    return;
+  }
+  const parts = [];
+  if(rs.length){
+    parts.push(`<b>📌 예약석 ${rs.length}개</b>`);
+    rs.forEach(t => parts.push(`<span class="v18-rb-item">${t.no}번${t.reservedNote ? `(${esc(v18ResNoteLabel(t.reservedNote))})` : ''}</span>`));
+  }
+  if(pend.length) parts.push(`<span class="v18-rb-pend">📅 오늘 예약 ${pend.length}건</span>`);
+  el.innerHTML = `<button class="v18-rb-btn" id="v18ReserveBarBtn" data-action="v18-reserve-status-open" type="button" aria-label="예약 현황 상세 보기">${parts.join(' <span class="v18-rb-dot">·</span> ')}<span class="v18-rb-go">상세 ›</span></button>`;
+  if(el.classList.contains('hidden')) el.classList.remove('hidden');
+}
+function renderV18ReserveStatusModal(){
+  const meta = v15TableMeta();
+  const vis = meta.filter(t => !t.hidden);
+  const reserved = vis.filter(t => t.reserved);
+  const pend = todayResList();
+  const tableOpts = (sel) => vis.map(x => `<option value="${x.no}" ${Number(sel) === x.no ? 'selected' : ''}>${esc(x.name || (x.no + '번'))}${x.reserved ? ' (예약석)' : ''}</option>`).join('');
+  const reservedRows = reserved.map(t => `<div class="v18-rs-card" data-table="${t.no}" data-note="${esc(t.reservedNote || '')}">
+      <div class="v18-rs-top"><b>🪑 ${esc(t.name ? `${t.name}(테이블 ${t.no})` : `${t.no}번`)}</b>${t.reservedNote ? `<span class="v18-rs-tag">${esc(v18ResNoteLabel(t.reservedNote))}</span>` : '<span class="v18-rs-tag off">메모 없음</span>'}</div>
+      <div class="v18-rs-row">
+        <input class="v18-rs-note-input" id="v18RsNote_${t.no}" data-table="${t.no}" type="tel" inputmode="numeric" maxlength="4" placeholder="예약 메모 · 전화번호 뒷 4자리 (예: 9874)" value="${esc(t.reservedNote || '')}" aria-label="테이블 ${t.no} 예약 메모">
+        <button class="v18-rs-btn save" data-action="v18-rs-note" data-table="${t.no}" type="button">메모 저장</button>
+      </div>
+      <div class="v18-rs-row">
+        <select class="v18-rs-move-select" id="v18RsMove_${t.no}" data-table="${t.no}" aria-label="테이블 변경 대상">${tableOpts(t.no)}</select>
+        <button class="v18-rs-btn" data-action="v18-rs-move" data-table="${t.no}" type="button">테이블 변경</button>
+        <button class="v18-rs-btn goto" data-action="v18-rs-goto" data-table="${t.no}" type="button">테이블 바로 가기</button>
+        <button class="v18-rs-btn off" data-action="v18-rs-unreserve" data-table="${t.no}" type="button">예약석 OFF</button>
+      </div>
+    </div>`).join('');
+  const pendRows = pend.map(o => {
+    const isBulk = o.orderType === 'BULK_TAKEOUT';
+    const res = o.reservation || {};
+    return `<div class="v18-rs-card pend" data-order-id="${esc(o.id)}" data-order-no="${o.no}">
+      <div class="v18-rs-top"><b>${isBulk ? '📦 포장 대량' : '📅 매장 예약'} #${o.no}</b><span class="v18-rs-tag">🕒 ${esc(fmtDateTime(o.pickupAt))}</span></div>
+      <div class="v18-rs-line">${isBulk ? esc((o.items || []).map(it => `${it.name} × ${it.qty}`).join(' · ')) : `${Number(res.partySize) || 1}명`} · 📞 ${esc(o.phone || '')}${o.note ? ' · ' + esc(o.note) : ''}</div>
+      <div class="v18-rs-row">
+        <select class="v18-rs-assign-select" id="v18RsAssign_${esc(o.id)}" data-order-id="${esc(o.id)}" aria-label="예약 테이블 지정">${tableOpts(null)}</select>
+        <button class="v18-rs-btn save" data-action="v18-rs-assign" data-order-id="${esc(o.id)}" data-last4="${esc(v18OrderLast4(o))}" type="button">테이블 지정</button>
+      </div>
+    </div>`;
+  }).join('');
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card v18-rs-modal" id="v18ReserveStatusModal" role="dialog" aria-modal="true" aria-label="예약 현황">
+      <div class="modal-head"><h3>📌 예약 현황</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">
+        <div class="md-desc" style="margin-top:0">예약석 <b>${reserved.length}개</b>${pend.length ? ` · 오늘 예약 <b>${pend.length}건</b>` : ''} · 테이블을 지정하고 예약 메모(전화번호 뒷 4자리)를 남겨 두세요.</div>
+        <div class="v18-rs-sec-title">📌 예약석 테이블</div>
+        <div class="v18-rs-list" id="v18RsReservedList">${reservedRows || '<div class="v18-rs-empty">예약석으로 지정된 테이블이 없어요. 아래 오늘 예약에서 [테이블 지정]으로 바로 지정할 수 있어요.</div>'}</div>
+        <div class="v18-rs-sec-title">📅 오늘 단체·시간 예약</div>
+        <div class="v18-rs-list" id="v18RsPendList">${pendRows || '<div class="v18-rs-empty">오늘 예정된 단체·시간 예약이 없어요.</div>'}</div>
+        <div class="ann-actions"><button class="mm-cancel" data-action="close-modal" type="button">닫기</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+function v18RsNoteSave(no){
+  const t = v15TableMetaOf(Number(no));
+  if(!t) return;
+  const inp = document.getElementById('v18RsNote_' + no);
+  const v = String(inp ? inp.value : '').replace(/\D/g, '').slice(0, 4);
+  t.reservedNote = v;
+  pushState();
+  toast(v ? `📝 테이블 ${no} 예약 메모 저장 · ${v18ResNoteLabel(v)}` : `📝 테이블 ${no} 예약 메모를 지웠어요`);
+}
+function v18RsMove(fromNo, toNo){
+  const from = v15TableMetaOf(Number(fromNo));
+  const to = v15TableMetaOf(Number(toNo));
+  if(!from || !to || from.no === to.no){ toast('같은 테이블이에요. 다른 테이블을 골라 주세요.'); return; }
+  const note = from.reservedNote || '';
+  from.reserved = false; from.reservedNote = '';
+  to.reserved = true; if(note) to.reservedNote = note;
+  pushState();
+  toast(`🪑 예약석을 테이블 ${from.no}번 → ${to.no}번으로 옮겼어요${note ? ` (${v18ResNoteLabel(note)})` : ''}`);
+}
+function v18RsUnreserve(no){
+  const t = v15TableMetaOf(Number(no));
+  if(!t) return;
+  t.reserved = false; t.reservedNote = '';
+  pushState();
+  toast(`📌 테이블 ${t.no}번 예약석 OFF`);
+}
+function v18RsAssign(orderId, last4){
+  const sel = document.getElementById('v18RsAssign_' + orderId);
+  const no = Number(sel ? sel.value : 0);
+  const t = v15TableMetaOf(no);
+  if(!t){ toast('테이블을 골라 주세요.'); return; }
+  const o = findOrder(orderId);
+  const l4 = String(last4 || (o ? v18OrderLast4(o) : '')).replace(/\D/g, '').slice(-4);
+  t.reserved = true; t.reservedNote = l4 || t.reservedNote || '';
+  pushState();
+  toast(`🪑 테이블 ${no}번에 예약 지정${t.reservedNote ? ` · ${v18ResNoteLabel(t.reservedNote)}` : ''}`);
+}
+
+/* ── [v18 #102] 예약·대량 확인 완료(res-done) → 고객 예약 확정 팝업 ── */
+function v18ResConfirmAckLoad(){
+  try{ const o = JSON.parse(localStorage.getItem(V18_RES_CONFIRM_ACK_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+}
+function v18ResConfirmAck(orderId){
+  const m = v18ResConfirmAckLoad(); m[String(orderId)] = Date.now();
+  try{ localStorage.setItem(V18_RES_CONFIRM_ACK_KEY, JSON.stringify(m)); }catch(e){}
+  ui.lastPopupKey = '';
+  renderPhonePopup();
+  return true;
+}
+function v18ResConfirmTableInfo(o){
+  const l4 = v18OrderLast4(o);
+  const t = l4 ? v15TableMeta().find(x => x.reserved && !x.hidden && String(x.reservedNote || '') === l4) : null;
+  if(t) return { no: t.no, text:`${t.name ? t.name + ' · ' : ''}테이블 ${t.no}번 · ${v18ResNoteLabel(l4)}` };
+  return { no: null, text:'카운터에서 안내해 드려요' };
+}
+function v18ResConfirmPopupHTML(o){
+  const res = o.reservation || {};
+  const isBulk = o.orderType === 'BULK_TAKEOUT';
+  const tbl = v18ResConfirmTableInfo(o);
+  const v18tel = '031-938-7447';   // [v18 #102] 매장 대표 전화 (brief 확정)
+  return `<div class="popup-card v18-rc-card" id="v18ResConfirmPopup" role="alertdialog" aria-modal="true" aria-labelledby="v18ResConfirmTitle" data-order-id="${esc(o.id)}" data-order-no="${o.no}">
+    <div class="pp-ring" style="background:#16a34a">✅</div>
+    <div class="pp-tag">예약 확정</div>
+    <div class="pp-title" id="v18ResConfirmTitle">✅ 예약이 확정되었습니다!</div>
+    <div class="pp-time" id="v18ResConfirmWhen">🕒 도착 ${esc(fmtDateTime(o.pickupAt))}</div>
+    <div class="pp-sub" id="v18ResConfirmParty">${isBulk ? '📦 ' + esc((o.items || []).map(it => `${it.name} × ${it.qty}`).join(' · ')) : `👥 ${Number(res.partySize) || 1}명`}</div>
+    <div class="pp-time v18-rc-table" id="v18ResConfirmTable">🪑 배정 테이블: ${esc(tbl.text)}</div>
+    <a class="pp-btn v18-rc-call" id="v18ResConfirmCall" href="${esc(telHref(v18tel))}">📞 매장 전화 ${esc(v18tel)}</a>
+    <button class="pp-btn v18-rc-ok" id="v18ResConfirmOk" data-action="v18-res-confirm-ack" data-order-id="${esc(o.id)}" type="button">확인</button>
+  </div>`;
+}
+
+/* ── [v18 #104] 메뉴별주문 — 뒷 4자리 숫자패드 · 이전 주문 자동매칭 · 최근 주문 1탭 복사 ── */
+function v18PhoneMask(phone){
+  const d = String(phone || '').replace(/\D/g, '');
+  if(d.length === 11) return d.slice(0,3) + '-****-' + d.slice(-4);
+  if(d.length === 10) return d.slice(0,3) + '-***-' + d.slice(-4);
+  return '****-' + (d.slice(-4) || '----');
+}
+function v18PosMatches(digits){
+  const map = new Map();
+  (state.orders || []).forEach(o => {
+    if(!o || isReservationOrder(o)) return;
+    const l4 = v18OrderLast4(o);
+    if(!l4 || l4 !== String(digits)) return;
+    const pn = o.phoneNorm || normalizePhone(o.phone) || '';
+    const key = pn || ('last4:' + l4);
+    let rec = map.get(key);
+    if(!rec){ rec = { phone: o.phone || '', last4: l4, count: 0, lastAt: 0, lastOrderId: null, lastOrderNo: null }; map.set(key, rec); }
+    rec.count++;
+    if((o.createdAt || 0) > rec.lastAt){ rec.lastAt = o.createdAt || 0; rec.lastOrderId = o.id; rec.lastOrderNo = o.no; if(o.phone) rec.phone = o.phone; }
+  });
+  return Array.from(map.values()).sort((a,b) => b.lastAt - a.lastAt);
+}
+function v18PosMatchDate(ts){
+  if(!ts) return '-';
+  const d = new Date(ts);
+  return `${d.getFullYear()}.${pad2(d.getMonth() + 1)}.${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+}
+function v18PosAutoMatch(){
+  const p = ui.pos;
+  const digits = String(p.last4 || '');
+  if(digits.length !== 4) return false;
+  const matches = v18PosMatches(digits);
+  ui.modal = { type:'v18PosMatch', digits, matches, last4: digits };
+  renderModal();
+  return true;
+}
+function v18PosKeyPress(key){
+  const p = ui.pos;
+  if(!p) return false;
+  key = String(key == null ? '' : key);
+  if(key === 'del') p.last4 = String(p.last4 || '').slice(0, -1);
+  else if(key === 'clear') p.last4 = '';
+  else if(/^\d$/.test(key)){ const cur = String(p.last4 || ''); if(cur.length < 4) p.last4 = cur + key; }
+  p.error = '';
+  renderPosView();
+  if(String(p.last4 || '').length === 4) v18PosAutoMatch();
+  return true;
+}
+function renderV18PosMatchModal(){
+  const md = ui.modal;
+  const digits = String(md.digits || '');
+  const matches = Array.isArray(md.matches) ? md.matches : [];
+  let body = '';
+  if(!matches.length){
+    body = `<div class="v18-pm-big">
+        <div style="font-size:34px">🆕</div>
+        <div class="v18-pm-phone">뒷 4자리 ${esc(digits)} · 신규 손님</div>
+        <div class="v18-pm-meta">이전 주문 내역이 없어요. 뒷 4자리만으로 바로 구두 접수할 수 있어요 (전체 번호는 선택 입력).</div>
+      </div>
+      <div class="v18-pm-actions"><button class="v18-pm-btn" id="v18PosMatchContinue" data-action="v18-pos-match-continue" type="button">뒷 4자리로 계속</button></div>`;
+  } else if(matches.length === 1){
+    const r = matches[0];
+    body = `<div class="v18-pm-big" id="v18PosMatchSingle">
+        <div class="v18-pm-phone" id="v18PosMatchPhone">${esc(v18PhoneMask(r.phone))}</div>
+        <div class="v18-pm-meta">${r.phone ? esc(r.phone) + ' · ' : ''}최근 주문 ${esc(r.lastAt ? v18PosMatchDate(r.lastAt) : '-')} · 누적 ${r.count}회</div>
+      </div>
+      <div class="v18-pm-actions">
+        <button class="v18-pm-btn" id="v18PosMatchPickBtn" data-action="v18-pos-match-pick" data-idx="0" type="button">✓ 이 번호로 채우기</button>
+        <button class="v18-pm-btn copy" data-action="v18-pos-copy-recent" data-order-id="${esc(r.lastOrderId || '')}" type="button">🔁 최근 주문 1탭 복사</button>
+      </div>`;
+  } else {
+    body = `<div class="v18-pm-list" id="v18PosMatchList">${matches.map((r, i) => `<div class="v18-pm-row" data-idx="${i}" data-phone="${esc(r.phone || '')}">
+        <div class="v18-pm-info"><div class="v18-pm-phone">${esc(v18PhoneMask(r.phone))}</div><div class="v18-pm-meta">${r.phone ? esc(r.phone) + ' · ' : ''}최근 주문 ${esc(r.lastAt ? v18PosMatchDate(r.lastAt) : '-')} · 누적 ${r.count}회</div></div>
+        <button class="v18-pm-btn" data-action="v18-pos-match-pick" data-idx="${i}" type="button">선택</button>
+        <button class="v18-pm-btn copy" data-action="v18-pos-copy-recent" data-order-id="${esc(r.lastOrderId || '')}" type="button">🔁 최근 주문 복사</button>
+      </div>`).join('')}</div>`;
+  }
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card v18-pm-modal" id="v18PosMatchModal" data-digits="${esc(digits)}" data-count="${matches.length}" role="dialog" aria-modal="true" aria-label="뒷 4자리 자동 검색">
+      <div class="modal-head"><h3>📞 뒷 4자리 자동 검색 · ${esc(digits)}</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body">${body}<div class="ann-actions"><button class="mm-cancel" data-action="close-modal" type="button">닫기</button></div></div>
+    </div>
+  </div>`;
+}
+function v18PosMatchPick(idx){
+  const md = ui.modal;
+  if(!md || md.type !== 'v18PosMatch') return false;
+  const rec = (md.matches || [])[Number(idx)];
+  if(!rec) return false;
+  const p = ui.pos;
+  if(rec.phone) p.phone = formatPhoneInput(rec.phone);
+  p.last4 = String(md.digits || rec.last4 || '');
+  p.custLabel = `단골 · 누적 ${rec.count}회`;
+  ui.modal = null;
+  renderModal();
+  renderPosView();
+  toast(`📞 ${v18PhoneMask(rec.phone)} 단골 정보를 채웠어요 (누적 ${rec.count}회)`);
+  return true;
+}
+function v18PosMatchContinue(){
+  const md = ui.modal;
+  if(!md || md.type !== 'v18PosMatch') return false;
+  const p = ui.pos;
+  p.last4 = String(md.digits || '');
+  p.custLabel = `신규 손님 · 뒷4자리 ${p.last4}`;
+  ui.modal = null;
+  renderModal();
+  renderPosView();
+  toast(`🆕 신규 손님 · 뒷 4자리 ${p.last4}로 접수합니다 (전체 번호는 선택 입력)`);
+  return true;
+}
+function v18PosCopyRecent(orderId){
+  const md = ui.modal;
+  const o = findOrder(orderId);
+  if(!o){ toast('최근 주문을 찾을 수 없어요.'); return false; }
+  const p = ui.pos;
+  const takeout = p.orderType !== 'DINE_IN';
+  const added = [], excluded = [];
+  (o.items || []).forEach(it => {
+    const m = findMenu(it.menuId);
+    if(!m || m.hidden || m.soldOut || (takeout && m.takeout === false)){ excluded.push(it.name || '메뉴'); return; }
+    const groups = getOptionGroups(m);
+    const sel = {};
+    (it.options || []).forEach(op => {
+      const g = groups.find(x => x.id === op.groupId) || groups.find(x => (x.options || []).some(oo => oo.label === op.label));
+      if(!g) return;
+      let oid = (op.optId && (g.options || []).some(x => x.id === op.optId)) ? op.optId : (((g.options || []).find(x => x.label === op.label) || {}).id || (g.options && g.options[0] ? g.options[0].id : ''));
+      if(g.type === 'single') sel[g.id] = oid;
+      else { if(!Array.isArray(sel[g.id])) sel[g.id] = []; if(oid) sel[g.id].push(oid); }
+    });
+    v14CartAdd(p.cart, m, Object.assign(defaultSelFor(m), sel), Math.max(1, Number(it.qty) || 1));
+    added.push(`${m.name} × ${Math.max(1, Number(it.qty) || 1)}`);
+  });
+  if(!added.length){ toast('지금은 복사할 수 있는 메뉴가 없어요 · ' + excluded.join(', ')); return false; }
+  if(o.phone) p.phone = formatPhoneInput(o.phone);   // [v18 #104] 복사한 단골의 전체 번호로 맞춤
+  if(md && md.digits) p.last4 = String(md.digits);
+  p.custLabel = '단골 · 최근 주문 복사';
+  ui.modal = null;
+  renderModal();
+  renderPosView();
+  toast(excluded.length ? `🔁 최근 주문 복사 완료 · 제외: ${excluded.join(', ')}` : `🔁 최근 주문을 장바구니에 복사했어요 (${added.join(', ')})`);
+  return true;
+}
+
+/* ── [v18 #107] 비조리(주류·음료) 주문 [확인] 1탭 완료 ── */
+function v18IsNoCookMenu(m){
+  if(!m) return false;
+  if(m.alcohol) return true;
+  const cat = String(m.category || '');
+  if(cat.indexOf('음료') >= 0 || cat.indexOf('주류') >= 0) return true;
+  return ['cola500','cola125','cider500','cider125','draft500','draft2000','bottlebeer','cass0','soju','cheongha'].indexOf(String(m.id)) >= 0;
+}
+function v18IsNoCookOrder(o){
+  const items = (o && o.items) || [];
+  if(!items.length || isReservationOrder(o)) return false;
+  return items.every(it => {
+    const m = it ? findMenu(it.menuId) : null;
+    if(m) return v18IsNoCookMenu(m);
+    const cat = String((it && it.category) || '');
+    return cat.indexOf('음료') >= 0 || cat.indexOf('주류') >= 0;
+  });
+}
+function v18NoCookComplete(orderId){
+  const o = findOrder(orderId);
+  if(!o || !['new','cooking','ready'].includes(o.status)) return false;
+  if(!v18IsNoCookOrder(o)) return false;
+  const now = Date.now();
+  const isHall = o.orderType === 'DINE_IN';
+  o.acceptedAt = o.acceptedAt || now;
+  if(o.status === 'new') deductStockForOrder(o);   // 재고 1회 차감 (stockDeducted 멱등)
+  o.readyAt = o.readyAt || now;
+  o.status = 'picked';
+  o.pickedAt = now;
+  ui.openTimePanels.delete(o.id); ui.directOpen.delete(o.id); ui.timeError[o.id] = ''; ui.timeDraft[o.id] = '';
+  const pn = o.phoneNorm || normalizePhone(o.phone);
+  let h = null;
+  const mk = monthKeyNow();
+  if(!isHall || pn){
+    h = ensureHistoryBucket(pn);
+    h.totalOrders = (h.totalOrders || 0) + 1;
+    h.monthly[mk] = (h.monthly[mk] || 0) + 1;
+    h.lastOrderAt = now;
+    h.lastOrderNo = o.no;
+  }
+  pushState();
+  toast(`✅ #${o.no} 확인 완료 · 비조리(주류·음료) 주문 ${isHall ? '서빙 완료' : '전달 완료'} 처리했어요`);
+  return true;
+}
 /* ── 클릭 위임 ── */
 function handleClick(e){
   const modeBtn = e.target.closest('.mode-tab');
@@ -10888,8 +11899,41 @@ function handleClick(e){
   const action = el.dataset.action;
   const orderId = el.dataset.orderId;
   /* [v17 #88] ⚙️ 관리 메뉴에서 하위 설정을 연 경우 → 닫기/저장 후 ⚙️ 관리 메뉴 팝업으로 복귀 */
-  if(ui.modal && ui.modal.type === 'v15Admin' && ['open-stock','open-quick','open-menumanage','open-reservations','open-announce','open-today-setup','open-shopconfig','open-qr'].indexOf(action) >= 0) ui.v17AdminReturn = true;
+  if(ui.modal && ui.modal.type === 'v15Admin' && ['open-stock','open-quick','open-menumanage','open-reservations','open-announce','open-today-setup','open-shopconfig','open-qr','open-owner','open-custstock'].indexOf(action) >= 0) ui.v17AdminReturn = true;   // [v18 #92] 대표자 복귀 누락 수정 · #94 고객&재고관리
   switch(action){
+    /* [v18] #91~#107 */
+    case 'v18-cancel-ack': v18CancelAck(orderId); break;
+    case 'v18-cancel-ack-all': v18CancelAckAll(); break;
+    case 'v18-cancel-history': ui.tabletView = 'board'; ui.tabletFilter = 'cancel'; renderTablet(); toast('⛔ 취소 이력만 모아 봅니다 (매출·통계 제외)'); break;
+    case 'v18-res-del-open': ui.modal = { type:'v18Confirm', kind:'resHide', orderId: el.dataset.orderId }; renderModal(); break;
+    case 'v18-res-del-cancel': ui.modal = { type:'reservations' }; renderModal(); break;
+    case 'v18-confirm-ok': v18ConfirmOk(); break;
+    case 'open-custstock': v18OpenCustStock(); break;
+    case 'v18-cs-tab': if(ui.modal && ui.modal.type === 'v18CustStock'){ ui.modal.tab = (el.dataset.tab === 'stock') ? 'stock' : 'cust'; renderModal(); } break;
+    case 'v18-cs-period': if(ui.modal && ui.modal.type === 'v18CustStock'){ const pp = el.dataset.period; ui.modal.period = ['today','day','week','month'].includes(pp) ? pp : 'today'; ui.modal.anchor = Date.now(); renderModal(); } break;
+    case 'v18-cs-nav': v18CustNav(Number(el.dataset.dir) || 0); break;
+    case 'v18-cs-clear': if(ui.modal && ui.modal.type === 'v18CustStock'){ ui.modal.last4 = ''; renderModal(); } break;
+    case 'mf-badge': if(ui.modal && ui.modal.type === 'menuManage' && ui.modal.form){ const bv = el.dataset.badge || ''; ui.modal.form.badge = (bv === '없음') ? '' : bv; renderModal(); } break;
+    case 'mf-eg-add-group': if(ui.modal && ui.modal.type === 'menuManage' && ui.modal.form){ const f = ui.modal.form; if(!Array.isArray(f.extra)) f.extra = []; const ts = Date.now().toString(36); f.extra.push({ id:'eg_' + ts + '_' + Math.floor(Math.random()*1000), title:'선택 옵션', type:'single', options:[{ id:'op_' + ts + '_1', label:'', price:0 }] }); renderModal(); } break;
+    case 'mf-eg-del-group': if(ui.modal && ui.modal.type === 'menuManage' && ui.modal.form){ const f = ui.modal.form; const gi = Number(el.dataset.gi); if(Array.isArray(f.extra) && gi >= 0 && gi < f.extra.length){ f.extra.splice(gi, 1); renderModal(); } } break;
+    case 'mf-eg-move-group': if(ui.modal && ui.modal.type === 'menuManage' && ui.modal.form){ const f = ui.modal.form; const gi = Number(el.dataset.gi); const j = gi + (Number(el.dataset.dir) || 0); if(Array.isArray(f.extra) && gi >= 0 && j >= 0 && j < f.extra.length){ const it = f.extra.splice(gi, 1)[0]; f.extra.splice(j, 0, it); renderModal(); } } break;
+    case 'mf-eg-add-opt': if(ui.modal && ui.modal.type === 'menuManage' && ui.modal.form){ const f = ui.modal.form; const g = (f.extra || [])[Number(el.dataset.gi)]; if(g){ if(!Array.isArray(g.options)) g.options = []; g.options.push({ id:'op_' + Date.now().toString(36) + '_' + Math.floor(Math.random()*1000), label:'', price:0 }); renderModal(); } } break;
+    case 'mf-eg-del-opt': if(ui.modal && ui.modal.type === 'menuManage' && ui.modal.form){ const f = ui.modal.form; const g = (f.extra || [])[Number(el.dataset.gi)]; const oi = Number(el.dataset.oi); if(g && Array.isArray(g.options) && oi >= 0 && oi < g.options.length){ g.options.splice(oi, 1); renderModal(); } } break;
+    case 'mf-eg-move-opt': if(ui.modal && ui.modal.type === 'menuManage' && ui.modal.form){ const f = ui.modal.form; const g = (f.extra || [])[Number(el.dataset.gi)]; const oi = Number(el.dataset.oi); const j = oi + (Number(el.dataset.dir) || 0); if(g && Array.isArray(g.options) && oi >= 0 && j >= 0 && j < g.options.length){ const it = g.options.splice(oi, 1)[0]; g.options.splice(j, 0, it); renderModal(); } } break;
+    case 'geo-recheck': runGeoEntry(); break;
+    case 'v18-reserve-status-open': ui.modal = { type:'v18ReserveStatus' }; renderModal(); break;
+    case 'v18-rs-note': v18RsNoteSave(Number(el.dataset.table)); break;
+    case 'v18-rs-move': { const s = document.getElementById('v18RsMove_' + el.dataset.table); v18RsMove(Number(el.dataset.table), Number(s ? s.value : 0)); break; }
+    case 'v18-rs-goto': v15OpenTableSheet(Number(el.dataset.table)); break;
+    case 'v18-rs-unreserve': v18RsUnreserve(Number(el.dataset.table)); break;
+    case 'v18-rs-assign': v18RsAssign(el.dataset.orderId, el.dataset.last4); break;
+    case 'v18-reserve-toggle': v18ToggleReserveOn(); break;
+    case 'v18-res-confirm-ack': v18ResConfirmAck(orderId); break;
+    case 'v18-pos-key': v18PosKeyPress(el.dataset.key); break;
+    case 'v18-pos-match-pick': v18PosMatchPick(Number(el.dataset.idx)); break;
+    case 'v18-pos-copy-recent': v18PosCopyRecent(el.dataset.orderId); break;
+    case 'v18-pos-match-continue': v18PosMatchContinue(); break;
+    case 'v18-nocook-complete': v18NoCookComplete(orderId); break;
     case 'close-modal': if(shopModalRequestClose()) break; ui.modal = null; renderModal(); afterModalClosed(); break;
     case 'call-shop': toast(`📞 ${state.store.phone} 로 연결합니다`); break;
     case 'nav-shop': toast('📍 네이버 플레이스 지도로 이동합니다'); break;
@@ -10936,6 +11980,7 @@ function handleClick(e){
     case 'switch-order-type':
       if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32] 영업 마감 중에는 주문 유형 전환(주문 시작) 차단 · 메뉴 구경은 유지
       if(el.dataset.type === 'DINE_IN'){
+        if(!v18GpsHallAllowed()){ ui.entryPopup = { branch:'manual', distance:null, sim:false }; ui.tablePicker = false; renderAll(); toast('📍 위치 허용 후 다시 시도해 주세요 (안 되시면 카운터에 말씀해 주세요)'); break; }   // [v18 #98] GPS 미승인 홀 잠금
         if(tryHallRestrictBlock('switch')) break;   // [v13 #58] 반경 밖 홀 주문 시도 → 안내 팝업
         if(ui.tableLocked && ui.tableNumber){ setOrderType('DINE_IN'); toast(`🪑 홀 주문 · 테이블 ${ui.tableNumber}번 고정 · 변경은 직원에게 요청해 주세요`); break; }
         ui.orderType = 'DINE_IN';
@@ -10966,6 +12011,7 @@ function handleClick(e){
     }
     case 'geo-choose-dinein':
       if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32]
+      if(!v18GpsHallAllowed()){ ui.entryPopup = { branch:'manual', distance:null, sim:false }; ui.tablePicker = false; renderAll(); toast('📍 위치 허용 후 다시 시도해 주세요 (안 되시면 카운터에 말씀해 주세요)'); break; }   // [v18 #98] GPS 미승인 홀 잠금
       if(tryHallRestrictBlock('entry')) break;   // [v13 #58] 반경 밖 홀 주문 시도 → 안내 팝업
       ui.orderType = 'DINE_IN';
       ui.entryPopup = null;
@@ -11081,7 +12127,7 @@ function handleClick(e){
     /* ── [v5] #12~#22 ── */
     case 'popup-ready-close': closeReadyPopup(orderId || el.dataset.orderId); break;
     case 'holiday-close': ui.holidayAcked = true; renderHolidayPopup(); break;
-    case 'open-reserve': openReserveModal(); break;
+    case 'open-reserve': if(!v18ReserveOn()){ toast('현재 매장 만석으로 예약이 마감되었습니다 (📞 031-938-7447)'); break; } openReserveModal(); break;   // [v18 #103]
     case 'reserve-geo-sim': reserveGeoSim(Number(el.dataset.km)); break;
     case 'reserve-geo-check': checkReserveGeo(); break;
     case 'reserve-geo-manual': if(ui.modal && ui.modal.type === 'reserve'){ ui.modal.geoStatus = 'manual'; ui.modal.error = ''; renderModal(); } break;
@@ -11242,6 +12288,25 @@ function handleClick(e){
   }
 }
 
+/* [v18] 입력 위임 — #94 고객관리 뒷4자리 검색 · #96/#97 선택 옵션·스티커 입력 */
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if(!t) return;
+  if(t.id === 'v18CustLast4' && ui.modal && ui.modal.type === 'v18CustStock'){
+    const d = String(t.value || '').replace(/\D/g, '').slice(0, 4);
+    if(d !== t.value) t.value = d;
+    ui.modal.last4 = d;
+    v18CustTypeRefresh();
+    return;
+  }
+  if(ui.modal && ui.modal.type === 'menuManage' && ui.modal.form){
+    const f = ui.modal.form;
+    if(t.id === 'mfBadgeCustom'){ f.badge = String(t.value || '').slice(0, 12); return; }
+    if(t.classList && t.classList.contains('v18-eg-title')){ const g = (f.extra || [])[Number(t.dataset.gi)]; if(g) g.title = t.value; return; }
+    if(t.classList && t.classList.contains('v18-eg-label')){ const g = (f.extra || [])[Number(t.dataset.gi)]; const o = g && g.options[Number(t.dataset.oi)]; if(o) o.label = t.value; return; }
+    if(t.classList && t.classList.contains('v18-eg-price')){ const g = (f.extra || [])[Number(t.dataset.gi)]; const o = g && g.options[Number(t.dataset.oi)]; if(o) o.price = (t.value === '' || t.value == null) ? 0 : (Number(String(t.value).replace(/[^\d-]/g, '')) || 0); return; }
+  }
+});
 /* ── input / change 위임 ── */
 document.addEventListener('input', (e) => {
   const t = e.target;
@@ -11345,7 +12410,7 @@ document.addEventListener('input', (e) => {
   }
   if(ui.modal && ui.modal.type === 'smsAuth' && t.id === 'smsAuthCode'){ ui.modal.code = t.value; if(ui.modal.error){ ui.modal.error = ''; } return; }   // [v9 #34] 타이핑 중 재렌더 없음
   if(ui.modal && ui.modal.type === 'ownerPin' && t.id === 'ownerPinInput'){ ui.modal.pin = t.value; return; }
-  if(t.id === 'posPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.pos.phone = f; return; }   // [v14 #59]
+  if(t.id === 'posPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.pos.phone = f; ui.pos.last4 = f.replace(/\D/g, '').slice(-4); ui.pos.custLabel = ''; return; }   // [v14 #59] · [v18 #104]
   if(t.id === 'posNoteInput'){ ui.pos.note = t.value; return; }   // [v14 #59]
   if(t.id === 'ksPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.kiosk.phone = f; return; }   // [v14 #66]
   if(t.id === 'ksNoteInput'){ ui.kiosk.note = t.value; return; }   // [v14 #66]
@@ -12308,7 +13373,31 @@ window.__chickenTest = {
     bulkRows: (ui.modal && ui.modal.type === 'bulk') ? (ui.modal.rows || []).map(r => String(r.qty)) : null
   }),
   v17SetModal: (t) => { ui.modal = t ? { type: t } : null; renderModal(); return ui.modal ? ui.modal.type : null; },
-  v17RenderPhonePopup: () => { renderPhonePopup(); return true; }
+  v17RenderPhonePopup: () => { renderPhonePopup(); return true; },
+  /* [v18] 검증용 훅 (#91~#107) */
+  v18: () => ({
+    adminReturn: !!ui.v17AdminReturn,
+    modal: ui.modal ? ui.modal.type : null,
+    modalTab: ui.modal ? (ui.modal.tab || null) : null,
+    modalPeriod: ui.modal ? (ui.modal.period || null) : null,
+    cancelAck: Object.keys(v18CancelAckLoad()),
+    resHidden: v18ResHiddenLoad(),
+    reserveOn: v18ReserveOn(),
+    gpsHallAllowed: v18GpsHallAllowed(),
+    posLast4: ui.pos ? String(ui.pos.last4 || '') : '',
+    posPhone: ui.pos ? String(ui.pos.phone || '') : '',
+    posCustLabel: ui.pos ? String(ui.pos.custLabel || '') : '',
+    resConfirmAck: Object.keys(v18ResConfirmAckLoad()),
+    reserveBar: (function(){ const el = document.getElementById('v18ReserveBar'); return (el && !el.classList.contains('hidden')) ? el.textContent : ''; })(),
+    custCount: (ui.modal && ui.modal.type === 'v18CustStock') ? v18CustOrders(ui.modal).length : 0
+  }),
+  v18OpenCustStock: () => { v18OpenCustStock(); return ui.modal ? ui.modal.type : null; },
+  v18SetPeriod: (p, anchor) => { if(ui.modal && ui.modal.type === 'v18CustStock'){ ui.modal.period = p; if(anchor) ui.modal.anchor = anchor; renderModal(); } return true; },
+  v18SetLast4: (v) => { if(ui.modal && ui.modal.type === 'v18CustStock'){ ui.modal.last4 = String(v || ''); renderModal(); } return true; },
+  v18PosMatchPick: (i) => v18PosMatchPick(Number(i)),
+  v18PosCopyRecent: (id) => v18PosCopyRecent(id),
+  v18NoCookComplete: (id) => v18NoCookComplete(id),
+  v18OpenReserveStatus: () => { ui.modal = { type:'v18ReserveStatus' }; renderModal(); return ui.modal ? ui.modal.type : null; }
 };
 
 init();
