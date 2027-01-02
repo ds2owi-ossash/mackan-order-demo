@@ -10105,6 +10105,11 @@ const SB_URL = 'https://ifxrtpvrqjncquajfnjm.supabase.co';
 const SB_KEY = 'sb_publishable_OuOpKsPPdqz2s0Mcln2z8g_Au6aQFx3';
 const SB_POLL_MS = 2500;            // 2.5초 스마트 폴링
 const SB_TIMEOUT_MS = 8000;         // 요청 타임아웃(모바일 회선 대비)
+/* [v21 #111] Supabase egress(전송량) 절감 — 첫 로드에서만 메뉴 사진(image_url, 약 1.32MB · 98.6%)을 받고,
+   정기 폴링은 image_url 을 뺀 나머지 컬럼 전체(SB_MENU_LIGHT_SELECT)만 조회한다.
+   새 행·updated_at 이 바뀐 행만 사진을 id=in.(...) 소량 재조회한다. (실 DB 컬럼: id,name,category,price,description,dine_in_only,sold_out,is_recommended,image_url,options_json,sort_order,updated_at) */
+const SB_MENU_LIGHT_SELECT = 'id,name,category,price,description,dine_in_only,sold_out,is_recommended,options_json,sort_order,updated_at';
+const SB_MENU_IMG_SELECT = 'id,image_url,updated_at';
 const SB_ORDERS_WINDOW_MS = 24 * 60 * 60 * 1000; // 최근 24시간 주문만 동기화
 
 const DB_TO_LOCAL_STATUS = { NEW:'new', ACCEPTED:'cooking', COOKING:'cooking', READY:'ready', COMPLETED:'picked', NOSHOW:'noshow', CANCELLED:'cancelled' };   // [v7 #30] 고객 취소 전용 상태
@@ -10124,6 +10129,9 @@ const cloud = {
   settingsSig: '',
   menuListSig: '',
   menuSigs: {},
+  menuRowsMeta: {},       // [v21 #111] id -> { updated_at, image_url, hasImage } — 폴링에서 사진을 다시 받지 않도록 기억
+  lastMenuImgFetch: null, // [v21 #111] 마지막으로 사진을 소량 재조회한 행 목록(검증용)
+  menuImgErr: '',         // [v21 #111] 사진 재조회 실패 메시지(다음 폴링에서 재시도)
   orderSigs: {},
   quickSig: '',
   quickLoaded: false,
@@ -10637,13 +10645,16 @@ function menuRowFromLocal(m, idx){
     dine_in_only: c.dine_in_only, sold_out: c.sold_out, is_recommended: c.is_recommended,
     image_url: c.photo,
     options_json: { v: 1, badge: c.badge, img: c.img, boneEnabled: c.boneEnabled, boneExtra: c.boneExtra, spiceEnabled: c.spiceEnabled, addonEnabled: c.addonEnabled, extraGroups: c.extraGroups, hidden: c.hidden, alcohol: c.alcohol, takeoutDiscount: c.takeoutDiscount },
-    sort_order: c.sort_order
+    sort_order: c.sort_order,
+    updated_at: new Date().toISOString()   // [v21 #111] 사진·옵션 수정 시 다른 기기 폴링이 이 행만 사진 재조회하도록 갱신 시각 기록
   };
 }
 function applyMenuRows(rows, initial){
   cloud.menusLoaded = true;
   // #8 예약 행(id='__quick_sales__')은 메뉴가 아니다 — 목록·관리·고객 노출에서 항상 제외 (실제 메뉴 17개 유지)
-  const list = (Array.isArray(rows) ? rows : []).filter(r => r && !isQuickMetaId(r.id)).slice().sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
+  let list = (Array.isArray(rows) ? rows : []).filter(r => r && !isQuickMetaId(r.id)).slice().sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
+  // [v21 #111] image_url 이 없는 행(정기 폴링)은 캐시·기존 사진을 유지해 사진이 사라지지 않게 한다
+  list = list.map(r => v21RowWithPhoto(r));
   if(!list.length){
     // DB 메뉴가 비어 있음 → 로컬 기본 17개 메뉴를 그대로 시드(다음 push 단계에서 upsert)
     if(initial){ cloud.menuListSig = ''; cloud.menuSigs = {}; }
@@ -10665,6 +10676,72 @@ function applyMenuRows(rows, initial){
     return true;
   }
   return false;
+}
+
+/* ── [v21 #111] 메뉴 사진(image_url) 절약 조회·병합 헬퍼 ──
+   · 첫 로드: select=* 로 받은 행의 id -> updated_at·image_url 을 cloud.menuRowsMeta 에 기억
+   · 정기 폴링: image_url 없는 가벼운 행을 받아 → 새 id / updated_at 이 바뀐 행만 id=in.(...) 로 사진 소량 재조회
+   · image_url 없는 행은 기존 사진(캐시·로컬)을 그대로 유지 (사진 삭제·깨짐 방지) */
+function v21RowWithPhoto(r){
+  if(!r || Object.prototype.hasOwnProperty.call(r, 'image_url')) return r;
+  const id = String(r.id == null ? '' : r.id);
+  const c = cloud.menuRowsMeta[id];
+  let photo;
+  if(c && c.hasImage) photo = (c.image_url != null ? c.image_url : null);
+  else { const cur = (state.store.menus || []).find(m => String(m.id) === id); photo = cur ? (cur.photo || null) : null; }
+  const out = Object.assign({}, r);
+  out.image_url = photo;
+  return out;
+}
+function rememberMenuRowsFull(rows){
+  (Array.isArray(rows) ? rows : []).forEach(r => {
+    if(!r || r.id == null) return;
+    cloud.menuRowsMeta[String(r.id)] = { updated_at: String(r.updated_at || ''), image_url: (r.image_url != null ? r.image_url : null), hasImage: true };
+  });
+  cloud.menuImgErr = '';
+}
+async function v21HydrateMenuImages(lightRows){
+  const list = Array.isArray(lightRows) ? lightRows : [];
+  const need = [], seen = new Set();
+  list.forEach(r => {
+    if(!r || r.id == null) return;
+    const id = String(r.id);
+    if(seen.has(id) || isQuickMetaId(id)) return;   // 예약 메타 행(__quick_sales__·__shop_meta__)은 사진 없음 → 조회 제외
+    const ua = String(r.updated_at || '');
+    const c = cloud.menuRowsMeta[id];
+    if(!c || !c.hasImage || c.updated_at !== ua){ seen.add(id); need.push({ id: id, updated_at: ua }); }
+  });
+  if(need.length){
+    const ids = need.map(x => x.id);
+    let imgRows = [];
+    try{
+      imgRows = await sbFetch('mackan_menu_items?select=' + SB_MENU_IMG_SELECT + '&id=in.(' + ids.map(id => encodeURIComponent('"' + id + '"')).join(',') + ')');
+      cloud.menuImgErr = '';
+    }catch(err){
+      cloud.menuImgErr = (err && err.message) ? err.message : String(err || 'menu image fetch error');
+      imgRows = [];
+    }
+    const got = {};
+    (Array.isArray(imgRows) ? imgRows : []).forEach(ir => { if(ir && ir.id != null) got[String(ir.id)] = ir; });
+    need.forEach(x => {
+      const ir = got[x.id];
+      if(!ir) return;   // 응답에 없으면 다음 폴링에서 다시 시도(기존 사진 유지)
+      cloud.menuRowsMeta[x.id] = { updated_at: x.updated_at, image_url: (ir.image_url != null ? ir.image_url : null), hasImage: true };
+    });
+    cloud.lastMenuImgFetch = { at: Date.now(), ids: ids.slice(), count: ids.length };
+  }
+  if(list.length){
+    const present = new Set(list.map(r => String(r.id)));
+    Object.keys(cloud.menuRowsMeta).forEach(id => { if(!isQuickMetaId(id) && !present.has(id)) delete cloud.menuRowsMeta[id]; });
+  }
+  return list.map(r => {
+    if(!r || r.id == null) return r;
+    const out = Object.assign({}, r);
+    if(isQuickMetaId(r.id)){ out.image_url = null; return out; }
+    const c = cloud.menuRowsMeta[String(r.id)];
+    out.image_url = (c && c.hasImage) ? c.image_url : null;
+    return out;
+  });
 }
 
 /* ── 로컬 변경 → Supabase 밀어넣기 (차이 나는 것만) ── */
@@ -10807,18 +10884,25 @@ async function cloudPushNow(){
   if(cloud.ready && cloud.status !== 'online') setCloudStatus('online');
 }
 
-/* ── 첫 로드 · 2.5초 폴링 (설정·메뉴·주문 3개 요청 병렬 → 반영은 한 번에) ── */
-async function cloudFetchAll(){
+/* ── 첫 로드 · 2.5초 폴링 (설정·메뉴·주문 3개 요청 병렬 → 반영은 한 번에) ──
+   [v21 #111] opts.includeMenuImages=true(첫 로드)일 때만 메뉴 select=* (사진 포함).
+   정기 폴링은 image_url 을 뺀 나머지 컬럼 전체(SB_MENU_LIGHT_SELECT)만 조회 → 1회 약 1.34MB → 약 18KB (98.6% 절감) */
+async function cloudFetchAll(opts){
+  opts = opts || {};
   const sinceIso = new Date(Date.now() - SB_ORDERS_WINDOW_MS).toISOString();
+  const menuQuery = opts.includeMenuImages
+    ? 'mackan_menu_items?select=*&order=sort_order.asc'
+    : 'mackan_menu_items?select=' + SB_MENU_LIGHT_SELECT + '&order=sort_order.asc';
   const res = await Promise.all([
     sbFetch('mackan_store_settings?id=eq.main&select=*'),
-    sbFetch('mackan_menu_items?select=*&order=sort_order.asc'),
+    sbFetch(menuQuery),
     sbFetch('mackan_orders?select=*&created_at=gte.' + encodeURIComponent(sinceIso) + '&order=created_at.desc&limit=200')
   ]);
-  return { sRows: res[0], mRows: res[1], oRows: res[2] };
+  return { sRows: res[0], mRows: res[1], oRows: res[2], menuFull: !!opts.includeMenuImages };
 }
 async function cloudInitialLoad(){
-  const all = await cloudFetchAll();
+  const all = await cloudFetchAll({ includeMenuImages: true });
+  rememberMenuRowsFull(all.mRows);   // [v21 #111] id -> updated_at·image_url 기억 (이후 폴링은 사진 없이 비교)
   let changed = false;
   if(applySettingsRows(all.sRows, true)) changed = true;
   if(applyMenuRows(all.mRows, true)) changed = true;
@@ -10842,13 +10926,17 @@ async function cloudInitialLoad(){
 async function cloudPollOnce(){
   if(!cloud.ready){ await cloudInitialLoad(); return; }
   try{
-    const all = await cloudFetchAll();
+    const all = await cloudFetchAll();   // [v21 #111] 정기 폴링은 메뉴 사진(image_url) 제외 조회
+    // [v21 #111] 새 행·updated_at 이 바뀐 행만 사진(image_url)은 소량 추가 조회해 병합 · 기존 사진은 유지
+    let menuRows = all.mRows;
+    try{ menuRows = await v21HydrateMenuImages(all.mRows); }
+    catch(err){ cloud.menuImgErr = (err && err.message) ? err.message : String(err || 'menu image hydrate error'); }
     let changed = false;
     if(applySettingsRows(all.sRows, false)) changed = true;
-    const v10MenuChanged = applyMenuRows(all.mRows, false);
+    const v10MenuChanged = applyMenuRows(menuRows, false);
     if(v10MenuChanged){ changed = true; pruneCart(); }   // [v10 #37] 다른 기기에서 메뉴 비노출/품절 변경 → 고객 장바구니에서도 즉시 제거
-    if(applyQuickSalesRow(all.mRows, false)) changed = true;
-    if(applyShopMetaRow(all.mRows, false)) changed = true;
+    if(applyQuickSalesRow(menuRows, false)) changed = true;
+    if(applyShopMetaRow(menuRows, false)) changed = true;
     const res = mergeRemoteOrders(Array.isArray(all.oRows) ? all.oRows : [], false);
     if(res.changed) changed = true;
     cloud.lastSyncAt = Date.now();
@@ -10879,6 +10967,7 @@ function startCloudSync(){
   setCloudStatus('connecting');
   cloudEnqueue(cloudInitialLoad);
   cloud.timer = setInterval(() => {
+    if(document.visibilityState !== 'visible') return;   // [v21 #111] 백그라운드 탭은 2.5초 폴링 건너뜀 (포그라운드 복귀 시 v16WakePoll 즉시 조회)
     if(cloud.pollBusy || cloud.pushPending) return;
     cloud.pollBusy = true;
     cloudEnqueue(async () => { cloud.pollBusy = false; await cloudPollOnce(); });
@@ -13760,7 +13849,7 @@ function renderV15AdminModal(){
         <div><div class="v15-adm-sec-title v19-adm-sec-title">1. 영업 · 주문 관리 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup1">${g1.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">2. 매장 · 기기 설정 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup2">${g2.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">3. 기기 상태 (1탭 ON / OFF) <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup3">${g3.map(v19AdminTileHTML).join('')}</div></div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v20</div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v21</div>
       </div>
     </div>
   </div>`;
@@ -16007,7 +16096,24 @@ window.__chickenTest = {
   }),
   v20PrintQr: () => printCommonQr(),
   v20SaveQr: () => saveCommonQrImage(),
-  v20DrawQr: () => !!v20DrawCommonQr()
+  v20DrawQr: () => !!v20DrawCommonQr(),
+  /* [v21] 검증용 훅 (#111) */
+  v21: () => ({
+    ver: (function(){ const el = document.getElementById('v18AdminVersion'); return el ? el.textContent : ''; })(),
+    lightSelect: SB_MENU_LIGHT_SELECT,
+    imgSelect: SB_MENU_IMG_SELECT,
+    menuCount: (state.store.menus || []).length,
+    photos: (state.store.menus || []).map(m => ({ id: String(m.id), hidden: !!m.hidden, len: String(m.photo || '').length, head: String(m.photo || '').slice(0, 36), tail: String(m.photo || '').slice(-24) })),
+    visiblePhotos: (state.store.menus || []).filter(m => m.photo && !m.hidden).length,
+    metaIds: Object.keys(cloud.menuRowsMeta || {}),
+    meta: Object.keys(cloud.menuRowsMeta || {}).reduce((o, id) => { const c = cloud.menuRowsMeta[id] || {}; o[id] = { updated_at: String(c.updated_at || ''), hasImage: !!c.hasImage, len: String(c.image_url || '').length }; return o; }, {}),
+    lastImgFetch: cloud.lastMenuImgFetch ? { ids: cloud.lastMenuImgFetch.ids.slice(), count: cloud.lastMenuImgFetch.count, at: cloud.lastMenuImgFetch.at } : null,
+    imgErr: cloud.menuImgErr || '',
+    visibility: document.visibilityState
+  }),
+  v21Poll: () => { cloudEnqueue(cloudPollOnce); return true; },
+  v21Photo: (id) => { const m = (state.store.menus || []).find(x => String(x.id) === String(id)); return m ? String(m.photo || '') : ''; },
+  v21Menu: (id) => { const m = (state.store.menus || []).find(x => String(x.id) === String(id)); return m ? { id: String(m.id), name: String(m.name || ''), price: Number(m.price) || 0, photo: String(m.photo || ''), photoLen: String(m.photo || '').length } : null; }
 };
 
 init();
