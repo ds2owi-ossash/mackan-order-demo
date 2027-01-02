@@ -1889,6 +1889,48 @@
   .v18-rc-card .v18-rc-call{display:flex; align-items:center; justify-content:center; gap:6px; text-decoration:none; background:#fff7ed; color:#9a3412; border:2px solid #f97316;}
   .v18-rc-card .v18-rc-ok{margin-top:8px;}
 
+  /* ══ [v23] #113 직원 호출(호출벨) · #114 소리 알림 설정(메뉴별 음성 MP3) ══ */
+  .v23-callbell-bar{padding:8px 14px 0;}
+  .v23-callbell-btn{width:100%; border:0; border-radius:12px; background:linear-gradient(135deg,#f97316,#dc2626); color:#fff; font-size:15px; font-weight:900; padding:13px 10px; box-shadow:0 4px 12px rgba(220,38,38,.25); min-height:48px;}
+  .v23-cb-overlay{align-items:flex-end; justify-content:center; padding:0;}
+  .modal-card.v23-cb-sheet{width:100%; max-width:520px; border-radius:18px 18px 0 0; margin:0;}
+  .v23-cb-body{padding-bottom:14px;}
+  .v23-cb-note{font-size:12px; font-weight:700; color:#475569; margin-bottom:10px;}
+  .v23-cb-items{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .v23-cb-item{border:2px solid #fdba74; background:#fff7ed; color:#9a3412; font-size:15px; font-weight:900; border-radius:12px; padding:14px 8px; min-height:50px;}
+  .v23-cb-cancel{width:100%; margin-top:10px; border:0; background:#e2e8f0; color:#334155; border-radius:10px; padding:12px; font-size:14px; font-weight:900;}
+  .v23-cb-empty{grid-column:1/-1; font-size:12px; color:#64748b; font-weight:700; padding:8px 0;}
+  .v23-call-bar{margin:0 0 8px; border-radius:14px; border:2px solid #f97316; background:linear-gradient(135deg,#fff7ed,#ffedd5); padding:10px 12px; box-shadow:0 2px 8px rgba(249,115,22,.18);}
+  .v23-cb-head{font-size:13px; font-weight:900; color:#9a3412; margin-bottom:6px;}
+  .v23-cb-head small{font-weight:700; color:#b45309; margin-left:6px;}
+  .v23-cb-row{display:flex; align-items:center; justify-content:space-between; gap:8px; background:#fff; border:1.5px solid #fdba74; border-radius:10px; padding:6px 8px; margin-top:5px;}
+  .v23-cb-msg{font-size:14px; font-weight:900; color:#7c2d12; overflow-wrap:anywhere;}
+  .v23-cb-ack{border:0; background:#dc2626; color:#fff; font-size:13px; font-weight:900; border-radius:8px; padding:8px 14px; min-height:36px; white-space:nowrap;}
+  .modal-card.v23-snd-modal{max-width:520px;}
+  .v23-snd-row{display:flex; align-items:center; justify-content:space-between; gap:10px; background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:9px 11px; margin-bottom:10px;}
+  .v23-snd-rowlbl{font-size:13.5px; font-weight:900; color:#0f172a;}
+  .v23-snd-rowlbl small{display:block; font-size:11px; font-weight:700; color:#64748b;}
+  .v23-snd-sec{font-size:12.5px; font-weight:900; color:#0f172a; margin:12px 0 6px;}
+  .v23-snd-sec small{font-weight:700; color:#64748b;}
+  .v23-snd-opts{display:flex; flex-direction:column; gap:6px;}
+  .v23-snd-opt{display:flex; align-items:center; gap:6px; border:1.5px solid #e2e8f0; border-radius:10px; padding:4px 6px; background:#fff;}
+  .v23-snd-opt.on{border-color:#f97316; background:#fff7ed;}
+  .v23-snd-pick{flex:1; display:flex; align-items:center; gap:8px; border:0; background:transparent; text-align:left; padding:8px 4px; font-size:13px; font-weight:800; color:#1e293b; min-height:38px;}
+  .v23-snd-radio{font-size:15px; color:#f97316;}
+  .v23-snd-prev{flex:0 0 auto; border:1.5px solid #cbd5e1; background:#fff; color:#334155; border-radius:8px; padding:8px 10px; font-size:12px; font-weight:800; min-height:36px; white-space:nowrap;}
+  .v23-cb-edit{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;}
+  .v23-cb-chip{display:inline-flex; align-items:center; gap:4px; background:#fff7ed; border:1.5px solid #fdba74; color:#9a3412; border-radius:999px; padding:4px 4px 4px 10px; font-size:12.5px; font-weight:900;}
+  .v23-cb-del{border:0; background:#fee2e2; color:#b91c1c; border-radius:999px; width:26px; height:26px; font-size:12px; font-weight:900; line-height:1;}
+  .v23-cb-addrow{display:flex; gap:6px;}
+  .v23-cb-addrow input{flex:1; border:1.5px solid #cbd5e1; border-radius:9px; padding:9px 10px; font-size:13px; font-weight:700; outline:none; min-width:0; background:#fff;}
+  .v23-cb-addbtn{flex:0 0 auto; border:0; background:#f97316; color:#fff; border-radius:9px; padding:9px 13px; font-size:13px; font-weight:900; white-space:nowrap;}
+  .v23-cb-err{min-height:16px; font-size:11.5px; font-weight:800; color:#b91c1c; margin-top:4px;}
+  .v23-snd-note{font-size:11px; color:#64748b; font-weight:700; line-height:1.45; margin-top:8px;}
+  @media(max-width:760px){
+    .v23-callbell-bar{padding:8px 10px 0;}
+    .v23-cb-addrow input{font-size:16px;}
+  }
+
 </style>
 </head>
 <body>
@@ -2150,6 +2192,9 @@
         <button class="ms-btn on takeout" id="switchTakeout" data-action="switch-order-type" data-type="TAKEOUT" type="button" aria-pressed="true">🥡 포장 주문</button>
         <button class="ms-btn dinein" id="switchDinein" data-action="switch-order-type" data-type="DINE_IN" type="button" aria-pressed="false">🪑 홀 · 테이블</button>
       </div>
+      <div class="v23-callbell-bar hidden" id="v23CustBellBar" data-call-bell-btn-wrap="1">
+        <button class="v23-callbell-btn" id="v23CallBellBtn" data-action="callbell-open" type="button">🔔 직원 호출</button>
+      </div>   <!-- [v23 #113] 홀·테이블 지정 화면에만 표시(포장·키오스크 미노출) -->
       <div class="extra-order-row" id="extraOrderRow">
         <button class="eo-btn reserve" id="reserveOpenBtn" data-action="open-reserve" type="button">📅 매장 예약</button>
         <button class="eo-btn bulk" id="bulkOpenBtn" data-action="open-bulk" type="button">📦 포장 대량 주문</button>
@@ -2290,6 +2335,7 @@
         <div id="tableTotalBar" class="table-total-bar hidden" aria-live="polite"></div>
         <div id="cancelNoticeBar" class="cancel-notice-bar hidden" aria-live="polite" data-cancel-notice="1"></div>
         <div id="v18ReserveBar" class="v18-reserve-bar hidden" aria-live="polite" data-reserve-bar="1"></div>   <!-- [v18 #101] 📌 예약 현황 요약 바 -->
+        <div id="v23CallBellBar" class="v23-call-bar hidden" aria-live="assertive" data-call-bell-bar="1"></div>   <!-- [v23 #113] 🔔 직원 호출 배너 + [확인] -->
         <div class="tab-filter-bar" id="tabFilterBar">
           <div class="tf-chips" id="statusFilterChips" role="group" aria-label="주문 상태 필터"></div>
           <div class="tf-actions">
@@ -4958,6 +5004,7 @@ function defaultState(){
     v: 1, seq: 0, updatedAt: Date.now(),
     waitMinutes: 30,          // 기본 대기 시간: 30분 (30~120분 · 10분 단위)
     soundOn: true,
+    alertMode: 'dingdong',    // [v23 #114] 새 주문 알림음 — dingdong | basic1~4 | menu(메뉴별 음성 MP3)
     nextOrderNo: 101,
     orders: [],
     receiptView: { orderId: null, kind: 'auto', seq: 0 },
@@ -5007,6 +5054,7 @@ function normalizeState(s){
   out.receiptView = Object.assign({ orderId:null, kind:'auto', seq:0 }, (s.receiptView && typeof s.receiptView === 'object') ? s.receiptView : {});
   out.waitMinutes = isValidPickup(s.waitMinutes) ? Number(s.waitMinutes) : 30;
   out.soundOn = out.soundOn !== false;
+  out.alertMode = ['dingdong','basic1','basic2','basic3','basic4','menu'].indexOf(out.alertMode) >= 0 ? out.alertMode : 'dingdong';   // [v23 #114] 새 주문 알림음 모드(이 기기)
   out.nextOrderNo = (Number.isInteger(out.nextOrderNo) && out.nextOrderNo > 0) ? out.nextOrderNo : 101;
   out.seq = Number(out.seq) || 0;
   return out;
@@ -5197,6 +5245,8 @@ function defaultShopMeta(){
     reserveRadiusKm: 20,           // [v5 #10] 매장 예약 GPS 허용 반경(km)
     reserveRemindMin: 60,          // [v5 #10] 도착 N분 전 태블릿 알림
     ownerPin: '0000',
+    __callBellItems: ['앞치마', '치킨무', '냅킨', '직원 호출'],   // [v23 #113] 직원 호출 항목 — 물은 셀프라 기본 제외 · 관리 메뉴에서 추가·삭제
+    __callBellQueue: [],   // [v23 #113] 미확인 호출 요청 큐 { id, table, item, createdAt } 최대 20건 (요청 시에만 경량 upsert)
     stock: [
       { id:'chicken', name:'생닭', unit:'마리', qty:20, base:5 },
       { id:'oil', name:'식용유', unit:'통', qty:6, base:2 },
@@ -5259,6 +5309,8 @@ function normalizeShopMeta(m){
     memo: String(x.memo || ''), amount: Math.max(0, Number(x.amount) || 0)
   })) : [];
   o.customerNotes = (m.customerNotes && typeof m.customerNotes === 'object' && !Array.isArray(m.customerNotes)) ? m.customerNotes : {};
+  o.__callBellItems = v23NormCallBellItems(m.__callBellItems);   // [v23 #113] 직원 호출 항목(기본: 앞치마·치킨무·냅킨·직원 호출)
+  o.__callBellQueue = v23NormCallBellQueue(m.__callBellQueue);   // [v23 #113] 미확인 호출 요청 큐
   return o;
 }
 function normalizeHoliday(h){
@@ -6143,7 +6195,7 @@ function handleNewOrderEffects(order){
   if(isReservationOrder(order)){
     const lbl = order.orderType === 'BULK_TAKEOUT' ? '포장 대량 주문' : '매장 예약';
     if(ownerVisible && state.soundOn){
-      if(playDingDong()) ui.soundCount++;
+      if(v23PlayOrderAlert(order)) ui.soundCount++;   // [v23 #114] 선택한 알림음(기본 딩동·기본1~4·메뉴별 음성 MP3)
       toast(`🔔 띵동! 새 ${lbl} #${order.no}`, 'sound');
     } else if(ownerVisible){
       toast(`🔕 새 ${lbl} #${order.no}`);
@@ -6154,7 +6206,7 @@ function handleNewOrderEffects(order){
   }
   const onArrival = !!(state.shopMeta && state.shopMeta.printTiming === 'on_arrival'); // [v5 #21]
   if(ownerVisible && state.soundOn){
-    if(playDingDong()) ui.soundCount++;
+    if(v23PlayOrderAlert(order)) ui.soundCount++;   // [v23 #114] 선택한 알림음(기본 딩동·기본1~4·메뉴별 음성 MP3)
     toast(onArrival ? `🔔 띵동! 새 주문 #${order.no} · 영수증 자동 출력` : `🔔 띵동! 새 주문 #${order.no} · 접수 후 영수증 출력`, 'sound');
   } else if(ownerVisible){
     toast(onArrival ? `🔕 새 주문 #${order.no} (소리 알림 꺼짐) · 영수증 자동 출력` : `🔕 새 주문 #${order.no} (소리 알림 꺼짐) · 접수 후 영수증 출력`);
@@ -6874,6 +6926,7 @@ function renderCustomer(){
   const mt = document.getElementById('menuTitle'); if(mt) mt.textContent = dinein ? '홀 메뉴 (매장 식사)' : '포장 메뉴';
   v17NoticeBannerSync();   // [v17 #81] 슬림: 포장 할인 + 사장님 안내를 1줄로 통합
   renderQuickArea();
+  v23RenderCustomerCallBell();   // [v23 #113] 홀(테이블 지정) 화면 🔔 직원 호출 버튼 표시 · 포장/키오스크 미노출
   // 메뉴 사진 팝업 선택
   const onBtn = document.getElementById('photoOnBtn'), offBtn = document.getElementById('photoOffBtn');
   onBtn.classList.toggle('active', ui.photoPopup); onBtn.setAttribute('aria-pressed', ui.photoPopup ? 'true' : 'false');
@@ -7578,6 +7631,7 @@ function renderTablet(){
   renderCancelNoticeBar();   // [v7 #30] 고객 취소 주문 배너 (취소됨 배지 · 재고 복구 · 매출 제외)
   v17RenderGroupBoard();   // [v17 #84] 단체주문(포장 대량·매장 예약)도 주문접수 화면에 바로 노출
   v18RenderReserveBar();   // [v18 #101] 📌 예약 현황 요약 바 · [v18 #103] 예약 접수 ON/OFF 스위치
+  v23RenderCallBellBar();   // [v23 #113] 🔔 직원 호출 배너 + [확인]
 
   const colNew = kitchenOrders.filter(o => o.status === 'new').sort((a,b) => b.createdAt - a.createdAt);
   const colCook = kitchenOrders.filter(o => o.status === 'cooking').sort((a,b) => (a.acceptedAt || 0) - (b.acceptedAt || 0));
@@ -8044,6 +8098,9 @@ function renderModal(){
   else if(t === 'v18CustStock') renderV18CustStockModal();
   else if(t === 'v18ReserveStatus') renderV18ReserveStatusModal();
   else if(t === 'v18PosMatch') renderV18PosMatchModal();
+  /* [v23] */
+  else if(t === 'callBell') renderV23CallBellModal();
+  else if(t === 'soundSettings') renderV23SoundModal();
   else { ui.modal = null; closeModalRoot(); return; }
   v19HubDecorate(t);   // [v19 #109] ⚙️ 관리 메뉴에서 연 통합 모달 상단 탭 1탭 전환
   if(mdRoot.dataset.v17ModalType !== t) mdRoot.dataset.v17ModalType = t;
@@ -10105,10 +10162,10 @@ const SB_URL = 'https://ifxrtpvrqjncquajfnjm.supabase.co';
 const SB_KEY = 'sb_publishable_OuOpKsPPdqz2s0Mcln2z8g_Au6aQFx3';
 const SB_POLL_MS = 2500;            // 2.5초 스마트 폴링 (기본값 · [v22 #112] 실제 폴링 간격은 getPollMs())
 const SB_TIMEOUT_MS = 8000;         // 요청 타임아웃(모바일 회선 대비)
-/* [v22 #112] 화면별 폴링 주기 — 사장님 화면(주문접수 태블릿·분할·주방)은 4초, 고객·일반 화면은 8초.
-   고객 화면 폴링을 2.5초 → 8초로 줄여 Supabase 전송량을 더 아끼고, 주문접수는 4초로 유지한다. */
-const SB_POLL_MS_OWNER = 4000;
-const SB_POLL_MS_CUSTOMER = 8000;
+/* [v22 #112] 화면별 폴링 주기 — [v23 #115] 초절전 증분 동기화: 사장님 화면(주문접수 태블릿·분할·주방) 10초 · 고객/일반(고객·키오스크·영수증) 15초.
+   변경분만 updated_at=gt.<커서> 로 조회하므로 변경이 없으면 3개 요청 합계 약 0.3KB(빈 배열 [])만 받는다. */
+const SB_POLL_MS_OWNER = 10000;
+const SB_POLL_MS_CUSTOMER = 15000;
 /* [v21 #111] Supabase egress(전송량) 절감 — 첫 로드에서만 메뉴 사진(image_url, 약 1.32MB · 98.6%)을 받고,
    정기 폴링은 image_url 을 뺀 나머지 컬럼 전체(SB_MENU_LIGHT_SELECT)만 조회한다.
    새 행·updated_at 이 바뀐 행만 사진을 id=in.(...) 소량 재조회한다. (실 DB 컬럼: id,name,category,price,description,dine_in_only,sold_out,is_recommended,image_url,options_json,sort_order,updated_at) */
@@ -10136,7 +10193,13 @@ const cloud = {
   menuRowsMeta: {},       // [v21 #111] id -> { updated_at, image_url, hasImage } — 폴링에서 사진을 다시 받지 않도록 기억
   lastMenuImgFetch: null, // [v21 #111] 마지막으로 사진을 소량 재조회한 행 목록(검증용)
   menuImgErr: '',         // [v21 #111] 사진 재조회 실패 메시지(다음 폴링에서 재시도)
-  lastAutoPollAt: 0,      // [v22 #112] 마지막 자동 폴링 시각 — 화면별 간격(태블릿 4초 · 고객 8초) 계산용
+  lastAutoPollAt: 0,      // [v22 #112] 마지막 자동 폴링 시각 — 화면별 간격(사장님 10초 · 고객 15초) 계산용
+  cursor: { settings:'', menu:'', orders:'' },   // [v23 #115] 테이블별 최신 updated_at 커서 (증분 updated_at=gt. 기준)
+  incMenu: {},            // [v23 #115] 증분 병합용 메뉴 행 캐시 (id → 행) — 빈 응답에도 기존 메뉴 보존
+  incOrders: {},          // [v23 #115] 증분 병합용 주문 행 캐시 (id → 행) — 빈 응답에도 기존 주문 보존
+  incLastFullAt: 0,       // [v23 #115] 마지막 전체 동기화 시각 (5분마다 1회 안전 폴백)
+  incForceFull: false,    // [v23 #115] 다음 폴링은 전체 동기화로 보정
+  incStats: null,         // [v23 #115] 마지막 증분 폴링 통계 (검증용)
   orderSigs: {},
   quickSig: '',
   quickLoaded: false,
@@ -10313,9 +10376,11 @@ function applyShopMetaPayload(p, initial){
   const localSig = shopMetaSigLocal();
   // [v16 #79] remoteSig(canon) 와 cloud.shopMetaSig(flat) 를 섞어 비교하던 버그 → 매 폴링 changed=true → renderAll 반복(떨림). 원격은 shopMetaRemoteSig 와만 비교한다.
   if(remoteSig !== cloud.shopMetaRemoteSig && localSig === cloud.shopMetaSig){
+    const __cbPrev = v23NormCallBellQueue(state.shopMeta && state.shopMeta.__callBellQueue);   // [v23 #113] 새 호출 감지용(반영 전 큐)
     applyNow();
     cloud.shopMetaSig = shopMetaSigLocal();
     cloud.shopMetaRemoteSig = remoteSig;
+    v23CallBellArrived(__cbPrev, state.shopMeta && state.shopMeta.__callBellQueue);   // [v23 #113] 새 직원 호출 → 사장님 배너·알림음
     return true;
   }
   return false;
@@ -10908,6 +10973,7 @@ async function cloudFetchAll(opts){
 async function cloudInitialLoad(){
   const all = await cloudFetchAll({ includeMenuImages: true });
   rememberMenuRowsFull(all.mRows);   // [v21 #111] id -> updated_at·image_url 기억 (이후 폴링은 사진 없이 비교)
+  v23ResetInc(all);   // [v23 #115] 테이블별 최신 updated_at 커서 + 증분 병합 캐시(메뉴 33행·주문) 초기화
   let changed = false;
   if(applySettingsRows(all.sRows, true)) changed = true;
   if(applyMenuRows(all.mRows, true)) changed = true;
@@ -10931,37 +10997,52 @@ async function cloudInitialLoad(){
 async function cloudPollOnce(){
   if(!cloud.ready){ await cloudInitialLoad(); return; }
   try{
-    const all = await cloudFetchAll();   // [v21 #111] 정기 폴링은 메뉴 사진(image_url) 제외 조회
-    // [v21 #111] 새 행·updated_at 이 바뀐 행만 사진(image_url)은 소량 추가 조회해 병합 · 기존 사진은 유지
-    let menuRows = all.mRows;
-    try{ menuRows = await v21HydrateMenuImages(all.mRows); }
-    catch(err){ cloud.menuImgErr = (err && err.message) ? err.message : String(err || 'menu image hydrate error'); }
+    // [v23 #115] 5분마다 1회 · 증분 오류 뒤 · 커서 없음 → 전체 동기화 1회로 삭제·정합성 보정
+    const __nowPoll = Date.now();
+    if(cloud.incForceFull || !v23IncReady() || (__nowPoll - (cloud.incLastFullAt || 0) >= V23_FULL_SYNC_EVERY_MS)){
+      const f = await cloudPollFull();
+      await v23AfterPoll(f.changed, f.res);
+      return;
+    }
+    let inc;
+    try{ inc = await v23FetchIncremental(); }
+    catch(err){
+      cloud.incForceFull = true;
+      const f = await cloudPollFull();   // 증분 응답 오류 → 즉시 전체 동기화 1회로 보정
+      await v23AfterPoll(f.changed, f.res);
+      return;
+    }
+    const sRows = Array.isArray(inc.sRows) ? inc.sRows : [];
+    const mRows = Array.isArray(inc.mRows) ? inc.mRows : [];
+    const oRows = Array.isArray(inc.oRows) ? inc.oRows : [];
+    cloud.incStats = { at: Date.now(), kind: 'incremental', s: sRows.length, m: mRows.length, o: oRows.length };
     let changed = false;
-    if(applySettingsRows(all.sRows, false)) changed = true;
-    const v10MenuChanged = applyMenuRows(menuRows, false);
-    if(v10MenuChanged){ changed = true; pruneCart(); }   // [v10 #37] 다른 기기에서 메뉴 비노출/품절 변경 → 고객 장바구니에서도 즉시 제거
-    if(applyQuickSalesRow(menuRows, false)) changed = true;
-    if(applyShopMetaRow(menuRows, false)) changed = true;
-    const res = mergeRemoteOrders(Array.isArray(all.oRows) ? all.oRows : [], false);
-    if(res.changed) changed = true;
-    cloud.lastSyncAt = Date.now();
-    if(cloud.status !== 'online') setCloudStatus('online');
-    if(changed){ renderAll(); renderModalIfNeeded(); }
-    if(res.fresh.length){
-      res.fresh.forEach(o => handleNewOrderEffects(o));
-      renderPhonePopup();
+    // 가게 설정 — 변경된 1행만 옴(변경 없으면 [])
+    if(sRows.length && applySettingsRows(sRows, false)) changed = true;
+    // 메뉴 — 증분 행을 기존 캐시에 merge(빈 배열 []여도 기존 메뉴를 비우지 않음) → 바뀐 행만 사진 소량 재조회
+    if(mRows.length){
+      mRows.forEach(r => { if(r && r.id != null) cloud.incMenu[String(r.id)] = Object.assign({}, r); });
+      let menuRows = Object.values(cloud.incMenu).sort((a, b) => (Number(a.sort_order) || 0) - (Number(b.sort_order) || 0));
+      try{ menuRows = await v21HydrateMenuImages(menuRows); }
+      catch(err){ cloud.menuImgErr = (err && err.message) ? err.message : String(err || 'menu image hydrate error'); }
+      const v10MenuChanged = applyMenuRows(menuRows, false);
+      if(v10MenuChanged){ changed = true; pruneCart(); }   // [v10 #37] 다른 기기에서 메뉴 비노출/품절 변경 → 고객 장바구니에서도 즉시 제거
+      if(applyQuickSalesRow(menuRows, false)) changed = true;
+      if(applyShopMetaRow(menuRows, false)) changed = true;
     }
-    if(res.cancelledFresh && res.cancelledFresh.length){   // [v7 #30] 고객 취소 → 태블릿 띵동 알림
-      res.cancelledFresh.forEach(o => handleCancelOrderEffects(o));
+    // 주문 — 증분 행을 캐시에 merge한 전체 목록으로 기존 병합 로직 재사용(빈 배열 []여도 기존 주문 보존)
+    let res = { changed: false, fresh: [], cancelledFresh: [] };
+    if(oRows.length){
+      oRows.forEach(r => { if(r && r.id != null) cloud.incOrders[String(r.id)] = Object.assign({}, r); });
+      res = mergeRemoteOrders(Object.values(cloud.incOrders), false);
+      if(res.changed) changed = true;
     }
-    await cloudPushNow();   // 밀린 로컬 변경 재시도 포함
-    if(!ui.modal) checkReservationReminders();   // [v5 #10] 도착 N분 전 예약 확인 팝업
-    if(!ui.modal && (ui.mode === 'tablet' || ui.mode === 'split')){
-      // [v13 #57] 피크시간이 끝나면(20:00 이후) 보류했던 오늘 세팅 자동 팝업을 그때 띄운다
-      let __todayK = ''; try{ __todayK = dateKeyOf(Date.now()); }catch(e){}
-      let __lastSetup = ''; try{ __lastSetup = localStorage.getItem(TABLET_SETUP_KEY) || ''; }catch(e){}
-      if(__lastSetup !== __todayK && !ui.setupShownThisLoad && !isPeakTime()) maybeShowTabletOpenPopups();
-    }
+    // 커서는 응답을 실제로 반영한 뒤에만 전진 (gt. 커서 — 다음 폴링은 이 뒤 변경분만 받는다)
+    if(sRows.length) cloud.cursor.settings = v23CursorAdvance(cloud.cursor.settings, sRows);
+    if(mRows.length) cloud.cursor.menu = v23CursorAdvance(cloud.cursor.menu, mRows);
+    if(oRows.length) cloud.cursor.orders = v23CursorAdvance(cloud.cursor.orders, oRows);
+    if(oRows.length >= SB_ORDER_INC_LIMIT || mRows.length >= 200) cloud.incForceFull = true;   // 한도 도달 → 다음 폴링에서 전체 동기화로 보정
+    await v23AfterPoll(changed, res);
   }catch(err){
     cloudMarkOffline(err);
   }
@@ -13856,7 +13937,7 @@ function renderV15AdminModal(){
     { key:'annqr', id:'v19TileAnnQr', icon:'📢', name:'안내휴무&QR관리', sub:'공지 배너 · 정기/임시 휴무 / 대량기준 · QR 보기·인쇄', action:'open-announce', cls:'', pill:'안내 우선', badges: annOn ? [{txt:'공지 ON', cls:'amber'}] : [] }
   ];
   const g3 = [   // 3. 기기 상태 (1탭 ON / OFF, 3개 · 한 줄)
-    { key:'sound', id:'v19TileSound', icon:'🔔', name:'소리 알림', sub: soundOn ? '● ON (켜짐)' : '○ OFF (꺼짐)', action:'sound-toggle', cls: soundOn ? 'on' : 'off' },
+    { key:'sound', id:'v19TileSound', icon:'🔔', name:'소리 알림', sub: soundOn ? ('● ON · ' + v23SoundModeShort()) : '○ OFF (꺼짐)', action:'open-sound', cls: soundOn ? 'on' : 'off' },   /* [v23 #113/#114] 설정 모달 — 알림음 선택·미리 듣기·호출 항목 추가/삭제 */
     { key:'printer', id:'v19TilePrinter', icon:'🖨️', name:'영수증 프린터', sub: printerOn ? '● 연결됨' : '○ 해제됨 (탭해서 연결)', action:'v15-printer-toggle', cls: printerOn ? 'on' : 'off' },
     { key:'wake', id:'v19TileWake', icon:'☀️', name:'화면 유지', sub: !wk.supported ? '○ 이 기기 미지원' : (wk.enabled ? '● ON (안 꺼짐)' : '○ OFF (꺼짐)'), action:'wake-lock-toggle', cls: (wk.supported && wk.enabled) ? 'on' : 'off' }
   ];
@@ -13867,7 +13948,7 @@ function renderV15AdminModal(){
         <div><div class="v15-adm-sec-title v19-adm-sec-title">1. 영업 · 주문 관리 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup1">${g1.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">2. 매장 · 기기 설정 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup2">${g2.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">3. 기기 상태 (1탭 ON / OFF) <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup3">${g3.map(v19AdminTileHTML).join('')}</div></div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v22</div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v23</div>
       </div>
     </div>
   </div>`;
@@ -14437,6 +14518,379 @@ function v18NoCookComplete(orderId){
   toast(`✅ #${o.no} 확인 완료 · 비조리(주류·음료) 주문 ${isHall ? '서빙 완료' : '전달 완료'} 처리했어요`);
   return true;
 }
+/* ═══════════════════════════════════════════════════════════════
+   [v23] #113 직원 호출(호출벨) · #114 빈도 기반 메뉴별 음성 알림 MP3
+         · #115 초절전 증분 동기화 (updated_at 커서)
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── [v23 #114] 알림음 MP3 (GitHub Pages ./audio/ 정적 파일 · Supabase 전송량 0) ── */
+const V23_AUDIO_BASE = './audio/';
+const V23_ALERT_OPTIONS = [
+  { id:'dingdong', label:'기본 딩동' },
+  { id:'basic1', label:'치킨 주문! (기본1)', file:'basic_1.mp3' },
+  { id:'basic2', label:'치킨 주문 들어왔습니다! (기본2)', file:'basic_2.mp3' },
+  { id:'basic3', label:'새 주문입니다! (기본3)', file:'basic_3.mp3' },
+  { id:'basic4', label:'맥칸치킨, 주문 접수! (기본4)', file:'basic_4.mp3' },
+  { id:'menu', label:'메뉴별 음성 ("포장, 반반!" 방식)', file:'pack_banban.mp3' }
+];
+const V23_ALERT_IDS = V23_ALERT_OPTIONS.map(o => o.id);
+/* 빈도 순 — 여러 메뉴가 섞인 주문은 이 순서에서 가장 앞선 대표 메뉴 1종만 발음한다 */
+const V23_CORE_VOICES = [
+  { id:'yangnyeom', key:'yangnyeom' },
+  { id:'banban', key:'banban' },
+  { id:'fried', key:'fried' },
+  { id:'golbaengi', key:'golbaengi' },
+  { id:'dakgangjeong', key:'dakgangjeong' },
+  { id:'morae', key:'morae' },
+  { id:'draft500', key:'draft500' },
+  { id:'soju', key:'soju' },
+  { id:'bottlebeer', key:'bottlebeer' }
+];
+const v23AudioState = { last: null, lastPreview: null, lastBlocked: null, blocked: 0, played: 0, cache: {} };
+function v23SoundMode(){
+  const m = String((state && state.alertMode) || 'dingdong');
+  return V23_ALERT_IDS.indexOf(m) >= 0 ? m : 'dingdong';
+}
+function v23SoundModeShort(){
+  const m = v23SoundMode();
+  if(m === 'dingdong') return '기본 딩동';
+  if(m === 'menu') return '메뉴별 음성';
+  return '기본 음성 ' + m.replace('basic', '');
+}
+function v23AudioFallback(err, file){
+  v23AudioState.blocked = (v23AudioState.blocked || 0) + 1;
+  v23AudioState.lastBlocked = { file: String(file || ''), reason: String((err && (err.name || err.message)) || err || 'blocked'), at: Date.now() };
+  if(v23AudioState.last) v23AudioState.last.blocked = true;
+  try{ playDingDong(); }catch(e){}   // autoplay 차단·재생 실패 → 기존 비프음(띵동)으로 안전 폴백
+}
+function v23PlayAudio(file, meta){
+  try{
+    if(!file) return false;
+    if(typeof Audio === 'undefined') return false;
+    const src = V23_AUDIO_BASE + file;
+    let a = v23AudioState.cache[file];
+    if(!a){ a = new Audio(); a.preload = 'auto'; a.src = src; v23AudioState.cache[file] = a; }
+    try{ a.currentTime = 0; }catch(e){}
+    v23AudioState.last = Object.assign({ file:file, src:src, at:Date.now(), blocked:false }, meta || {});
+    let pr = null;
+    try{ pr = a.play(); }catch(e){ v23AudioFallback(e, file); return true; }
+    if(pr && typeof pr.then === 'function'){
+      pr.then(() => { v23AudioState.played = (v23AudioState.played || 0) + 1; }).catch(err => { v23AudioFallback(err, file); });
+    } else { v23AudioState.played = (v23AudioState.played || 0) + 1; }
+    return true;
+  }catch(err){ return false; }
+}
+/* 메뉴별 음성 파일: "포장, 반반!" / "홀, 후라이드!" · 저빈도는 카테고리 요약 · 예약은 "예약 접수!" */
+function v23MenuVoiceFile(order){
+  if(!order) return '';
+  if(isReservationOrder(order)) return 'cat_reserve.mp3';
+  const items = Array.isArray(order.items) ? order.items : [];
+  const hall = order.orderType === 'DINE_IN';
+  const pre = hall ? 'hall_' : 'pack_';
+  const ids = {};
+  items.forEach(it => { if(it && it.menuId) ids[String(it.menuId)] = true; });
+  for(const c of V23_CORE_VOICES){ if(ids[c.id]) return pre + c.key + '.mp3'; }
+  const catOf = (it) => {
+    let c = String((it && it.category) || '');
+    if(!c && it && it.menuId){ const m = findMenu(it.menuId); c = m ? String(m.category || '') : ''; }
+    return c;
+  };
+  const cats = items.map(catOf);
+  for(const c of cats){
+    if(c === '세트') return 'cat_set.mp3';
+    if(c === '홀 전용') return 'cat_tang.mp3';
+    if(c === '추가 옵션') return 'cat_addon.mp3';
+    if(c === '음료·주류') return 'cat_drink.mp3';
+    if(c === '안주·사이드') return 'cat_marun.mp3';
+  }
+  return 'cat_marun.mp3';
+}
+function v23AlertFileFor(order){
+  const mode = v23SoundMode();
+  if(mode === 'menu') return v23MenuVoiceFile(order);
+  const o = V23_ALERT_OPTIONS.find(x => x.id === mode);
+  return (o && o.file) ? o.file : '';
+}
+function v23PlayOrderAlert(order){
+  const mode = v23SoundMode();
+  if(mode !== 'dingdong'){
+    const file = v23AlertFileFor(order);
+    if(file && v23PlayAudio(file, { kind:'order', mode:mode })) return true;
+  }
+  return playDingDong();
+}
+function v23PreviewSound(mode){
+  mode = V23_ALERT_IDS.indexOf(mode) >= 0 ? mode : v23SoundMode();
+  if(mode === 'dingdong'){
+    let ok = false;
+    const was = state.soundOn; state.soundOn = true;
+    try{ ok = playDingDong(); }catch(e){} finally { state.soundOn = was; }
+    v23AudioState.lastPreview = { mode:mode, file:'', at:Date.now(), ok:!!ok };
+    return '';
+  }
+  const opt = V23_ALERT_OPTIONS.find(x => x.id === mode);
+  const file = (mode === 'menu') ? 'pack_banban.mp3' : ((opt && opt.file) || 'basic_1.mp3');
+  v23PlayAudio(file, { kind:'preview', mode:mode });
+  v23AudioState.lastPreview = { mode:mode, file:file, src:V23_AUDIO_BASE + file, at:Date.now() };
+  return file;
+}
+
+/* ── [v23 #113] 🔔 직원 호출(호출벨) — __shop_meta__ options_json.__callBellItems / __callBellQueue (DB 스키마 변경 0) ── */
+const V23_CALLBELL_DEFAULT_ITEMS = ['앞치마', '치킨무', '냅킨', '직원 호출'];   // 물은 셀프 — 기본 항목에서 제외
+const v23CallBellState = { arrived: 0, lastArrived: [], lastSent: null };
+function v23NormCallBellItems(arr){
+  if(!Array.isArray(arr)) return V23_CALLBELL_DEFAULT_ITEMS.slice();
+  const out = [];
+  arr.forEach(x => {
+    const s = String(x == null ? '' : x).replace(/\s+/g, ' ').trim().slice(0, 16);
+    if(s && out.indexOf(s) < 0) out.push(s);
+  });
+  return out.slice(0, 12);
+}
+function v23NormCallBellQueue(arr){
+  if(!Array.isArray(arr)) return [];
+  const seen = {}, out = [];
+  arr.forEach(x => {
+    if(!x || typeof x !== 'object') return;
+    const id = String(x.id || '').slice(0, 40);
+    if(!id || seen[id]) return;
+    const item = String(x.item == null ? '' : x.item).slice(0, 24);
+    if(!item) return;
+    seen[id] = 1;
+    out.push({ id:id, table:Math.max(0, Math.round(Number(x.table) || 0)), item:item, createdAt:Math.max(0, Math.round(Number(x.createdAt) || 0)) });
+  });
+  out.sort((a, b) => (a.createdAt - b.createdAt) || (a.id < b.id ? -1 : (a.id > b.id ? 1 : 0)));
+  return out.slice(-20);   // 최근 미확인 호출 최대 20건
+}
+function v23CallBellItems(){
+  const a = (state && state.shopMeta) ? state.shopMeta.__callBellItems : null;
+  return v23NormCallBellItems(a);
+}
+function v23CallBellQueue(){
+  const a = (state && state.shopMeta) ? state.shopMeta.__callBellQueue : null;
+  return v23NormCallBellQueue(a);
+}
+function v23AddCallBellItem(text){
+  const s = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, 16);
+  const fail = (msg) => { if(ui.modal && ui.modal.type === 'soundSettings'){ ui.modal.cbError = msg; renderModal(); } toast(msg); return false; };
+  if(!s) return fail('호출 항목 이름을 입력해 주세요.');
+  const items = v23CallBellItems();
+  if(items.indexOf(s) >= 0) return fail('이미 있는 호출 항목이에요: ' + s);
+  if(items.length >= 12) return fail('호출 항목은 최대 12개까지 넣을 수 있어요.');
+  if(ui.modal && ui.modal.type === 'soundSettings') ui.modal.cbError = '';
+  state.shopMeta.__callBellItems = v23NormCallBellItems(items.concat([s]));
+  pushState();
+  toast('🔔 호출 항목 추가: ' + s);
+  return true;
+}
+function v23DelCallBellItem(idx){
+  const items = v23CallBellItems();
+  const i = Number(idx);
+  if(!(i >= 0 && i < items.length)) return false;
+  const removed = items.splice(i, 1)[0];
+  state.shopMeta.__callBellItems = v23NormCallBellItems(items);
+  if(ui.modal && ui.modal.type === 'soundSettings') ui.modal.cbError = '';
+  pushState();
+  toast('🔔 호출 항목 삭제: ' + removed);
+  return true;
+}
+function v23SendCallBell(item){
+  item = String(item == null ? '' : item).replace(/\s+/g, ' ').trim().slice(0, 24);
+  if(!item) return false;
+  const table = Number(ui.tableNumber) || 0;
+  if(!table){ toast('테이블 번호를 먼저 선택해 주세요.'); return false; }
+  const q = v23CallBellQueue();
+  const id = 'cb' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
+  q.push({ id:id, table:table, item:item, createdAt:Date.now() });
+  state.shopMeta.__callBellQueue = v23NormCallBellQueue(q);
+  v23CallBellState.lastSent = { id:id, table:table, item:item, at:Date.now() };
+  ui.modal = null;
+  pushState();   // 저장 · Supabase __shop_meta__ 경량 upsert(요청 시에만) · 화면 갱신
+  toast('✅ 요청을 전달했어요!');
+  return true;
+}
+function v23AckCallBell(id){
+  id = String(id || '');
+  const q = v23CallBellQueue().filter(x => x.id !== id);
+  state.shopMeta.__callBellQueue = q;
+  pushState();
+  toast('🔔 호출을 확인했어요');
+  return true;
+}
+function v23PlayCallBellAudio(){
+  if(v23PlayAudio('call_staff.mp3', { kind:'callbell' })) return true;   // "직원 호출!"
+  return playDingDong();
+}
+function v23CallBellArrived(prevQueue, nextQueue){
+  const prevIds = {};
+  (Array.isArray(prevQueue) ? prevQueue : []).forEach(x => { if(x && x.id) prevIds[x.id] = true; });
+  const fresh = (Array.isArray(nextQueue) ? nextQueue : []).filter(x => x && x.id && !prevIds[x.id]).map(x => ({ id:x.id, table:x.table, item:x.item }));
+  if(!fresh.length) return false;
+  v23CallBellState.arrived = (v23CallBellState.arrived || 0) + fresh.length;
+  v23CallBellState.lastArrived = fresh.map(x => Object.assign({ at:Date.now() }, x));
+  const ownerVisible = (ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt' || ui.mode === 'kitchen');
+  if(ownerVisible){
+    if(state.soundOn){ try{ v23PlayCallBellAudio(); }catch(e){} }
+    const f = fresh[0];
+    toast(`🔔 ${f.table ? f.table + '번 테이블' : '테이블'} · ${f.item}`);
+  }
+  return true;
+}
+/* 사장님 태블릿 — 주문접수 상단 🔔 호출 배너 + [확인] */
+function v23RenderCallBellBar(){
+  const el = document.getElementById('v23CallBellBar');
+  if(!el) return;
+  const q = v23CallBellQueue();
+  if(!q.length){
+    if(!el.classList.contains('hidden')) el.classList.add('hidden');
+    if(el.innerHTML) el.innerHTML = '';
+    return;
+  }
+  el.classList.remove('hidden');
+  const show = q.slice(-3);
+  el.innerHTML = `<div class="v23-cb-head">🔔 직원 호출 <b>${q.length}건</b>${q.length > show.length ? `<small>최근 ${show.length}건 표시</small>` : ''}</div>` +
+    show.map(x => `<div class="v23-cb-row" data-call-id="${esc(x.id)}"><span class="v23-cb-msg">🔔 ${x.table ? esc(String(x.table)) + '번 테이블' : '테이블'} · ${esc(x.item)}</span><button class="v23-cb-ack" data-action="callbell-ack" data-id="${esc(x.id)}" type="button">확인</button></div>`).join('');
+}
+/* 고객 홀 화면 — 테이블이 정해진 홀 주문일 때만 [🔔 직원 호출] 버튼 표시 (포장·키오스크 미노출) */
+function v23RenderCustomerCallBell(){
+  const bar = document.getElementById('v23CustBellBar');
+  if(!bar) return;
+  const items = v23CallBellItems();
+  const show = !!isDineIn() && !!ui.tableNumber && items.length > 0;
+  bar.classList.toggle('hidden', !show);
+}
+function renderV23CallBellModal(){
+  const items = v23CallBellItems();
+  const table = Number(ui.tableNumber) || 0;
+  mdRoot.innerHTML = `<div class="modal-overlay v23-cb-overlay" data-action="modal-backdrop">
+    <div class="modal-card v23-cb-sheet" id="v23CallBellSheet" role="dialog" aria-modal="true" aria-label="직원 호출">
+      <div class="modal-head"><h3>🔔 직원 호출${table ? ` · ${esc(String(table))}번 테이블` : ''}</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body v23-cb-body">
+        <div class="v23-cb-note">필요한 것을 1탭 선택하면 카운터로 바로 전달돼요.</div>
+        <div class="v23-cb-items" id="v23CallBellItemsBox">${items.map(it => `<button class="v23-cb-item" data-action="callbell-send" data-item="${esc(it)}" type="button">${esc(it)}</button>`).join('') || '<div class="v23-cb-empty">호출 항목이 없어요. 사장님이 [⚙️ 관리 메뉴 → 소리 알림]에서 추가할 수 있어요.</div>'}</div>
+        <button class="v23-cb-cancel" data-action="close-modal" type="button">닫기</button>
+      </div>
+    </div>
+  </div>`;
+}
+function renderV23SoundModal(){
+  const on = !!state.soundOn;
+  const mode = v23SoundMode();
+  const items = v23CallBellItems();
+  const err = (ui.modal && ui.modal.cbError) ? ui.modal.cbError : '';
+  const optHtml = V23_ALERT_OPTIONS.map(o => `<div class="v23-snd-opt${mode === o.id ? ' on' : ''}" data-snd-opt="${esc(o.id)}">
+      <button class="v23-snd-pick" data-action="v23-alert-mode" data-mode="${esc(o.id)}" type="button" aria-pressed="${mode === o.id ? 'true' : 'false'}"><span class="v23-snd-radio">${mode === o.id ? '●' : '○'}</span><span class="v23-snd-lbl">${esc(o.label)}</span></button>
+      <button class="v23-snd-prev" data-action="v23-sound-preview" data-mode="${esc(o.id)}" type="button">▶ 미리 듣기</button>
+    </div>`).join('');
+  mdRoot.innerHTML = `<div class="modal-overlay" data-action="modal-backdrop">
+    <div class="modal-card v23-snd-modal" id="v23SoundModal" role="dialog" aria-modal="true" aria-label="소리 알림 설정">
+      <div class="modal-head"><h3>🔔 소리 알림 설정</h3><button class="modal-close" data-action="close-modal" type="button" aria-label="닫기">✕</button></div>
+      <div class="modal-body v23-snd-body">
+        <div class="v23-snd-row"><div class="v23-snd-rowlbl">소리 알림 <small>새 주문 · 취소 · 직원 호출음 재생</small></div><button class="v16-switch ${on ? 'on' : ''}" id="v23SoundOnBtn" data-action="sound-toggle" type="button" aria-pressed="${on ? 'true' : 'false'}">🔔 소리 <b>${on ? 'ON' : 'OFF'}</b></button></div>
+        <div class="v23-snd-sec">새 주문 알림음 <small>(이 기기에서 재생)</small></div>
+        <div class="v23-snd-opts" id="v23AlertOpts">${optHtml}</div>
+        <div class="v23-snd-sec">🔔 직원 호출 항목 <small>(손님 홀 화면 버튼 · 물은 셀프라 기본 없음)</small></div>
+        <div class="v23-cb-edit" id="v23CbEditList">${items.map((it, i) => `<span class="v23-cb-chip">${esc(it)}<button class="v23-cb-del" data-action="v23-cb-item-del" data-idx="${i}" type="button" aria-label="${esc(it)} 삭제">✕</button></span>`).join('') || '<span class="v23-cb-empty">항목이 없어요.</span>'}</div>
+        <div class="v23-cb-addrow"><input id="v23CbItemInput" type="text" maxlength="16" placeholder="새 호출 항목 (예: 사이다)" aria-label="새 호출 항목" autocomplete="off"><button class="v23-cb-addbtn" id="v23CbItemAddBtn" data-action="v23-cb-item-add" type="button">+ 추가</button></div>
+        <div class="v23-cb-err" id="v23CbItemErr">${esc(err)}</div>
+        <div class="v23-snd-note">※ 메뉴별 음성은 주문한 메뉴에 맞춰 "포장, 반반!" / "홀, 후라이드!"처럼 재생해요. 여러 메뉴가 섞이면 대표 메뉴 1개만 읽어요.</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── [v23 #115] 초절전 증분 동기화 — updated_at 커서로 변경분만 조회 (변경 없으면 빈 배열 [] ≈ 0.3KB) ── */
+const V23_FULL_SYNC_EVERY_MS = 5 * 60 * 1000;   // 5분마다 1회 전체 동기화(삭제·정합성 보정)
+const SB_MENU_INC_SELECT = SB_MENU_LIGHT_SELECT;   // 11컬럼(image_url 제외)
+const SB_ORDER_INC_LIMIT = 50;
+function v23MaxUpdatedAt(rows, keys){
+  let maxV = '', maxT = -Infinity;
+  (Array.isArray(rows) ? rows : []).forEach(r => {
+    if(!r) return;
+    for(const k of keys){
+      const v = String(r[k] || '');
+      if(!v) continue;
+      const t = Date.parse(v);
+      const tv = isNaN(t) ? -Infinity : t;
+      if(tv > maxT){ maxT = tv; maxV = v; }
+      else if(tv === maxT && tv === -Infinity && v > maxV){ maxV = v; }
+    }
+  });
+  return maxV;
+}
+function v23CursorAdvance(cur, rows){
+  const m = v23MaxUpdatedAt(rows, ['updated_at', 'created_at']);
+  if(!m) return cur || '';
+  if(!cur) return m;
+  const a = Date.parse(cur), b = Date.parse(m);
+  if(isNaN(a)) return m;
+  if(isNaN(b)) return (m > cur ? m : cur);
+  return b > a ? m : cur;
+}
+function v23ResetInc(all){
+  cloud.cursor = {
+    settings: v23MaxUpdatedAt(all && all.sRows, ['updated_at', 'created_at']),
+    menu: v23MaxUpdatedAt(all && all.mRows, ['updated_at', 'created_at']),
+    orders: v23MaxUpdatedAt(all && all.oRows, ['updated_at', 'created_at'])
+  };
+  cloud.incMenu = {}; cloud.incOrders = {};
+  ((all && all.mRows) || []).forEach(r => { if(r && r.id != null) cloud.incMenu[String(r.id)] = Object.assign({}, r); });
+  ((all && all.oRows) || []).forEach(r => { if(r && r.id != null) cloud.incOrders[String(r.id)] = Object.assign({}, r); });
+  cloud.incLastFullAt = Date.now();
+  cloud.incForceFull = false;
+}
+function v23IncReady(){
+  return !!(cloud.cursor && cloud.cursor.settings && cloud.cursor.menu && cloud.cursor.orders);
+}
+/* 증분 쿼리 3종 — 변경 없으면 [] (약 0.3KB) */
+async function v23FetchIncremental(){
+  const c = cloud.cursor;
+  const res = await Promise.all([
+    sbFetch('mackan_store_settings?select=*&id=eq.main&updated_at=gt.' + encodeURIComponent(c.settings)),
+    sbFetch('mackan_menu_items?select=' + SB_MENU_INC_SELECT + '&updated_at=gt.' + encodeURIComponent(c.menu) + '&order=updated_at.asc'),
+    sbFetch('mackan_orders?select=*&updated_at=gt.' + encodeURIComponent(c.orders) + '&order=updated_at.asc&limit=' + SB_ORDER_INC_LIMIT)
+  ]);
+  return { sRows: res[0], mRows: res[1], oRows: res[2] };
+}
+/* 5분 안전 폴백(또는 증분 오류 시) — 전체 동기화 1회로 삭제·정합성 보정 */
+async function cloudPollFull(){
+  const all = await cloudFetchAll({ includeMenuImages: true });
+  rememberMenuRowsFull(all.mRows);
+  const sRows = Array.isArray(all.sRows) ? all.sRows : [];
+  const mRows = Array.isArray(all.mRows) ? all.mRows : [];
+  const oRows = Array.isArray(all.oRows) ? all.oRows : [];
+  let changed = false;
+  if(sRows.length && applySettingsRows(sRows, false)) changed = true;
+  const v10MenuChanged = applyMenuRows(mRows, false);
+  if(v10MenuChanged){ changed = true; pruneCart(); }
+  if(applyQuickSalesRow(mRows, false)) changed = true;
+  if(applyShopMetaRow(mRows, false)) changed = true;
+  const res = mergeRemoteOrders(oRows, false);
+  if(res.changed) changed = true;
+  v23ResetInc({ sRows: sRows, mRows: mRows, oRows: oRows });
+  cloud.incStats = { at: Date.now(), kind: 'full-fallback', s: sRows.length, m: mRows.length, o: oRows.length };
+  return { changed: changed, res: res };
+}
+async function v23AfterPoll(changed, res){
+  cloud.lastSyncAt = Date.now();
+  if(cloud.status !== 'online') setCloudStatus('online');
+  if(changed){ renderAll(); renderModalIfNeeded(); }
+  if(res && res.fresh && res.fresh.length){
+    res.fresh.forEach(o => handleNewOrderEffects(o));
+    renderPhonePopup();
+  }
+  if(res && res.cancelledFresh && res.cancelledFresh.length){   // [v7 #30] 고객 취소 → 태블릿 띵동 알림
+    res.cancelledFresh.forEach(o => handleCancelOrderEffects(o));
+  }
+  await cloudPushNow();   // 밀린 로컬 변경 재시도 포함
+  if(!ui.modal) checkReservationReminders();   // [v5 #10] 도착 N분 전 예약 확인 팝업
+  if(!ui.modal && (ui.mode === 'tablet' || ui.mode === 'split')){
+    // [v13 #57] 피크시간이 끝나면(20:00 이후) 보류했던 오늘 세팅 자동 팝업을 그때 띄운다
+    let __todayK = ''; try{ __todayK = dateKeyOf(Date.now()); }catch(e){}
+    let __lastSetup = ''; try{ __lastSetup = localStorage.getItem(TABLET_SETUP_KEY) || ''; }catch(e){}
+    if(__lastSetup !== __todayK && !ui.setupShownThisLoad && !isPeakTime()) maybeShowTabletOpenPopups();
+  }
+}
 /* ── 클릭 위임 ── */
 function handleClick(e){
   const modeBtn = e.target.closest('.mode-tab');
@@ -14454,7 +14908,7 @@ function handleClick(e){
   const action = el.dataset.action;
   const orderId = el.dataset.orderId;
   /* [v17 #88] ⚙️ 관리 메뉴에서 하위 설정을 연 경우 → 닫기/저장 후 ⚙️ 관리 메뉴 팝업으로 복귀 */
-  if(ui.modal && ui.modal.type === 'v15Admin' && ['open-stock','open-quick','open-menumanage','open-reservations','open-announce','open-today-setup','open-shopconfig','open-qr','open-owner','open-custstock'].indexOf(action) >= 0) ui.v17AdminReturn = true;   // [v18 #92] 대표자 복귀 누락 수정 · #94 고객&재고관리
+  if(ui.modal && ui.modal.type === 'v15Admin' && ['open-stock','open-quick','open-menumanage','open-reservations','open-announce','open-today-setup','open-shopconfig','open-qr','open-owner','open-custstock','open-sound'].indexOf(action) >= 0) ui.v17AdminReturn = true;   // [v18 #92] 대표자 복귀 누락 수정 · #94 고객&재고관리
   switch(action){
     /* [v18] #91~#107 */
     case 'v18-cancel-ack': v18CancelAck(orderId); break;
@@ -14843,6 +15297,15 @@ function handleClick(e){
     case 'v17-past-toggle': ui.v17PastOpen = !ui.v17PastOpen; renderMyOrders(); break;
     case 'v17-group-ack': v17GroupAckToday(); break;
     case 'v17-owner-cancel-ack': v17OwnerCancelAck(orderId); break;
+    /* ── [v23] #113 직원 호출(호출벨) · #114 소리 알림 설정(메뉴별 음성 MP3) ── */
+    case 'open-sound': ui.modal = { type:'soundSettings', cbError:'' }; renderModal(); break;
+    case 'v23-alert-mode': { const mm = String(el.dataset.mode || ''); if(V23_ALERT_IDS.indexOf(mm) >= 0){ state.alertMode = mm; pushState(); const oo = V23_ALERT_OPTIONS.find(x => x.id === mm); toast('🔔 새 주문 알림음: ' + (oo ? oo.label : mm)); } break; }
+    case 'v23-sound-preview': { const pm = String(el.dataset.mode || ''); const pf = v23PreviewSound(pm); toast(pf ? ('🔊 미리 듣기: ' + pf) : '🔔 기본 딩동 미리 듣기'); break; }
+    case 'v23-cb-item-add': { const inp = document.getElementById('v23CbItemInput'); v23AddCallBellItem(inp ? inp.value : ''); break; }
+    case 'v23-cb-item-del': v23DelCallBellItem(el.dataset.idx); break;
+    case 'callbell-open': if(v23CallBellItems().length){ ui.modal = { type:'callBell' }; renderModal(); } break;
+    case 'callbell-send': v23SendCallBell(el.dataset.item); break;
+    case 'callbell-ack': v23AckCallBell(el.dataset.id); break;
   }
 }
 
@@ -16145,7 +16608,37 @@ window.__chickenTest = {
     photoSrcs: (state.store.menus || []).filter(m => m.photo && !m.hidden).map(m => ({ id: String(m.id), src: String(m.photo) }))
   }),
   v22PollMs: (m) => v22PollMsFor(String(m || '')),
-  v22GetPollMs: () => getPollMs()
+  v22GetPollMs: () => getPollMs(),
+  /* [v23] 검증용 훅 (#113 호출벨 · #114 메뉴별 음성 · #115 증분 동기화) */
+  v23: () => ({
+    ver: (function(){ const el = document.getElementById('v18AdminVersion'); return el ? el.textContent : ''; })(),
+    pollMs: getPollMs(),
+    ownerPollMs: SB_POLL_MS_OWNER,
+    customerPollMs: SB_POLL_MS_CUSTOMER,
+    fullSyncEveryMs: V23_FULL_SYNC_EVERY_MS,
+    cursor: cloud.cursor ? { settings: cloud.cursor.settings, menu: cloud.cursor.menu, orders: cloud.cursor.orders } : null,
+    incStats: cloud.incStats ? deepClone(cloud.incStats) : null,
+    incForceFull: !!cloud.incForceFull,
+    incLastFullAt: cloud.incLastFullAt || 0,
+    incMenuCount: Object.keys(cloud.incMenu || {}).length,
+    incOrderCount: Object.keys(cloud.incOrders || {}).length,
+    menuCount: (state.store.menus || []).length,
+    orderCount: (state.orders || []).length,
+    alertMode: v23SoundMode(),
+    soundOn: !!state.soundOn,
+    alertOptions: V23_ALERT_OPTIONS.map(o => ({ id:o.id, label:o.label, file:o.file || '' })),
+    audio: { last: v23AudioState.last ? deepClone(v23AudioState.last) : null, lastPreview: v23AudioState.lastPreview ? deepClone(v23AudioState.lastPreview) : null, blocked: v23AudioState.blocked || 0, played: v23AudioState.played || 0, lastBlocked: v23AudioState.lastBlocked ? deepClone(v23AudioState.lastBlocked) : null },
+    callBellItems: v23CallBellItems(),
+    callBellQueue: v23CallBellQueue(),
+    callBell: { arrived: v23CallBellState.arrived || 0, lastArrived: (v23CallBellState.lastArrived || []).map(x => Object.assign({}, x)), lastSent: v23CallBellState.lastSent ? Object.assign({}, v23CallBellState.lastSent) : null },
+    custBellVisible: (function(){ const el = document.getElementById('v23CustBellBar'); return !!(el && !el.classList.contains('hidden')); })(),
+    ownerBar: (function(){ const el = document.getElementById('v23CallBellBar'); return (el && !el.classList.contains('hidden')) ? el.textContent : ''; })()
+  }),
+  v23IncPoll: () => { cloudEnqueue(cloudPollOnce); return true; },
+  v23AgeFullSync: (ms) => { cloud.incLastFullAt = Date.now() - (Number(ms) || 0); return true; },
+  v23AlertFileFor: (order) => v23AlertFileFor(order),
+  v23MenuVoiceFile: (order) => v23MenuVoiceFile(order),
+  v23Preview: (mode) => v23PreviewSound(mode)
 };
 
 init();
