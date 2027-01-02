@@ -1725,13 +1725,13 @@
   .v26-adm-logout:active{transform:scale(.97);}
   .v26-login-card{max-width:430px;}
   .v26-login-body{display:flex; flex-direction:column; gap:8px; text-align:left;}
-  .v26-login-desc{font-size:12.5px; color:#475569; line-height:1.5; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px;}
+  .v26-login-desc{font-size:12.5px; color:#475569; line-height:1.5; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px; word-break:keep-all;}
   .v26-login-lbl{font-size:12px; font-weight:900; color:#334155; margin-top:2px;}
   .v26-login-input{width:100%; box-sizing:border-box; border:1.5px solid #cbd5e1; border-radius:10px; padding:11px 12px; font-size:15px; font-weight:700; color:#0f172a; background:#fff;}
   .v26-login-input:focus{outline:none; border-color:#f97316; box-shadow:0 0 0 3px rgba(249,115,22,.15);}
   .v26-login-btn{width:100%; margin-top:6px; padding:13px 16px; border-radius:12px; font-size:15px; font-weight:900;}
   .v26-login-btn[disabled]{opacity:.65;}
-  .v26-login-note{font-size:11px; color:#94a3b8; text-align:center; line-height:1.45;}
+  .v26-login-note{font-size:11px; color:#94a3b8; text-align:center; line-height:1.45; word-break:keep-all;}
   .modal-card.v19-admin-modal{max-width:1080px;}
   .v19-adm-body{padding:10px 14px 8px; gap:7px; max-height:calc(100vh - 78px); overflow:auto;}
   .v19-adm-sec-title{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:900; color:#334155; margin-bottom:4px;}
@@ -11659,6 +11659,7 @@ function v26PauseCloudSync(){
   cloud.pollBusy = false;
   cloud.pushPending = false;
   if(cloud.timer){ clearInterval(cloud.timer); cloud.timer = null; }
+  setCloudStatus('connecting');   // 로그인 대기 중에는 '실시간 연결됨' 배지를 내린다
 }
 
 /* ── 시연용: 테스트 주문 비우기 (사장님 영업 설정 안쪽 버튼) ── */
