@@ -1732,6 +1732,10 @@
   .v26-login-btn{width:100%; margin-top:6px; padding:13px 16px; border-radius:12px; font-size:15px; font-weight:900;}
   .v26-login-btn[disabled]{opacity:.65;}
   .v26-login-note{font-size:11px; color:#94a3b8; text-align:center; line-height:1.45; word-break:keep-all;}
+  /* [v27-1 #116] 사장님 로그인 모달 — 모바일 소프트 키보드가 올라와도 [로그인] 버튼까지 보이거나 스크롤로 닿도록 상단 정렬 + 오버레이 자체 세로 스크롤(동적 뷰포트 높이) */
+  .modal-overlay.v26-login-overlay{position:fixed; top:0; left:0; right:0; bottom:auto; align-items:flex-start; justify-content:center; padding:10px 12px calc(14px + env(safe-area-inset-bottom, 0px)); overflow-y:auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; height:100vh; height:100dvh; max-height:100vh; max-height:100dvh;}
+  .v26-login-overlay .modal-card.v26-login-card{flex:0 0 auto; margin:0 auto;}
+  .v26-login-overlay .modal-body.v26-login-body{max-height:none; overflow:visible;}
   .modal-card.v19-admin-modal{max-width:1080px;}
   .v19-adm-body{padding:10px 14px 8px; gap:7px; max-height:calc(100vh - 78px); overflow:auto;}
   .v19-adm-sec-title{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:900; color:#334155; margin-bottom:4px;}
@@ -5853,6 +5857,8 @@ const ui = {
   kiosk: { step:'start', orderType:'TAKEOUT', tableNumber:null, cat:'전체', cart:[], phone:'', note:'', error:'', lastOrderNo:null, lastTotal:0, deadline:0, tickTimer:null },   // #66 키오스크
   v14BackForwardRestore: false   // #63 팝업 닫기 후 history.forward()로 가드 항목 복귀 중
 };
+/* [v27-1 #117] 대표자 PIN/전용 메뉴 모달 종류 — 이 목록 밖으로 나가는 순간 대표자 잠금 해제 상태를 초기화한다 */
+const OWNER_LOCK_MODAL_TYPES = ['ownerPin', 'owner', 'ownerSales', 'ownerStaff', 'ownerExpense', 'ownerSettings', 'ownerBackup'];
 
 function deepClone(o){ return JSON.parse(JSON.stringify(o)); }
 function findMenu(id){ if(isQuickMetaId(id)) return null; return state.store.menus.find(m => m.id === id) || null; }
@@ -8073,8 +8079,10 @@ function closeModalRoot(){
 function renderModal(){
   if(!ui.modal){
     if(ui.v17AdminReturn){ ui.v17AdminReturn = false; ui.modal = { type:'v15Admin' }; }   // [v17 #88] ⚙️ 관리 메뉴에서 연 하위 화면 → 닫기/저장 후 관리 메뉴로 복귀
-    else { closeModalRoot(); return; }
+    else { if(ui.ownerUnlocked) ui.ownerUnlocked = false; closeModalRoot(); return; }   // [v27-1 #117] 대표자 창이 완전히 닫히면 PIN 잠금 초기화
   }
+  /* [v27-1 #117] 대표자 PIN/메뉴를 벗어나는 모든 경로(✕·닫기·배경 탭·뒤로가기·모드 전환·로그아웃·다른 설정 화면 이동)에서 잠금 해제 상태 초기화 → 재진입 시 PIN 다시 요구 */
+  if(ui.ownerUnlocked && OWNER_LOCK_MODAL_TYPES.indexOf(ui.modal.type) < 0) ui.ownerUnlocked = false;
   if(ui.modal.type === 'v15Admin') ui.v17AdminReturn = false;
   if(!document.body.classList.contains('modal-open')) document.body.classList.add('modal-open');
   const t = ui.modal.type;
@@ -10657,7 +10665,29 @@ function renderOwnerLoginModal(){
       </div>
     </div>
   </div>`;
+  v27SyncOwnerLoginViewport();   // [v27-1 #116] 렌더 직후 실제 보이는 높이(visualViewport)에 맞춰 로그인 오버레이 높이 동기화
 }
+/* [v27-1 #116] 모바일 소프트 키보드 대응 — 키보드가 올라오면 visualViewport 높이만큼만 로그인 오버레이를 상단 고정으로 보여 주고, 오버레이 세로 스크롤로 [로그인] 버튼까지 항상 닿게 한다 */
+function v27SyncOwnerLoginViewport(){
+  const ov = mdRoot.querySelector('.modal-overlay.v26-login-overlay');
+  if(!ov) return;
+  const vv = window.visualViewport;
+  const h = Math.round(vv ? vv.height : window.innerHeight);
+  const top = Math.round(vv ? vv.offsetTop : 0);
+  if(h > 0){ ov.style.height = h + 'px'; ov.style.maxHeight = h + 'px'; }
+  ov.style.top = Math.max(0, top) + 'px';
+}
+function v27ScrollOwnerLoginFocus(e){
+  const t = e && e.target;
+  if(!t || !t.closest || !t.closest('.v26-login-overlay')) return;
+  setTimeout(() => { try{ t.scrollIntoView({ block:'nearest', inline:'nearest' }); }catch(err){} }, 260);
+}
+window.addEventListener('resize', v27SyncOwnerLoginViewport);
+if(window.visualViewport){
+  window.visualViewport.addEventListener('resize', v27SyncOwnerLoginViewport);
+  window.visualViewport.addEventListener('scroll', v27SyncOwnerLoginViewport);
+}
+document.addEventListener('focusin', v27ScrollOwnerLoginFocus);
 async function submitOwnerLogin(){
   const md = ui.modal;
   if(!md || md.type !== 'ownerLogin' || md.busy) return;
@@ -14552,7 +14582,7 @@ function renderV15AdminModal(){
           <span class="v26-adm-user" id="v26OwnerEmailLabel">👤 ${esc((ownerSession && ownerSession.email) || '사장님 계정')}</span>
           <button class="v26-adm-logout" id="v26OwnerLogoutBtn" data-action="v26-owner-logout" type="button">🔓 로그아웃</button>
         </div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v26</div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v27-1</div>
       </div>
     </div>
   </div>`;
@@ -16207,6 +16237,7 @@ document.addEventListener('change', async (e) => {
 document.addEventListener('keydown', (e) => {
   const t = e.target;
   if(!t) return;
+  if(e.key === 'Escape' && ui.modal && OWNER_LOCK_MODAL_TYPES.indexOf(ui.modal.type) >= 0){ e.preventDefault(); ui.modal = null; renderModal(); afterModalClosed(); return; }   // [v27-1 #117] ESC 로 대표자 창을 닫으면 PIN 잠금 초기화
   if(t.id === 'ownerPinInput' && e.key === 'Enter'){ e.preventDefault(); submitOwnerPin(); return; }
   if((t.id === 'v26OwnerEmail' || t.id === 'v26OwnerPassword') && e.key === 'Enter'){ e.preventDefault(); submitOwnerLogin(); return; }   // [v26] 사장님 로그인 Enter
   if(t.id === 'kioskPinInput' && e.key === 'Enter'){ e.preventDefault(); submitKioskPin(); return; }   // [v14 #66]
