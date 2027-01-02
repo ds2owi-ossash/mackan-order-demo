@@ -10158,8 +10158,8 @@ function resetAllData(){
    ─ 테이블: mackan_store_settings(id='main') · mackan_menu_items · mackan_orders
    ─ 기존 kiamoon-notice 테이블(notices 등)은 전혀 건드리지 않는다.
    ═══════════════════════════════════════════════════════════════ */
-const SB_URL = 'https://ifxrtpvrqjncquajfnjm.supabase.co';
-const SB_KEY = 'sb_publishable_OuOpKsPPdqz2s0Mcln2z8g_Au6aQFx3';
+const SB_URL = 'https://bneomhbkkwexvyjivwor.supabase.co';
+const SB_KEY = 'sb_publishable_d_R4qheSNwhLX3Kx-wjiXA_L3_urMYy';
 const SB_POLL_MS = 2500;            // 2.5초 스마트 폴링 (기본값 · [v22 #112] 실제 폴링 간격은 getPollMs())
 const SB_TIMEOUT_MS = 8000;         // 요청 타임아웃(모바일 회선 대비)
 /* [v22 #112] 화면별 폴링 주기 — [v23 #115] 초절전 증분 동기화: 사장님 화면(주문접수 태블릿·분할·주방) 10초 · 고객/일반(고객·키오스크·영수증) 15초.
@@ -13948,7 +13948,7 @@ function renderV15AdminModal(){
         <div><div class="v15-adm-sec-title v19-adm-sec-title">1. 영업 · 주문 관리 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup1">${g1.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">2. 매장 · 기기 설정 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup2">${g2.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">3. 기기 상태 (1탭 ON / OFF) <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup3">${g3.map(v19AdminTileHTML).join('')}</div></div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v23</div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v24</div>
       </div>
     </div>
   </div>`;
