@@ -1718,6 +1718,20 @@
 
   /* #92 관리 메뉴 하단 버전 · [v19 #109] ⚙️ 관리 메뉴 3×3(9개) 통합 — 상단 파란 배너 제거 · 버튼 크기 약 10% 축소 · 한 화면 스크롤 0 */
   .v15-adm-ver{text-align:center; font-size:11.5px; font-weight:800; color:#94a3b8; padding:2px 0 4px; letter-spacing:.02em;}
+  /* [v26] 사장님 로그인 모달 · 관리 메뉴 하단 계정/로그아웃 */
+  .v26-adm-foot{display:flex; align-items:center; justify-content:center; gap:10px; padding:2px 0 0; font-size:11.5px; font-weight:800; color:#64748b;}
+  .v26-adm-user{max-width:60%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .v26-adm-logout{border:1.5px solid #cbd5e1; background:#fff; color:#475569; border-radius:8px; padding:4px 10px; font-size:11.5px; font-weight:900; cursor:pointer;}
+  .v26-adm-logout:active{transform:scale(.97);}
+  .v26-login-card{max-width:430px;}
+  .v26-login-body{display:flex; flex-direction:column; gap:8px; text-align:left;}
+  .v26-login-desc{font-size:12.5px; color:#475569; line-height:1.5; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px;}
+  .v26-login-lbl{font-size:12px; font-weight:900; color:#334155; margin-top:2px;}
+  .v26-login-input{width:100%; box-sizing:border-box; border:1.5px solid #cbd5e1; border-radius:10px; padding:11px 12px; font-size:15px; font-weight:700; color:#0f172a; background:#fff;}
+  .v26-login-input:focus{outline:none; border-color:#f97316; box-shadow:0 0 0 3px rgba(249,115,22,.15);}
+  .v26-login-btn{width:100%; margin-top:6px; padding:13px 16px; border-radius:12px; font-size:15px; font-weight:900;}
+  .v26-login-btn[disabled]{opacity:.65;}
+  .v26-login-note{font-size:11px; color:#94a3b8; text-align:center; line-height:1.45;}
   .modal-card.v19-admin-modal{max-width:1080px;}
   .v19-adm-body{padding:10px 14px 8px; gap:7px; max-height:calc(100vh - 78px); overflow:auto;}
   .v19-adm-sec-title{display:flex; align-items:center; gap:6px; font-size:13px; font-weight:900; color:#334155; margin-bottom:4px;}
@@ -5506,7 +5520,7 @@ function renderCancelOrderModal(){
     </div>
   </div>`;
 }
-function cancelOrderByCustomer(orderId){
+async function cancelOrderByCustomer(orderId){
   const o = findOrder(orderId);
   if(!o) return false;
   const st = cancelOrderState(o, Date.now());
@@ -5517,16 +5531,39 @@ function cancelOrderByCustomer(orderId){
     renderAll();
     return false;
   }
-  const now = Date.now();
+  let resp = null;
+  try{
+    // [v26] 손님 취소는 mackan_cancel_my_order RPC 로만 — 서버가 취소 정책 재확인 + 재고 1회 멱등 복구
+    resp = await sbRpc('mackan_cancel_my_order', { p_order_id: o.id, p_phone: o.phone || '' });
+  }catch(err){
+    const code = v26RpcCode(err);
+    const pol = cancelPolicy();
+    let msg = '';
+    if(code === 'PHONE_MISMATCH') msg = '주문한 전화번호와 달라 취소할 수 없어요.';
+    else if(code === 'CANCEL_DISABLED') msg = '앱에서는 주문을 취소할 수 없어요. 매장으로 연락해 주세요.';
+    else if(code === 'CANCEL_AFTER_ACCEPT_NOT_ALLOWED') msg = '접수된 주문은 앱에서 취소할 수 없어요. 매장으로 연락해 주세요.';
+    else if(code === 'CANCEL_WINDOW_PASSED') msg = cancelUnavailableMessage(pol) + ' 매장으로 연락해 주세요.';
+    else if(code === 'CANNOT_CANCEL') msg = '지금 상태에서는 주문을 취소할 수 없어요.';
+    else if(code === 'ORDER_NOT_FOUND') msg = '주문을 찾을 수 없어요. 새로고침 후 다시 확인해 주세요.';
+    else if(code === 'INVALID_ORDER_ID') msg = '주문 정보를 확인할 수 없어요.';
+    else msg = (err && !err.status) ? '연결에 실패해 취소하지 못했어요. 잠시 후 다시 시도해 주세요.' : '주문 취소에 실패했어요. 잠시 후 다시 시도해 주세요.';
+    ui.modal = null;
+    renderModal();
+    toast('⛔ ' + msg);
+    renderAll();
+    return false;
+  }
+  const now = dbMs(resp && resp.cancelled_at) || Date.now();
   o.status = 'cancelled';
   o.cancelledAt = now;
   o.cancelledBy = 'customer';
-  const restored = restoreStockForOrder(o);
+  o.stockRestored = !!(resp && resp.stock_restored);
+  cloud.orderSigs[String(o.id)] = orderSig(o);   // 다음 폴링이 같은 변경을 다시 감지하지 않도록 시그니처 동기화
   if(ui.openTimePanels) ui.openTimePanels.delete(o.id);
   if(ui.expandedCards) ui.expandedCards.delete(o.id);
   ui.modal = null;
   pushState();
-  toast(`⛔ #${o.no} 주문을 취소했어요.${restored ? ' 사용 재고를 되돌렸어요.' : ''}`);
+  toast(`⛔ #${o.no} 주문을 취소했어요.${(resp && resp.stock_restored) ? ' 사용 재고를 되돌렸어요.' : ''}`);
   return true;
 }
 function handleCancelOrderEffects(order){
@@ -6147,6 +6184,8 @@ function pushState(){
   }
   try{ if(bc) bc.postMessage({ type:'state', state }); }catch(e){}
   scheduleCloudPush();   // 로컬 변경(주문·접수·영업설정·메뉴·안내) → Supabase 즉시 반영
+  // [v26] 사장님 화면에서 로그인 세션이 없으면 사장님 쓰기를 조용히 넘기지 않고 로그인 모달로 유도
+  if(cloud.booted && ownerScreenVisible() && !cloud.isOwner){ try{ if(!(ui.modal && ui.modal.type === 'ownerLogin')) v26ShowOwnerLoginModal(''); }catch(e){} }
   renderAll();
   renderModalIfNeeded();
 }
@@ -6430,15 +6469,8 @@ async function submitOrder(){
   };
   state.nextOrderNo = (state.nextOrderNo || 101) + 1;
   state.orders.push(order);
-  cloudNoteLocalOrder(order);   // 이 기기에서 만든 새 주문 → Supabase INSERT 대상
-  if(isImmediate){
-    for(const l of ui.cart){
-      if(l.immediate){
-        const qs = state.quickSales.find(q => q.id === l.quickSaleId);
-        if(qs) qs.remaining = Math.max(0, qs.remaining - l.qty);
-      }
-    }
-  }
+  cloudNoteLocalOrder(order);   // 이 기기에서 만든 새 주문 → mackan_create_order RPC 대상
+  // [v26] 즉시 수령 remaining 차감은 서버(mackan_create_order)가 원자적으로 처리 — 응답 quick_sales 로만 반영
   const prevSeq = state.receiptView.seq || 0;
   state.receiptView = { orderId: order.id, kind:'auto', seq: prevSeq + 1 };
   addMyOrder(order.id);
@@ -8068,6 +8100,7 @@ function renderModal(){
   else if(t === 'stock') renderStockModal();
   else if(t === 'stockAlert') renderStockAlertModal();
   else if(t === 'ownerPin') renderOwnerPinModal();
+  else if(t === 'ownerLogin') renderOwnerLoginModal();   // [v26] 사장님 Supabase Auth 로그인 모달
   else if(t === 'owner') renderOwnerModal();
   else if(t === 'ownerSales') renderOwnerSalesModal();
   else if(t === 'ownerStaff') renderOwnerStaffModal();
@@ -8747,6 +8780,7 @@ function applyStockBase(id){
   toast(`📦 ${item.name} 기준 수량 → ${v}${item.unit} (이하가 되면 발주 알림)`);
 }
 function openOwnerModal(){
+  if(!v26RequireOwnerSession()) return;   // [v26] 사장님 로그인 세션 필수
   if(ui.ownerUnlocked){ ui.modal = { type:'owner' }; renderModal(); return; }
   ui.modal = { type:'ownerPin', pin:'', error:'' };
   renderModal();
@@ -9765,6 +9799,7 @@ function setMode(m, opts){
   renderAll();
   handleWakeLockForMode(m);   // [v11 #47] 태블릿 화면 꺼짐 방지 (Screen Wake Lock)
   if(m === 'tablet' || m === 'split') maybeShowTabletOpenPopups();
+  v26OnModeChanged();   // [v26] 사장님 화면 진입/이탈 시 로그인 게이트 · 동기화 경로(owner/customer) 전환
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -10156,6 +10191,7 @@ function resetAllData(){
    ─ 외부 CDN/라이브러리 없이 순수 REST fetch + 2.5초 스마트 폴링
      → 모바일 웹소켓 절전·CDN 장애에도 100% 동작 (아이폰/안드로이드 공통)
    ─ 테이블: mackan_store_settings(id='main') · mackan_menu_items · mackan_orders
+   ─ [v26] #64 RLS 2단계: 사장님 = Supabase Auth 로그인(JWT) 후 직접 조회·쓰기 / 손님·키오스크 = anon + STEP A RPC
    ─ 기존 kiamoon-notice 테이블(notices 등)은 전혀 건드리지 않는다.
    ═══════════════════════════════════════════════════════════════ */
 const SB_URL = 'https://bneomhbkkwexvyjivwor.supabase.co';
@@ -10187,6 +10223,10 @@ const cloud = {
   queue: Promise.resolve(),
   pushPending: false,
   pollBusy: false,
+  isOwner: false,        // [v26] 사장님 화면 + Supabase Auth 세션·mackan_is_owner 확인 완료 → 직접 테이블 읽기/쓰기 경로
+  ownerVerified: false,  // [v26] 현재 세션이 mackan_admins 허용목록에 있는지 서버 확인 결과
+  booted: false,         // [v26] 초기 동기화 시작 결정 완료(로그인 게이트 포함)
+  listenersBound: false, // [v26] 전역 visibility/focus/online 리스너 1회만 등록
   settingsSig: '',
   menuListSig: '',
   menuSigs: {},
@@ -10230,17 +10270,43 @@ function cloudMarkOffline(err){
   if(cloud.status !== 'offline') setCloudStatus('offline');
 }
 
-/* ── REST fetch (apikey + Bearer publishable) ── */
-async function sbFetch(path, opts){
+/* ═══════════════════════════════════════════════════════════════
+   [v26] 사장님 Supabase Auth 세션 (이메일+비밀번호 → JWT · 외부 SDK 없이 순수 fetch)
+   · 세션(access_token·refresh_token·expires_at·email)은 localStorage 'mackan_owner_session' 에만 보관
+   · access_token 만료 60초 전 자동 refresh(grant_type=refresh_token), 로그아웃 시 /auth/v1/logout + 세션 삭제
+   · sbFetch/sbRpc 는 사장님 세션이 있으면 Authorization: Bearer <access_token>, 없으면 기존 SB_KEY(anon)
+   · 비밀번호는 어디에도 저장하지 않는다 (요청 본문으로 1회 전송 후 폐기)
+   ═══════════════════════════════════════════════════════════════ */
+const OWNER_SESSION_KEY = 'mackan_owner_session';
+let ownerSession = null;
+let ownerRefreshPromise = null;
+function v26LoadOwnerSession(){
+  try{
+    const raw = localStorage.getItem(OWNER_SESSION_KEY);
+    if(!raw) return null;
+    const s = JSON.parse(raw);
+    if(!s || typeof s !== 'object' || !s.access_token || !s.refresh_token) return null;
+    return { access_token: String(s.access_token), refresh_token: String(s.refresh_token), expires_at: Number(s.expires_at) || 0, email: String(s.email || '') };
+  }catch(e){ return null; }
+}
+function v26SaveOwnerSession(s){
+  ownerSession = s || null;
+  try{
+    if(ownerSession) localStorage.setItem(OWNER_SESSION_KEY, JSON.stringify(ownerSession));
+    else localStorage.removeItem(OWNER_SESSION_KEY);
+  }catch(e){}
+}
+function ownerLoggedIn(){ return !!(ownerSession && ownerSession.access_token && ownerSession.refresh_token); }
+ownerSession = v26LoadOwnerSession();
+async function v26AuthRequest(path, opts){
   opts = opts || {};
   const ctrl = new AbortController();
   const timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, SB_TIMEOUT_MS);
   try{
-    const headers = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Accept': 'application/json' };
+    const headers = Object.assign({ 'apikey': SB_KEY, 'Accept': 'application/json' }, opts.headers || {});
     if(opts.body !== undefined) headers['Content-Type'] = 'application/json';
-    Object.assign(headers, opts.headers || {});
-    const res = await fetch(SB_URL + '/rest/v1/' + path, {
-      method: opts.method || 'GET',
+    const res = await fetch(SB_URL + '/auth/v1/' + path, {
+      method: opts.method || 'POST',
       headers,
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
       signal: ctrl.signal,
@@ -10250,10 +10316,165 @@ async function sbFetch(path, opts){
     let data = null;
     if(text){ try{ data = JSON.parse(text); }catch(e){ data = text; } }
     if(!res.ok){
+      const err = new Error('Auth HTTP ' + res.status);
+      err.status = res.status;
+      err.body = data;
+      err.code = (data && typeof data === 'object') ? String(data.error_code || data.error || data.code || '') : '';
+      throw err;
+    }
+    return data;
+  } finally { clearTimeout(timer); }
+}
+async function ownerAuthLogin(email, password){
+  const data = await v26AuthRequest('token?grant_type=password', { body: { email: String(email || '').trim(), password: String(password || '') } });
+  if(!data || !data.access_token || !data.refresh_token) throw new Error('로그인 응답이 올바르지 않아요.');
+  const s = {
+    access_token: String(data.access_token),
+    refresh_token: String(data.refresh_token),
+    expires_at: Number(data.expires_at) || (Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600)),
+    email: String((data.user && data.user.email) || email || '').trim()
+  };
+  v26SaveOwnerSession(s);
+  return s;
+}
+async function ownerAuthRefresh(){
+  if(!ownerSession || !ownerSession.refresh_token) throw new Error('NO_SESSION');
+  if(ownerRefreshPromise) return ownerRefreshPromise;
+  ownerRefreshPromise = (async () => {
+    try{
+      const data = await v26AuthRequest('token?grant_type=refresh_token', { body: { refresh_token: ownerSession.refresh_token } });
+      if(!data || !data.access_token) throw new Error('리프레시 응답 오류');
+      const s = {
+        access_token: String(data.access_token),
+        refresh_token: String(data.refresh_token || ownerSession.refresh_token),
+        expires_at: Number(data.expires_at) || (Math.floor(Date.now() / 1000) + Number(data.expires_in || 3600)),
+        email: String((data.user && data.user.email) || ownerSession.email || '')
+      };
+      v26SaveOwnerSession(s);
+      return s;
+    } finally { ownerRefreshPromise = null; }
+  })();
+  return ownerRefreshPromise;
+}
+async function ownerAuthEnsureFresh(force){
+  if(!ownerLoggedIn()) return null;
+  const nowSec = Math.floor(Date.now() / 1000);
+  if(!force && ownerSession.expires_at && (ownerSession.expires_at - nowSec) > 60) return ownerSession;
+  try{ return await ownerAuthRefresh(); }
+  catch(err){
+    const st = err && err.status;
+    if(st && st >= 400 && st < 500){   // 리프레시 토큰 무효/만료 → 세션 폐기 + (사장님 화면이면) 로그인 모달
+      v26SaveOwnerSession(null);
+      v26OnOwnerSessionLost();
+    }
+    return null;
+  }
+}
+async function ownerAuthLogout(){
+  const s = ownerSession;
+  v26SaveOwnerSession(null);
+  cloud.ownerVerified = false;
+  if(s && s.access_token){
+    try{ await v26AuthRequest('logout', { method: 'POST', headers: { 'Authorization': 'Bearer ' + s.access_token } }); }catch(e){}
+  }
+}
+async function v26VerifyOwner(){
+  const r = await sbRpc('mackan_is_owner', {});
+  return r === true || r === 'true';
+}
+function v26RpcCode(err){
+  if(!err) return '';
+  const b = err.body;
+  if(b && typeof b === 'object'){
+    const m = String(b.message || b.error_description || b.error || '').trim();
+    if(m) return m.split('\n')[0].trim().slice(0, 80);
+  } else if(typeof b === 'string' && b.trim()){
+    return b.trim().split('\n')[0].slice(0, 80);
+  }
+  if(err.code) return String(err.code);
+  return String(err.message || '').replace(/^Supabase (RPC|HTTP) \d+:?\s*/, '').trim().slice(0, 80);
+}
+
+/* ── REST fetch (apikey + 사장님 세션 JWT 또는 anon publishable) · 401 이면 refresh 후 1회 재시도 ── */
+async function sbFetch(path, opts, _retried){
+  opts = opts || {};
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, SB_TIMEOUT_MS);
+  try{
+    let authToken = SB_KEY;
+    if(ownerLoggedIn()){
+      const s = await ownerAuthEnsureFresh(false);
+      if(s && s.access_token) authToken = s.access_token;
+    }
+    const headers = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + authToken, 'Accept': 'application/json' };
+    if(opts.body !== undefined) headers['Content-Type'] = 'application/json';
+    Object.assign(headers, opts.headers || {});
+    const res = await fetch(SB_URL + '/rest/v1/' + path, {
+      method: opts.method || 'GET',
+      headers,
+      body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
+      signal: ctrl.signal,
+      cache: 'no-store'
+    });
+    if(res.status === 401 && !_retried && ownerLoggedIn() && authToken !== SB_KEY){
+      const s2 = await ownerAuthEnsureFresh(true);
+      if(s2 && s2.access_token && s2.access_token !== authToken){
+        try{ ctrl.abort(); }catch(e){}
+        clearTimeout(timer);
+        return await sbFetch(path, opts, true);
+      }
+    }
+    const text = await res.text();
+    let data = null;
+    if(text){ try{ data = JSON.parse(text); }catch(e){ data = text; } }
+    if(!res.ok){
       const err = new Error('Supabase HTTP ' + res.status);
       err.status = res.status;
-      err.body = data;   // [v16 #80] 실패 원인 분류용 (409/23505 중복 order_no · 400 형식 오류 등)
+      err.body = data;   // [v16 #80] 실패 원인 분류용 (RPC 도메인 오류 · 400 형식 오류 등)
       err.code = (data && typeof data === 'object' && data.code) ? String(data.code) : '';
+      throw err;
+    }
+    return data;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+/* ── [v26] sbRpc(fn, args) = POST /rest/v1/rpc/<fn> (같은 인증 헤더 · 401 이면 refresh 후 1회 재시도) ── */
+async function sbRpc(fn, args, _retried){
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => { try{ ctrl.abort(); }catch(e){} }, SB_TIMEOUT_MS);
+  try{
+    let authToken = SB_KEY;
+    if(ownerLoggedIn()){
+      const s = await ownerAuthEnsureFresh(false);
+      if(s && s.access_token) authToken = s.access_token;
+    }
+    const headers = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + authToken, 'Accept': 'application/json', 'Content-Type': 'application/json' };
+    const res = await fetch(SB_URL + '/rest/v1/rpc/' + encodeURIComponent(fn), {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(args || {}),
+      signal: ctrl.signal,
+      cache: 'no-store'
+    });
+    if(res.status === 401 && !_retried && ownerLoggedIn() && authToken !== SB_KEY){
+      const s2 = await ownerAuthEnsureFresh(true);
+      if(s2 && s2.access_token && s2.access_token !== authToken){
+        try{ ctrl.abort(); }catch(e){}
+        clearTimeout(timer);
+        return await sbRpc(fn, args, true);
+      }
+    }
+    const text = await res.text();
+    let data = null;
+    if(text){ try{ data = JSON.parse(text); }catch(e){ data = text; } }
+    if(!res.ok){
+      const err = new Error('Supabase RPC ' + res.status);
+      err.status = res.status;
+      err.body = data;
+      err.code = (data && typeof data === 'object' && data.code) ? String(data.code) : '';
+      const msg = (data && typeof data === 'object' && data.message) ? String(data.message).slice(0, 160) : '';
+      if(msg) err.message += ': ' + msg;
       throw err;
     }
     return data;
@@ -10401,6 +10622,193 @@ function migrateV5Drinks(){
 }
 function ownerScreenVisible(){
   return ui.mode === 'split' || ui.mode === 'tablet' || ui.mode === 'receipt' || ui.mode === 'kitchen';   // [v14 #62] 주방 화면도 사장님 화면
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   [v26] 사장님 로그인 게이트 (Supabase Auth 이메일+비밀번호 → mackan_is_owner 확인)
+   · 사장님 화면(#tablet #split #kitchen #receipt)은 세션 없이 로그인 모달만 표시 → 성공 후 startCloudSync()
+   · 손님·키오스크(고객 화면·kiosk)는 로그인 없음 (anon RPC 경로)
+   ═══════════════════════════════════════════════════════════════ */
+function v26ShowOwnerLoginModal(reason){
+  if(ui.modal && ui.modal.type === 'ownerLogin' && !reason) return;
+  let error = '';
+  if(reason === 'not_owner') error = '이 계정은 사장님 권한이 없어요. 허용된 사장님 계정으로 다시 로그인해 주세요.';
+  else if(reason === 'session_expired') error = '로그인 세션이 만료됐어요. 다시 로그인해 주세요.';
+  else if(reason === 'verify_failed') error = '계정 권한을 확인하지 못했어요. 다시 로그인해 주세요.';
+  else if(reason === 'logged_out') error = '로그아웃됐어요. 사장님 화면을 쓰려면 다시 로그인해 주세요.';
+  ui.modal = { type:'ownerLogin', email: (ownerSession && ownerSession.email) || '', password:'', error: error, busy:false };
+  renderModal();
+}
+function renderOwnerLoginModal(){
+  const md = ui.modal || {};
+  const busy = !!md.busy;
+  mdRoot.innerHTML = `<div class="modal-overlay v26-login-overlay">
+    <div class="modal-card v26-login-card" id="v26OwnerLoginModal" role="dialog" aria-modal="true" aria-label="사장님 로그인">
+      <div class="modal-head"><h3>🔐 사장님 로그인</h3></div>
+      <div class="modal-body v26-login-body">
+        <div class="v26-login-desc">사장님 화면(태블릿·주방·영수증)은 <b>Supabase 사장님 계정</b>으로 로그인해야 열 수 있어요.<br>고객·키오스크 화면은 로그인 없이 그대로 동작합니다.</div>
+        <label class="v26-login-lbl" for="v26OwnerEmail">이메일</label>
+        <input class="v26-login-input" id="v26OwnerEmail" type="email" inputmode="email" autocomplete="username" placeholder="예: ds2owi@naver.com" value="${esc(md.email || '')}" ${busy ? 'disabled' : ''}>
+        <label class="v26-login-lbl" for="v26OwnerPassword">비밀번호</label>
+        <input class="v26-login-input" id="v26OwnerPassword" type="password" autocomplete="current-password" placeholder="비밀번호" ${busy ? 'disabled' : ''}>
+        ${md.error ? `<div class="rv-err" id="v26OwnerLoginError">${esc(md.error)}</div>` : ''}
+        <button class="pp-btn v26-login-btn" id="v26OwnerLoginBtn" data-action="v26-owner-login-submit" type="button" ${busy ? 'disabled' : ''}>${busy ? '⏳ 확인 중…' : '🔓 로그인'}</button>
+        <div class="v26-login-note">비밀번호는 저장하지 않아요 · 로그인 후 허용된 사장님 계정인지 서버에서 확인합니다.</div>
+      </div>
+    </div>
+  </div>`;
+}
+async function submitOwnerLogin(){
+  const md = ui.modal;
+  if(!md || md.type !== 'ownerLogin' || md.busy) return;
+  const emailEl = document.getElementById('v26OwnerEmail');
+  const pwEl = document.getElementById('v26OwnerPassword');
+  const email = String((emailEl ? emailEl.value : md.email) || '').trim();
+  const pw = String(pwEl ? pwEl.value : '');
+  if(!email){ md.email = email; md.error = '이메일을 입력해 주세요.'; renderModal(); return; }
+  if(!pw){ md.email = email; md.error = '비밀번호를 입력해 주세요.'; renderModal(); return; }
+  md.email = email; md.password = ''; md.error = ''; md.busy = true;
+  renderModal();
+  try{
+    await ownerAuthLogin(email, pw);
+  }catch(err){
+    md.busy = false;
+    const st = err && err.status;
+    const code = String((err && err.code) || '');
+    if(st === 400 || st === 422 || code === 'invalid_credentials' || code === 'invalid_grant' || code === 'user_not_found') md.error = '이메일 또는 비밀번호가 맞지 않아요.';
+    else if(st === 429) md.error = '로그인 시도가 너무 많아요. 잠시 후 다시 시도해 주세요.';
+    else if(!st) md.error = '네트워크 연결에 실패했어요. 연결 상태를 확인하고 다시 시도해 주세요.';
+    else md.error = '로그인하지 못했어요 (HTTP ' + st + '). 잠시 후 다시 시도해 주세요.';
+    renderModal();
+    return;
+  }
+  let isOwner = false;
+  let netErr = false;
+  try{ isOwner = await v26VerifyOwner(); }
+  catch(err){ netErr = !(err && err.status); if(!netErr) isOwner = false; }
+  if(!isOwner && !netErr){
+    await ownerAuthLogout();   // [v26] 허용목록에 없으면 즉시 로그아웃
+    cloud.ownerVerified = false;
+    md.busy = false;
+    md.error = '이 계정은 사장님 권한이 없어요. 관리자 허용목록에 등록된 사장님 계정으로 로그인해 주세요.';
+    md.password = '';
+    renderModal();
+    return;
+  }
+  cloud.ownerVerified = true;
+  cloud.isOwner = ownerScreenVisible();
+  md.busy = false; md.password = '';
+  ui.modal = null;
+  renderModal();
+  toast('🔓 사장님 로그인 완료');
+  if(!cloud.started){
+    cloud.ready = false;
+    startCloudSync();
+  } else {
+    cloud.incForceFull = true;
+    cloudEnqueue(cloudPollOnce);
+  }
+}
+function v26RequireOwnerSession(){
+  if(ownerLoggedIn() && cloud.isOwner) return true;
+  if(ownerLoggedIn() && cloud.ownerVerified && ownerScreenVisible()){
+    cloud.isOwner = true;
+    return true;
+  }
+  v26ShowOwnerLoginModal('');
+  return false;
+}
+async function v26OwnerLogout(){
+  await ownerAuthLogout();
+  cloud.ownerVerified = false;
+  cloud.isOwner = false;
+  ui.modal = null;
+  renderModal();
+  if(ownerScreenVisible()){
+    if(cloud.started) v26PauseCloudSync();
+    v26ShowOwnerLoginModal('logged_out');
+  } else {
+    toast('🔓 로그아웃했어요.');
+    cloud.incForceFull = true;
+    if(cloud.started) cloudEnqueue(cloudPollOnce);
+  }
+}
+function v26BootCloudSync(){
+  cloud.booted = true;
+  if(ownerScreenVisible()) v26StartOwnerGate();
+  else { cloud.isOwner = false; startCloudSync(); }
+}
+async function v26StartOwnerGate(){
+  cloud.isOwner = false;
+  if(ownerLoggedIn()){
+    if(cloud.ownerVerified){
+      cloud.isOwner = true;
+      startCloudSync();
+      return;
+    }
+    const s = await ownerAuthEnsureFresh(false);
+    if(s){
+      try{
+        const ok = await v26VerifyOwner();
+        if(ok){
+          cloud.ownerVerified = true;
+          cloud.isOwner = true;
+          startCloudSync();
+          return;
+        }
+        await ownerAuthLogout();   // [v26] 허용목록에 없으면 즉시 로그아웃 + 안내
+        cloud.ownerVerified = false;
+        cloud.isOwner = false;
+        v26ShowOwnerLoginModal('not_owner');
+        return;
+      }catch(err){
+        if(err && !err.status){
+          // 네트워크 오류 — 세션은 유효하므로 낙관적으로 진행 (권한은 서버 RLS 가 최종 강제)
+          cloud.ownerVerified = true; cloud.isOwner = true; startCloudSync(); return;
+        }
+        await ownerAuthLogout();
+        cloud.ownerVerified = false; cloud.isOwner = false;
+        v26ShowOwnerLoginModal('verify_failed');
+        return;
+      }
+    }
+    if(!ownerLoggedIn()){ v26ShowOwnerLoginModal('session_expired'); return; }
+  }
+  cloud.isOwner = false;
+  v26ShowOwnerLoginModal('');
+}
+function v26OnOwnerSessionLost(){
+  cloud.ownerVerified = false;
+  if(!ownerScreenVisible()) return;
+  if(cloud.isOwner || cloud.started){
+    cloud.isOwner = false;
+    if(cloud.started) v26PauseCloudSync();
+    if(!(ui.modal && ui.modal.type === 'ownerLogin')) v26ShowOwnerLoginModal('session_expired');
+  }
+}
+function v26OnModeChanged(){
+  if(!cloud.booted) return;
+  const wantOwner = ownerScreenVisible();
+  if(wantOwner){
+    if(cloud.isOwner && cloud.started) return;
+    if(ownerLoggedIn() && cloud.ownerVerified){
+      cloud.isOwner = true;
+      if(!cloud.started){ cloud.ready = false; startCloudSync(); }
+      else { cloud.incForceFull = true; cloudEnqueue(cloudPollOnce); }
+      return;
+    }
+    if(cloud.started) v26PauseCloudSync();
+    cloud.isOwner = false;
+    if(!(ui.modal && ui.modal.type === 'ownerLogin')) v26StartOwnerGate();
+  } else {
+    if(cloud.isOwner){
+      cloud.isOwner = false;
+      cloud.incForceFull = true;
+      if(!cloud.started){ startCloudSync(); } else cloudEnqueue(cloudPollOnce);
+    } else if(!cloud.started){
+      startCloudSync();
+    }
+  }
 }
 
 /* ── 주문 ↔ DB 행 매핑 ── */
@@ -10821,10 +11229,36 @@ function v16StepErr(err){
   cloud.lastErr = (err && err.message) ? err.message : String(err || 'error');
   if(!err || !err.status) throw err;
 }
+const V26_SOLD_OUT_CODES = ['SOLD_OUT', 'QUICK_SALES_UNAVAILABLE', 'QUICK_SALE_NOT_FOUND', 'INVALID_QUICK_ITEM'];
+function v26IsSoldOutErr(err){
+  const code = v26RpcCode(err);
+  return V26_SOLD_OUT_CODES.includes(code) || /SOLD_OUT/.test(code);
+}
+async function v26RefreshPublicBootstrap(){
+  const b = await sbRpc('mackan_get_public_bootstrap', {});
+  if(!b || typeof b !== 'object' || Array.isArray(b)) return false;
+  let changed = false;
+  if(b.shop_meta && typeof b.shop_meta === 'object'){
+    cloud.shopMetaLoaded = true;
+    if(applyShopMetaPayload(b.shop_meta, false)) changed = true;
+  }
+  if(Array.isArray(b.quick_sales) && applyQuickSalesRow([v26QuickRowFromBootstrap(b)], false)) changed = true;
+  if(b.settings && typeof b.settings === 'object' && applySettingsRows([b.settings], false)) changed = true;
+  return changed;
+}
+function v26QuickRowFromBootstrap(b){
+  return { id: QUICK_META_ID, options_json: Array.isArray(b && b.quick_sales) ? b.quick_sales : [], updated_at: (b && b.quick_sales_updated_at) || '' };
+}
 async function cloudPushNow(){
   if(!cloud.started) return;
-  // 1) 가게 설정
-  if(cloud.settingsLoaded){
+  const ownerPath = !!cloud.isOwner;
+  if(!ownerPath && ownerScreenVisible()){
+    // [v26] 사장님 화면인데 Supabase Auth 세션이 없다 → 조용히 실패하지 않고 로그인 유도
+    if(!(ui.modal && ui.modal.type === 'ownerLogin')) v26ShowOwnerLoginModal('');
+    return;
+  }
+  // 1) 가게 설정 — [v26] 사장님만 (손님·키오스크는 skip)
+  if(ownerPath && cloud.settingsLoaded){
     const sig = settingsSigFromLocal();
     if(sig !== cloud.settingsSig){
       try{
@@ -10834,8 +11268,8 @@ async function cloudPushNow(){
       }catch(err){ v16StepErr(err); }
     }
   }
-  // 2) 메뉴 (upsert / 삭제)
-  if(cloud.menusLoaded){
+  // 2) 메뉴 (upsert / 삭제) — [v26] 사장님만
+  if(ownerPath && cloud.menusLoaded){
     const lList = menuListSigLocal();
     if(lList !== cloud.menuListSig){
       try{
@@ -10861,8 +11295,8 @@ async function cloudPushNow(){
       }catch(err){ v16StepErr(err); }
     }
   }
-  // 2.5) #8 즉시 수령 — 예약 행(id='__quick_sales__') options_json 에 state.quickSales 배열 저장
-  if(cloud.quickLoaded){
+  // 2.5) #8 즉시 수령 — 예약 행(id='__quick_sales__') options_json 저장 — [v26] 사장님만 (손님 차감은 mackan_create_order 서버가 원자적 처리)
+  if(ownerPath && cloud.quickLoaded){
     const qSig = quickSalesSigLocal();
     if(qSig !== cloud.quickSig){
       try{
@@ -10877,8 +11311,8 @@ async function cloudPushNow(){
       }catch(err){ v16StepErr(err); }
     }
   }
-  // 2.7) [v5] 확장 설정 — 예약 행(id='__shop_meta__') options_json
-  if(cloud.shopMetaLoaded){
+  // 2.7) [v5] 확장 설정 — 예약 행(id='__shop_meta__') options_json — [v26] 사장님만
+  if(ownerPath && cloud.shopMetaLoaded){
     const sSig = shopMetaSigLocal();
     if(sSig !== cloud.shopMetaSig){
       try{
@@ -10894,7 +11328,7 @@ async function cloudPushNow(){
       }catch(err){ v16StepErr(err); }
     }
   }
-  // 3) 주문 (신규 INSERT / 변경 PATCH)
+  // 3) 주문 (신규 = mackan_create_order RPC / 변경 PATCH = 사장님만)
   for(const o of state.orders.slice()){
     const id = String(o.id);
     let sig = orderSig(o);
@@ -10902,67 +11336,145 @@ async function cloudPushNow(){
     if(known === sig) continue;
     if(known == null){
       if(!cloud.localNew.has(id) && o.pendingSync !== true) continue;   // 이 기기에서 만든 주문만 · [v16 #80] 재접속 후에도 전송 대기(pendingSync) 주문은 재시도
-      const mkRow = () => Object.assign(orderToRow(o), {
-        created_at: new Date(Number(o.createdAt) || Date.now()).toISOString(),
-        updated_at: new Date().toISOString()
-      });
-      let insErr = null;
+      // [v26] 주문 생성은 mackan_create_order RPC 하나로 — 서버 채번(order_no)·last4/is_bulk 계산·멱등 재전송·즉시수령 차감
+      let insErr = null, resp = null;
       try{
-        await sbFetch('mackan_orders', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: mkRow() });
+        resp = await sbRpc('mackan_create_order', { p_order: orderToRow(o) });
       }catch(err){ insErr = err; }
-      if(insErr && v16IsDupOrderNo(insErr)){
-        // [v16 #80] ① 중복 order_no(409/23505) → 서버 최신 번호를 다시 조회해 새 번호로 1회 재삽입
-        try{
-          const mx = await sbFetch('mackan_orders?select=order_no&order=order_no.desc&limit=1');
-          const top = Math.max(0, Number((Array.isArray(mx) && mx[0] && mx[0].order_no) || 0));
-          cloud.maxOrderNo = Math.max(cloud.maxOrderNo, top);
-          const newNo = Math.max(Number(state.nextOrderNo) || 101, cloud.maxOrderNo + 1);
-          o.no = newNo;
-          state.nextOrderNo = newNo + 1;
-          await sbFetch('mackan_orders', { method: 'POST', headers: { 'Prefer': 'return=minimal' }, body: mkRow() });
-          cloud.maxOrderNo = Math.max(cloud.maxOrderNo, newNo);
-          insErr = null;
-          v16PersistLocal();
-          try{ renderAll(); }catch(e){}
-          toast(`🔁 주문번호가 겹쳐 #${o.no}(으)로 자동 재접수했어요`);
-        }catch(err2){ insErr = err2; }
-      }
       if(insErr){
-        // [v16 #80] ② 끝내 실패 → 로컬에만 성공처럼 남기지 않는다: pendingSync 유지 + 오류 안내 + [다시 전송]
+        if(v26IsSoldOutErr(insErr)){
+          // 즉시 수령 남은 수량 부족 → 서버에 주문이 만들어지지 않음 → 로컬 주문 제거 + 안내 + 장바구니 정리
+          cloud.localNew.delete(id);
+          delete cloud.orderSigs[id];
+          state.orders = state.orders.filter(x => String(x.id) !== id);
+          if(Array.isArray(ui.myOrderIds)){ ui.myOrderIds = ui.myOrderIds.filter(x => x !== id); try{ saveMyOrders(); }catch(e){} }
+          if(state.receiptView && state.receiptView.orderId === id){ state.receiptView = { orderId: null, kind: 'auto', seq: (state.receiptView.seq || 0) + 1 }; ui.receiptOrderId = null; }
+          try{ v16PersistLocal(); }catch(e){}
+          try{ await v26RefreshPublicBootstrap(); }catch(e){}
+          toast('방금 다른 고객이 주문했어요. 남은 수량을 확인해 주세요.');
+          try{ pruneCart(); renderAll(); renderModalIfNeeded(); }catch(e){}
+          continue;
+        }
+        // [v16 #80] 그 외 실패 → 로컬에만 성공처럼 남기지 않는다: pendingSync 유지 + 오류 안내 + [다시 전송]
         v16OrderPushFailed(o, insErr);
         if(!insErr.status) throw insErr;   // 네트워크 오류는 오프라인 표시 (다음 폴링·복귀 시 자동 재시도)
         continue;
+      }
+      // 성공: 서버가 채번한 order_no·created_at·차감 후 quick_sales 반영
+      let rerender = false;
+      if(resp && typeof resp === 'object'){
+        const newNo = Number(resp.order_no) || 0;
+        if(newNo && newNo !== Number(o.no)){ o.no = newNo; rerender = true; }
+        const ca = dbMs(resp.created_at);
+        if(ca && ca !== Number(o.createdAt)){ o.createdAt = ca; rerender = true; }
+        if(newNo){
+          cloud.maxOrderNo = Math.max(cloud.maxOrderNo, newNo);
+          state.nextOrderNo = Math.max(Number(state.nextOrderNo) || 101, newNo + 1);
+        }
+        if(ui.kiosk && ui.kiosk.lastOrderId && String(ui.kiosk.lastOrderId) === id && newNo){ ui.kiosk.lastOrderNo = newNo; rerender = true; }
+        if(Array.isArray(resp.quick_sales)){
+          state.quickSales = resp.quick_sales.map(normQuickSale).filter(q => q.id);
+          cloud.quickSig = quickSalesSigLocal();
+          cloud.incMenu[QUICK_META_ID] = { id: QUICK_META_ID, options_json: state.quickSales.map(normQuickSale), updated_at: (resp.updated_at || new Date().toISOString()) };
+          rerender = true;
+        }
       }
       sig = orderSig(o);
       cloud.orderSigs[id] = sig;
       cloud.maxOrderNo = Math.max(cloud.maxOrderNo, Number(o.no) || 0);
       v16OrderPushOk(o);
-    } else {
-      const row = orderToRow(o);
-      row.updated_at = new Date().toISOString();
-      delete row.id;
-      try{
-        await sbFetch('mackan_orders?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: row });
-        cloud.orderSigs[id] = sig;
-      }catch(err){
-        cloud.lastErr = (err && err.message) ? err.message : 'order patch error';
-        if(!err || !err.status) throw err;
-      }
+      if(rerender){ try{ v16PersistLocal(); renderAll(); renderModalIfNeeded(); }catch(e){} }
+      continue;
+    }
+    // 기존 주문 상태 변경 PATCH — [v26] 사장님(직접 UPDATE)만 · 손님 기기는 취소 RPC 뿐이라 PATCH 를 보내지 않는다
+    if(!ownerPath) continue;
+    const row = orderToRow(o);
+    row.updated_at = new Date().toISOString();
+    delete row.id;
+    try{
+      await sbFetch('mackan_orders?id=eq.' + encodeURIComponent(id), { method: 'PATCH', headers: { 'Prefer': 'return=minimal' }, body: row });
+      cloud.orderSigs[id] = sig;
+    }catch(err){
+      cloud.lastErr = (err && err.message) ? err.message : 'order patch error';
+      if(!err || !err.status) throw err;
     }
   }
   cloud.lastSyncAt = Date.now();
   if(cloud.ready && cloud.status !== 'online') setCloudStatus('online');
 }
 
-/* ── 첫 로드 · 2.5초 폴링 (설정·메뉴·주문 3개 요청 병렬 → 반영은 한 번에) ──
+/* ── [v26] 내 주문 조회 RPC 인자 — 전화번호(숫자 비교는 서버가 처리) + 이 기기 주문 id(myOrderIds ≤ 8 · 무전화 홀 주문 대응) ── */
+function v26ValidUuidStr(s){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s || '')); }
+function v26LookupIds(){
+  const seen = new Set();
+  (ui.myOrderIds || []).forEach(id => { if(v26ValidUuidStr(id)) seen.add(String(id)); });
+  return Array.from(seen).slice(0, 8);
+}
+function v26LookupArgs(pSince){
+  const lp = loadLastPhone() || '';
+  const ids = v26LookupIds();
+  return { p_phone: lp, p_ids: ids.length ? ids : null, p_since: pSince || null };
+}
+/* ── [v26] 손님·키오스크 증분 커서·캐시 초기화 — 주문이 없어도 서버 시각으로 커서를 잡아 곧바로 증분 모드로 ── */
+function v26ResetIncCustomer(all){
+  const sRows = (all && all.sRows) || [];
+  const mRows = (all && all.mRows) || [];
+  const oRows = (all && all.oRows) || [];
+  const extra = [String((all && all.shopMetaUpdatedAt) || ''), String((all && all.quickSalesUpdatedAt) || '')].filter(Boolean).sort((a, b) => (Date.parse(b) || 0) - (Date.parse(a) || 0))[0] || '';
+  const mCur = v23CursorAdvance(v23CursorAdvance('', mRows), extra ? [{ updated_at: extra }] : []);
+  cloud.cursor = {
+    settings: v23MaxUpdatedAt(sRows, ['updated_at', 'created_at']) || String((all && all.serverTime) || ''),
+    menu: mCur || String((all && all.serverTime) || ''),
+    orders: v23MaxUpdatedAt(oRows, ['updated_at', 'created_at']) || String((all && all.serverTime) || '')
+  };
+  cloud.incMenu = {}; cloud.incOrders = {};
+  mRows.forEach(r => { if(r && r.id != null) cloud.incMenu[String(r.id)] = Object.assign({}, r); });
+  oRows.forEach(r => { if(r && r.id != null) cloud.incOrders[String(r.id)] = Object.assign({}, r); });
+  cloud.incLastFullAt = Date.now();
+  cloud.incForceFull = false;
+}
+function v26ApplyCustomerBootstrap(all, initial){
+  let changed = false;
+  if(all.sRows && all.sRows.length && applySettingsRows(all.sRows, initial)) changed = true;
+  if(all.shopMetaPayload && typeof all.shopMetaPayload === 'object'){
+    cloud.shopMetaLoaded = true;
+    if(applyShopMetaPayload(all.shopMetaPayload, initial)) changed = true;
+  }
+  if(applyQuickSalesRow([v26QuickRowFromBootstrap({ quick_sales: all.quickSales, quick_sales_updated_at: all.quickSalesUpdatedAt || '' })], initial)) changed = true;
+  return changed;
+}
+
+/* ── 첫 로드 · 2.5초 폴링 (사장님: 설정·메뉴·주문 3개 요청 병렬 / 손님·키오스크: bootstrap·메뉴·본인주문 조회 RPC 병렬)
    [v21 #111] opts.includeMenuImages=true(첫 로드)일 때만 메뉴 select=* (사진 포함).
-   정기 폴링은 image_url 을 뺀 나머지 컬럼 전체(SB_MENU_LIGHT_SELECT)만 조회 → 1회 약 1.34MB → 약 18KB (98.6% 절감) */
+   [v26] 손님·키오스크는 mackan_orders 직접 GET 금지 — mackan_get_public_bootstrap + mackan_lookup_my_orders 만 사용 */
 async function cloudFetchAll(opts){
   opts = opts || {};
-  const sinceIso = new Date(Date.now() - SB_ORDERS_WINDOW_MS).toISOString();
   const menuQuery = opts.includeMenuImages
     ? 'mackan_menu_items?select=*&order=sort_order.asc'
     : 'mackan_menu_items?select=' + SB_MENU_LIGHT_SELECT + '&order=sort_order.asc';
+  if(!cloud.isOwner){
+    const res = await Promise.all([
+      sbRpc('mackan_get_public_bootstrap', {}),
+      sbFetch(menuQuery),
+      sbRpc('mackan_lookup_my_orders', v26LookupArgs(null))
+    ]);
+    const b = (res[0] && typeof res[0] === 'object' && !Array.isArray(res[0])) ? res[0] : {};
+    const mRows = (Array.isArray(res[1]) ? res[1] : []).filter(r => r && !isShopMetaId(r.id));   // __shop_meta__ 는 bootstrap 으로만
+    const oRows = Array.isArray(res[2]) ? res[2] : [];
+    return {
+      customer: true,
+      sRows: (b.settings && typeof b.settings === 'object') ? [b.settings] : [],
+      mRows: mRows,
+      oRows: oRows,
+      shopMetaPayload: (b.shop_meta && typeof b.shop_meta === 'object') ? b.shop_meta : null,
+      quickSales: Array.isArray(b.quick_sales) ? b.quick_sales : [],
+      quickSalesUpdatedAt: String(b.quick_sales_updated_at || ''),
+      shopMetaUpdatedAt: String(b.shop_meta_updated_at || ''),
+      serverTime: String(b.server_time || ''),
+      menuFull: !!opts.includeMenuImages
+    };
+  }
+  const sinceIso = new Date(Date.now() - SB_ORDERS_WINDOW_MS).toISOString();
   const res = await Promise.all([
     sbFetch('mackan_store_settings?id=eq.main&select=*'),
     sbFetch(menuQuery),
@@ -10971,10 +11483,27 @@ async function cloudFetchAll(opts){
   return { sRows: res[0], mRows: res[1], oRows: res[2], menuFull: !!opts.includeMenuImages };
 }
 async function cloudInitialLoad(){
+  if(!cloud.started) return;
   const all = await cloudFetchAll({ includeMenuImages: true });
+  let changed = false;
+  if(all.customer){
+    rememberMenuRowsFull(all.mRows);   // [v21 #111] id -> updated_at·image_url 기억 (이후 폴링은 사진 없이 비교)
+    v26ResetIncCustomer(all);          // [v23 #115] 테이블별 updated_at 커서 + 증분 캐시 (손님·키오스크)
+    if(v26ApplyCustomerBootstrap(all, true)) changed = true;
+    if(applyMenuRows(all.mRows, true)) changed = true;
+    const res = mergeRemoteOrders(Array.isArray(all.oRows) ? all.oRows : [], true);
+    if(res.changed) changed = true;
+    cloud.ready = true;
+    cloud.lastSyncAt = Date.now();
+    setCloudStatus('online');
+    if(changed){ renderAll(); renderModalIfNeeded(); }
+    await cloudPushNow();   // [v16 #80] 전송 대기(pendingSync) 주문 재시도 포함
+    await cloudFetchMyHistory();   // [v9 #35] 내 폰에 저장된 본인 번호의 최근 주문 이력 (lookup RPC)
+    maybeShowTabletOpenPopups();
+    return;
+  }
   rememberMenuRowsFull(all.mRows);   // [v21 #111] id -> updated_at·image_url 기억 (이후 폴링은 사진 없이 비교)
   v23ResetInc(all);   // [v23 #115] 테이블별 최신 updated_at 커서 + 증분 병합 캐시(메뉴 33행·주문) 초기화
-  let changed = false;
   if(applySettingsRows(all.sRows, true)) changed = true;
   if(applyMenuRows(all.mRows, true)) changed = true;
   if(applyQuickSalesRow(all.mRows, true)) changed = true;
@@ -10995,6 +11524,7 @@ async function cloudInitialLoad(){
   maybeShowTabletOpenPopups();   // [v5 #19/#20] 태블릿 오픈 시 하루 1회 오늘 기본 세팅 · 단체 예약 알림
 }
 async function cloudPollOnce(){
+  if(!cloud.started) return;
   if(!cloud.ready){ await cloudInitialLoad(); return; }
   try{
     // [v23 #115] 5분마다 1회 · 증분 오류 뒤 · 커서 없음 → 전체 동기화 1회로 삭제·정합성 보정
@@ -11012,11 +11542,52 @@ async function cloudPollOnce(){
       await v23AfterPoll(f.changed, f.res);
       return;
     }
+    let changed = false;
+    let res = { changed: false, fresh: [], cancelledFresh: [] };
+    if(inc.customer){
+      // [v26] 손님·키오스크: bootstrap(설정+공개 __shop_meta__+quick_sales) + 메뉴 증분 + 본인 주문 증분(lookup RPC)
+      const b = (inc.b && typeof inc.b === 'object') ? inc.b : {};
+      const sRows = (b.settings && typeof b.settings === 'object') ? [b.settings] : [];
+      const mRows = Array.isArray(inc.mRows) ? inc.mRows : [];
+      const mCurRows = Array.isArray(inc.mCursorRows) ? inc.mCursorRows : mRows;
+      const oRows = Array.isArray(inc.oRows) ? inc.oRows : [];
+      cloud.incStats = { at: Date.now(), kind: 'incremental', s: sRows.length, m: mRows.length, o: oRows.length };
+      // 가게 설정 (bootstrap)
+      if(sRows.length && applySettingsRows(sRows, false)) changed = true;
+      // 공개 확장 설정 (bootstrap — __shop_meta__ 행을 직접 못 읽으므로 Step B 이후에도 여기서 반영)
+      if(b.shop_meta && typeof b.shop_meta === 'object'){
+        cloud.shopMetaLoaded = true;
+        if(applyShopMetaPayload(b.shop_meta, false)) changed = true;
+      }
+      // 즉시 수령 남은 수량 (bootstrap)
+      if(Array.isArray(b.quick_sales) && applyQuickSalesRow([v26QuickRowFromBootstrap(b)], false)) changed = true;
+      // 메뉴 — 증분 행을 기존 캐시에 merge(빈 배열 []여도 기존 메뉴를 비우지 않음) → 바뀐 행만 사진 소량 재조회
+      if(mRows.length){
+        mRows.forEach(r => { if(r && r.id != null) cloud.incMenu[String(r.id)] = Object.assign({}, r); });
+        let menuRows = Object.values(cloud.incMenu).sort((a, b2) => (Number(a.sort_order) || 0) - (Number(b2.sort_order) || 0));
+        try{ menuRows = await v21HydrateMenuImages(menuRows); }
+        catch(err){ cloud.menuImgErr = (err && err.message) ? err.message : String(err || 'menu image hydrate error'); }
+        const v10MenuChanged = applyMenuRows(menuRows, false);
+        if(v10MenuChanged){ changed = true; pruneCart(); }   // [v10 #37] 다른 기기에서 메뉴 비노출/품절 변경 → 고객 장바구니에서도 즉시 제거
+      }
+      // 주문 — 본인 주문 증분 행을 캐시에 merge한 전체 목록으로 기존 병합 로직 재사용
+      if(oRows.length){
+        oRows.forEach(r => { if(r && r.id != null) cloud.incOrders[String(r.id)] = Object.assign({}, r); });
+        res = mergeRemoteOrders(Object.values(cloud.incOrders), false);
+        if(res.changed) changed = true;
+      }
+      // 커서는 응답을 실제로 반영한 뒤에만 전진
+      if(sRows.length) cloud.cursor.settings = v23CursorAdvance(cloud.cursor.settings, sRows);
+      if(mCurRows.length) cloud.cursor.menu = v23CursorAdvance(cloud.cursor.menu, mCurRows);
+      if(oRows.length) cloud.cursor.orders = v23CursorAdvance(cloud.cursor.orders, oRows);
+      if(oRows.length >= 30 || mRows.length >= 200) cloud.incForceFull = true;   // 한도 도달 → 다음 폴링에서 전체 동기화로 보정
+      await v23AfterPoll(changed, res);
+      return;
+    }
     const sRows = Array.isArray(inc.sRows) ? inc.sRows : [];
     const mRows = Array.isArray(inc.mRows) ? inc.mRows : [];
     const oRows = Array.isArray(inc.oRows) ? inc.oRows : [];
     cloud.incStats = { at: Date.now(), kind: 'incremental', s: sRows.length, m: mRows.length, o: oRows.length };
-    let changed = false;
     // 가게 설정 — 변경된 1행만 옴(변경 없으면 [])
     if(sRows.length && applySettingsRows(sRows, false)) changed = true;
     // 메뉴 — 증분 행을 기존 캐시에 merge(빈 배열 []여도 기존 메뉴를 비우지 않음) → 바뀐 행만 사진 소량 재조회
@@ -11031,7 +11602,6 @@ async function cloudPollOnce(){
       if(applyShopMetaRow(menuRows, false)) changed = true;
     }
     // 주문 — 증분 행을 캐시에 merge한 전체 목록으로 기존 병합 로직 재사용(빈 배열 []여도 기존 주문 보존)
-    let res = { changed: false, fresh: [], cancelledFresh: [] };
     if(oRows.length){
       oRows.forEach(r => { if(r && r.id != null) cloud.incOrders[String(r.id)] = Object.assign({}, r); });
       res = mergeRemoteOrders(Object.values(cloud.incOrders), false);
@@ -11059,31 +11629,58 @@ function startCloudSync(){
   cloud.started = true;
   setCloudStatus('connecting');
   cloudEnqueue(cloudInitialLoad);
-  cloud.lastAutoPollAt = Date.now();   // [v22 #112] 첫 자동 폴링은 첫 로드 뒤 화면별 주기(4초/8초)만큼 뒤에
-  cloud.timer = setInterval(() => {
-    if(document.visibilityState !== 'visible') return;   // [v21 #111] 백그라운드 탭은 폴링 건너뜀 (포그라운드 복귀 시 v16WakePoll 즉시 조회)
-    // [v22 #112] 화면별 폴링 간격 — 0.5초 틱에서 경과 시간을 검사(태블릿·주방 4초 · 고객 8초 · 모드 전환 즉시 반영)
-    const nowPoll = Date.now();
-    if(nowPoll - (cloud.lastAutoPollAt || 0) < getPollMs()) return;
-    if(cloud.pollBusy || cloud.pushPending) return;
-    cloud.lastAutoPollAt = nowPoll;
-    cloud.pollBusy = true;
-    cloudEnqueue(async () => { cloud.pollBusy = false; await cloudPollOnce(); });
-  }, 500);
-  // [v16 #78] 복귀(탭 전환·앱 전환·뒤로가기 캐시) 즉시 Supabase 재조회 — 2.5초 폴링을 기다리지 않는다
-  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') v16WakePoll(); });
-  window.addEventListener('focus', v16WakePoll);
-  window.addEventListener('pageshow', () => v16WakePoll());
-  window.addEventListener('online', () => { if(cloud.ready) cloudEnqueue(cloudPollOnce); });
+  cloud.lastAutoPollAt = Date.now();   // [v22 #112] 첫 자동 폴링은 첫 로드 뒤 화면별 주기(10초/15초)만큼 뒤에
+  if(!cloud.timer){
+    cloud.timer = setInterval(() => {
+      if(!cloud.started) return;
+      if(document.visibilityState !== 'visible') return;   // [v21 #111] 백그라운드 탭은 폴링 건너뜀 (포그라운드 복귀 시 v16WakePoll 즉시 조회)
+      // [v22 #112] 화면별 폴링 간격 — 0.5초 틱에서 경과 시간을 검사(사장님 10초 · 고객 15초 · 모드 전환 즉시 반영)
+      const nowPoll = Date.now();
+      if(nowPoll - (cloud.lastAutoPollAt || 0) < getPollMs()) return;
+      if(cloud.pollBusy || cloud.pushPending) return;
+      cloud.lastAutoPollAt = nowPoll;
+      cloud.pollBusy = true;
+      cloudEnqueue(async () => { cloud.pollBusy = false; await cloudPollOnce(); });
+    }, 500);
+  }
+  if(!cloud.listenersBound){
+    cloud.listenersBound = true;
+    // [v16 #78] 복귀(탭 전환·앱 전환·뒤로가기 캐시) 즉시 Supabase 재조회 — 폴링을 기다리지 않는다
+    document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') v16WakePoll(); });
+    window.addEventListener('focus', v16WakePoll);
+    window.addEventListener('pageshow', () => v16WakePoll());
+    window.addEventListener('online', () => { if(cloud.ready) cloudEnqueue(cloudPollOnce); });
+  }
+}
+/* [v26] 사장님 화면에서 로그인 세션이 없을 때 동기화 일시정지 (로그인 성공 후 startCloudSync 로 재개) */
+function v26PauseCloudSync(){
+  cloud.started = false;
+  cloud.ready = false;
+  cloud.pollBusy = false;
+  cloud.pushPending = false;
+  if(cloud.timer){ clearInterval(cloud.timer); cloud.timer = null; }
 }
 
 /* ── 시연용: 테스트 주문 비우기 (사장님 영업 설정 안쪽 버튼) ── */
 function demoClearOrders(){
+  if(!v26RequireOwnerSession()) return;   // [v26] 사장님 로그인 상태에서만
   let ok = false;
   try{ ok = window.confirm('시연용 테스트 주문을 Supabase와 이 화면에서 모두 비울까요?'); }catch(e){ ok = true; }
   if(!ok) return;
   cloudEnqueue(async () => {
-    await sbFetch('mackan_orders?id=not.is.null', { method: 'DELETE', headers: { 'Prefer': 'return:minimal' } });
+    try{
+      await sbFetch('mackan_orders?id=not.is.null', { method: 'DELETE', headers: { 'Prefer': 'return:minimal' } });
+    }catch(err){
+      // [v26] STEP B(주문 DELETE 차단) 이후에는 권한 오류가 정상 — 로컬 상태는 그대로 두고 안내만
+      const code = v26RpcCode(err);
+      const st = err && err.status;
+      if(st === 401 || st === 403 || /permission denied/i.test(code) || code === '42501'){
+        toast('🧹 주문 비우기는 현재 보안 설정에서 막혀 있어요. 테스트 주문은 Supabase SQL Editor에서 그 행만 삭제해 주세요.');
+      } else {
+        toast('🧹 테스트 주문을 비우지 못했어요: ' + ((err && err.message) ? err.message : '오류'));
+      }
+      return;
+    }
     state.orders = [];
     cloud.orderSigs = {};
     cloud.localNew.clear();
@@ -12710,7 +13307,7 @@ async function kioskSubmit(){
   const prevSeq = state.receiptView.seq || 0;
   state.receiptView = { orderId: order.id, kind: 'auto', seq: prevSeq + 1 };
   k.cart = []; k.phone = ''; k.note = ''; k.error = '';
-  k.lastOrderNo = order.no; k.lastTotal = total;
+  k.lastOrderNo = order.no; k.lastOrderId = order.id; k.lastTotal = total;
   k.step = 'done';
   pushState();
   handleNewOrderEffects(order);
@@ -12780,7 +13377,7 @@ function v15SyncHeader(){
     badge.classList.toggle('hidden', n === 0);
   }
 }
-function v15AdminOpen(){ ui.modal = { type:'v15Admin' }; renderModal(); }
+function v15AdminOpen(){ if(!v26RequireOwnerSession()) return; ui.modal = { type:'v15Admin' }; renderModal(); }   // [v26] 사장님 로그인 세션 필수
 function v15TileHTML(o){
   const cls = ('v15-tile ' + (o.cls || '')).trim();
   const toggle = (o.cls === 'on' || o.cls === 'off');
@@ -13278,6 +13875,8 @@ function v16PosPayLabel(pay){ return pay === 'UNPAID' ? '⏳ 미결제 · 나중
 function v16SyncErrText(err){
   if(!err) return '알 수 없는 오류';
   const code = String(err.code || '');
+  const rc = v26RpcCode(err);   // [v26] RPC 도메인 오류 코드 (예: TABLE_REQUIRED · INVALID_PHONE · INVALID_TOTAL)
+  if(rc && /^[A-Z][A-Z0-9_]{2,}$/.test(rc)) return '서버 거부 (' + rc + ')';
   if(err.status === 409 || code === '23505') return '같은 주문번호 충돌';
   if(err.status === 400 || err.status === 422) return '주문 형식 오류 (HTTP ' + err.status + ')';
   if(err.status >= 500) return '서버 오류 (HTTP ' + err.status + ')';
@@ -13948,7 +14547,11 @@ function renderV15AdminModal(){
         <div><div class="v15-adm-sec-title v19-adm-sec-title">1. 영업 · 주문 관리 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup1">${g1.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">2. 매장 · 기기 설정 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup2">${g2.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">3. 기기 상태 (1탭 ON / OFF) <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup3">${g3.map(v19AdminTileHTML).join('')}</div></div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v25</div>
+        <div class="v26-adm-foot">
+          <span class="v26-adm-user" id="v26OwnerEmailLabel">👤 ${esc((ownerSession && ownerSession.email) || '사장님 계정')}</span>
+          <button class="v26-adm-logout" id="v26OwnerLogoutBtn" data-action="v26-owner-logout" type="button">🔓 로그아웃</button>
+        </div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v26</div>
       </div>
     </div>
   </div>`;
@@ -14694,20 +15297,33 @@ function v23DelCallBellItem(idx){
   toast('🔔 호출 항목 삭제: ' + removed);
   return true;
 }
-function v23SendCallBell(item){
+async function v23SendCallBell(item){
   item = String(item == null ? '' : item).replace(/\s+/g, ' ').trim().slice(0, 24);
   if(!item) return false;
   const table = Number(ui.tableNumber) || 0;
   if(!table){ toast('테이블 번호를 먼저 선택해 주세요.'); return false; }
-  const q = v23CallBellQueue();
   const id = 'cb' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36);
-  q.push({ id:id, table:table, item:item, createdAt:Date.now() });
-  state.shopMeta.__callBellQueue = v23NormCallBellQueue(q);
-  v23CallBellState.lastSent = { id:id, table:table, item:item, at:Date.now() };
   ui.modal = null;
-  pushState();   // 저장 · Supabase __shop_meta__ 경량 upsert(요청 시에만) · 화면 갱신
-  toast('✅ 요청을 전달했어요!');
-  return true;
+  renderModal();
+  try{
+    // [v26] 직원 호출은 mackan_staff_call RPC 로만 — 서버가 __shop_meta__.__callBellQueue 를 원자적으로 갱신
+    const resp = await sbRpc('mackan_staff_call', { p_table_no: String(table), p_reason: item, p_id: id });
+    const q = v23NormCallBellQueue(resp && resp.queue);
+    state.shopMeta.__callBellQueue = q;
+    // 로컬 시그니처를 서버 상태와 맞춰 불필요한 재적용/푸시를 막는다
+    cloud.shopMetaSig = shopMetaSigLocal();
+    cloud.shopMetaRemoteSig = JSON.stringify(canonShopMetaPayload(shopMetaPayloadLocal()));
+    v23CallBellState.lastSent = { id: (resp && resp.id) || id, table: table, item: item, at: Date.now() };
+    pushState();   // 로컬 저장 · 화면 갱신 (손님 기기는 서버 push 안 함)
+    toast('✅ 요청을 전달했어요!');
+    return true;
+  }catch(err){
+    const code = v26RpcCode(err);
+    if(code === 'INVALID_REASON' || code === 'INVALID_TABLE') toast('지금은 이 호출 항목을 보낼 수 없어요. 새로고침 후 다시 시도해 주세요.');
+    else if(code === 'SHOP_META_MISSING') toast('직원 호출을 지금 사용할 수 없어요. 잠시 후 다시 시도해 주세요.');
+    else toast('직원 호출을 보내지 못했어요. 잠시 후 다시 시도해 주세요.');
+    return false;
+  }
 }
 function v23AckCallBell(id){
   id = String(id || '');
@@ -14842,9 +15458,25 @@ function v23ResetInc(all){
 function v23IncReady(){
   return !!(cloud.cursor && cloud.cursor.settings && cloud.cursor.menu && cloud.cursor.orders);
 }
-/* 증분 쿼리 3종 — 변경 없으면 [] (약 0.3KB) */
+/* 증분 쿼리 — 사장님: 3테이블 updated_at=gt. / [v26] 손님·키오스크: bootstrap + 메뉴 증분 + 본인 주문 증분(lookup RPC) */
 async function v23FetchIncremental(){
   const c = cloud.cursor;
+  if(!cloud.isOwner){
+    const res = await Promise.all([
+      sbRpc('mackan_get_public_bootstrap', {}),
+      sbFetch('mackan_menu_items?select=' + SB_MENU_INC_SELECT + '&updated_at=gt.' + encodeURIComponent(c.menu) + '&order=updated_at.asc'),
+      sbRpc('mackan_lookup_my_orders', v26LookupArgs(c.orders))
+    ]);
+    const b = (res[0] && typeof res[0] === 'object' && !Array.isArray(res[0])) ? res[0] : {};
+    const rawMenu = Array.isArray(res[1]) ? res[1] : [];
+    return {
+      customer: true,
+      b: b,
+      mRows: rawMenu.filter(r => r && !isShopMetaId(r.id)),   // __shop_meta__ 는 bootstrap 으로만 반영
+      mCursorRows: rawMenu,
+      oRows: Array.isArray(res[2]) ? res[2] : []
+    };
+  }
   const res = await Promise.all([
     sbFetch('mackan_store_settings?select=*&id=eq.main&updated_at=gt.' + encodeURIComponent(c.settings)),
     sbFetch('mackan_menu_items?select=' + SB_MENU_INC_SELECT + '&updated_at=gt.' + encodeURIComponent(c.menu) + '&order=updated_at.asc'),
@@ -14856,10 +15488,24 @@ async function v23FetchIncremental(){
 async function cloudPollFull(){
   const all = await cloudFetchAll({ includeMenuImages: true });
   rememberMenuRowsFull(all.mRows);
+  let changed = false;
+  if(all.customer){
+    // [v26] 손님·키오스크 전체 보정 — bootstrap(설정·공개 shop_meta·quick_sales) + 메뉴 + 본인 주문
+    const sRows = Array.isArray(all.sRows) ? all.sRows : [];
+    const mRows = Array.isArray(all.mRows) ? all.mRows : [];
+    const oRows = Array.isArray(all.oRows) ? all.oRows : [];
+    if(v26ApplyCustomerBootstrap(all, false)) changed = true;
+    const v10MenuChanged = applyMenuRows(mRows, false);
+    if(v10MenuChanged){ changed = true; pruneCart(); }
+    const res = mergeRemoteOrders(oRows, false);
+    if(res.changed) changed = true;
+    v26ResetIncCustomer(all);
+    cloud.incStats = { at: Date.now(), kind: 'full-fallback', s: sRows.length, m: mRows.length, o: oRows.length };
+    return { changed: changed, res: res };
+  }
   const sRows = Array.isArray(all.sRows) ? all.sRows : [];
   const mRows = Array.isArray(all.mRows) ? all.mRows : [];
   const oRows = Array.isArray(all.oRows) ? all.oRows : [];
-  let changed = false;
   if(sRows.length && applySettingsRows(sRows, false)) changed = true;
   const v10MenuChanged = applyMenuRows(mRows, false);
   if(v10MenuChanged){ changed = true; pruneCart(); }
@@ -14900,6 +15546,7 @@ function handleClick(e){
   const v13DelayOverlay = e.target.closest && e.target.closest('#delayOverlay');
   if(v13DelayOverlay){ closeDelayPopup(); return; }   // [v13 #54] 지연 안내 팝업은 아무 데나 1탭으로 닫기
   if(e.target.classList && e.target.classList.contains('modal-overlay')){
+    if(ui.modal && ui.modal.type === 'ownerLogin') return;   // [v26] 사장님 로그인 모달은 바깥 탭으로 닫지 않음
     if(shopModalRequestClose()) return;   // [v13 #53] 영업 설정 미저장 변경 → 닫지 않고 확인 바
     ui.modal = null; renderModal(); afterModalClosed(); return;
   }
@@ -14944,7 +15591,7 @@ function handleClick(e){
     case 'v18-pos-copy-recent': v18PosCopyRecent(el.dataset.orderId); break;
     case 'v18-pos-match-continue': v18PosMatchContinue(); break;
     case 'v18-nocook-complete': v18NoCookComplete(orderId); break;
-    case 'close-modal': if(shopModalRequestClose()) break; ui.modal = null; renderModal(); afterModalClosed(); break;
+    case 'close-modal': if(ui.modal && ui.modal.type === 'ownerLogin') break; if(shopModalRequestClose()) break; ui.modal = null; renderModal(); afterModalClosed(); break;
     case 'call-shop': toast(`📞 ${state.store.phone} 로 연결합니다`); break;
     case 'nav-shop': toast('📍 네이버 플레이스 지도로 이동합니다'); break;
     case 'copy-address': copyAddress(); break;
@@ -15273,6 +15920,8 @@ function handleClick(e){
     case 'kiosk-pin-submit': submitKioskPin(); break;
     /* ── [v15] #68 포스 하단 바 · #69 테이블 확인 · #71 테이블 설정 · #72 관리 메뉴 · #73 주문 취소 ── */
     case 'v15-admin-open': v15AdminOpen(); break;
+    case 'v26-owner-login-submit': submitOwnerLogin(); break;   // [v26] 사장님 로그인
+    case 'v26-owner-logout': v26OwnerLogout(); break;           // [v26] 사장님 로그아웃
     case 'v15-printer-toggle': v15PrinterToggle(); break;
     case 'pos-cart-toggle': ui.pos.cartOpen = !ui.pos.cartOpen; renderPosView(); break;
     case 'v15-table-add': v15TableAdd(); break;
@@ -15431,6 +16080,7 @@ document.addEventListener('input', (e) => {
   }
   if(ui.modal && ui.modal.type === 'smsAuth' && t.id === 'smsAuthCode'){ ui.modal.code = t.value; if(ui.modal.error){ ui.modal.error = ''; } return; }   // [v9 #34] 타이핑 중 재렌더 없음
   if(ui.modal && ui.modal.type === 'ownerPin' && t.id === 'ownerPinInput'){ ui.modal.pin = t.value; return; }
+  if(ui.modal && ui.modal.type === 'ownerLogin' && t.id === 'v26OwnerEmail'){ ui.modal.email = t.value; return; }   // [v26] 사장님 로그인 이메일 유지
   if(t.id === 'posPhoneInput'){ const f = formatPhoneInput(t.value); if(f !== t.value) t.value = f; ui.pos.phone = f; ui.pos.last4 = f.replace(/\D/g, '').slice(-4); ui.pos.custLabel = ''; const l4e = document.getElementById('posLast4Input'); if(l4e) l4e.value = ui.pos.last4; return; }   // [v14 #59] · [v18 #104] · [v19 #108]
   if(t.id === 'posLast4Input'){
     const d = String(t.value || '').replace(/\D/g, '').slice(0, 4);
@@ -15557,6 +16207,7 @@ document.addEventListener('keydown', (e) => {
   const t = e.target;
   if(!t) return;
   if(t.id === 'ownerPinInput' && e.key === 'Enter'){ e.preventDefault(); submitOwnerPin(); return; }
+  if((t.id === 'v26OwnerEmail' || t.id === 'v26OwnerPassword') && e.key === 'Enter'){ e.preventDefault(); submitOwnerLogin(); return; }   // [v26] 사장님 로그인 Enter
   if(t.id === 'kioskPinInput' && e.key === 'Enter'){ e.preventDefault(); submitKioskPin(); return; }   // [v14 #66]
   if(t.id === 'posLast4Input' && e.key === 'Enter'){ e.preventDefault(); v18PosAutoMatch(); return; }   // [v19 #108] 4자리 입력 후 닫았으면 Enter로 다시 검색
   if(t.id === 'waitDirectInput' && e.key === 'Enter'){ e.preventDefault(); applyWaitDirect(); return; }
@@ -15853,14 +16504,17 @@ function reorderFrequent(menuId){
 async function cloudFetchMyHistory(){
   const lp = loadLastPhone();
   const pn = normalizePhone(lp);
-  if(!pn){
+  const ids = v26LookupIds();
+  if(!pn && !ids.length){
     if(ui.myHistory && ui.myHistory.length){ ui.myHistory = []; ui.myHistorySig = ''; renderReorderCard(); }
     return false;
   }
   try{
-    const rows = await sbFetch('mackan_orders?select=*&phone=eq.' + encodeURIComponent(formatPhoneInput(lp)) + '&order=created_at.desc&limit=30');
+    // [v26] 본인 주문 이력은 mackan_lookup_my_orders RPC 로만 (전화번호 숫자 일치 또는 이 기기 주문 id)
+    const rows = await sbRpc('mackan_lookup_my_orders', { p_phone: lp || '', p_ids: ids.length ? ids : null, p_since: null });
+    const idSet = new Set(ids);
     const arr = (Array.isArray(rows) ? rows : []).map(r => orderFromRow(r, findOrder(r.id) || null))
-      .filter(o => o && (o.phoneNorm || normalizePhone(o.phone)) === pn);
+      .filter(o => o && ((pn && String(o.phoneNorm || normalizePhone(o.phone)) === String(pn)) || idSet.has(String(o.id))));
     const sig = JSON.stringify(arr.map(o => [o.id, o.status, o.total, (o.items || []).length]));
     if(sig !== ui.myHistorySig){ ui.myHistory = arr; ui.myHistorySig = sig; renderReorderCard(); }
     return true;
@@ -16209,7 +16863,7 @@ function init(){
 
   document.addEventListener('click', handleClick);
   setupSync();
-  startCloudSync();   // Supabase 실시간 동기화(순수 REST fetch + 2.5초 스마트 폴링)
+  // [v26] Supabase 실시간 동기화 시작은 setMode(첫 화면 결정) 뒤 v26BootCloudSync() 에서 — 사장님 화면은 로그인 게이트를 거친다
   // [v5 #16] 폰 뒤로 가기: 열린 창만 닫기 / 열린 창 없으면 "한 번 더 누르면 종료됩니다"
   window.addEventListener('popstate', onPopState);
   try{
@@ -16243,6 +16897,7 @@ function init(){
   else if(entry.mode === 'hall' && !MODES.includes(entry.hashMode)) startMode = 'customer';
   else if(tableNo == null && !entry.hasHash && (location.search || '')) startMode = 'customer';
   setMode(startMode, { fromHash: true });
+  v26BootCloudSync();   // [v26] 사장님 화면이면 로그인 확인/모달 → 성공 시 startCloudSync · 고객·키오스크는 즉시 시작
   // 마지막 주문자 휴대폰 번호 자동 채우기 (있으면 − 옆 ✕ 로 바로 지울 수 있음)
   const savedPhone = loadLastPhone();
   const phoneEl = document.getElementById('phoneInput');
@@ -16635,6 +17290,8 @@ window.__chickenTest = {
     ownerBar: (function(){ const el = document.getElementById('v23CallBellBar'); return (el && !el.classList.contains('hidden')) ? el.textContent : ''; })()
   }),
   v23IncPoll: () => { cloudEnqueue(cloudPollOnce); return true; },
+  v26Auth: () => ({ booted: !!cloud.booted, isOwner: !!cloud.isOwner, ownerVerified: !!cloud.ownerVerified, loggedIn: ownerLoggedIn(), email: (ownerSession && ownerSession.email) || '', started: !!cloud.started, ready: !!cloud.ready, modal: ui.modal ? ui.modal.type : null, mode: ui.mode }),
+  v26OwnerLogout: () => v26OwnerLogout(),
   v23AgeFullSync: (ms) => { cloud.incLastFullAt = Date.now() - (Number(ms) || 0); return true; },
   v23AlertFileFor: (order) => v23AlertFileFor(order),
   v23MenuVoiceFile: (order) => v23MenuVoiceFile(order),
