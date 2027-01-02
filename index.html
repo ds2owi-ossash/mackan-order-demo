@@ -10103,8 +10103,12 @@ function resetAllData(){
    ═══════════════════════════════════════════════════════════════ */
 const SB_URL = 'https://ifxrtpvrqjncquajfnjm.supabase.co';
 const SB_KEY = 'sb_publishable_OuOpKsPPdqz2s0Mcln2z8g_Au6aQFx3';
-const SB_POLL_MS = 2500;            // 2.5초 스마트 폴링
+const SB_POLL_MS = 2500;            // 2.5초 스마트 폴링 (기본값 · [v22 #112] 실제 폴링 간격은 getPollMs())
 const SB_TIMEOUT_MS = 8000;         // 요청 타임아웃(모바일 회선 대비)
+/* [v22 #112] 화면별 폴링 주기 — 사장님 화면(주문접수 태블릿·분할·주방)은 4초, 고객·일반 화면은 8초.
+   고객 화면 폴링을 2.5초 → 8초로 줄여 Supabase 전송량을 더 아끼고, 주문접수는 4초로 유지한다. */
+const SB_POLL_MS_OWNER = 4000;
+const SB_POLL_MS_CUSTOMER = 8000;
 /* [v21 #111] Supabase egress(전송량) 절감 — 첫 로드에서만 메뉴 사진(image_url, 약 1.32MB · 98.6%)을 받고,
    정기 폴링은 image_url 을 뺀 나머지 컬럼 전체(SB_MENU_LIGHT_SELECT)만 조회한다.
    새 행·updated_at 이 바뀐 행만 사진을 id=in.(...) 소량 재조회한다. (실 DB 컬럼: id,name,category,price,description,dine_in_only,sold_out,is_recommended,image_url,options_json,sort_order,updated_at) */
@@ -10132,6 +10136,7 @@ const cloud = {
   menuRowsMeta: {},       // [v21 #111] id -> { updated_at, image_url, hasImage } — 폴링에서 사진을 다시 받지 않도록 기억
   lastMenuImgFetch: null, // [v21 #111] 마지막으로 사진을 소량 재조회한 행 목록(검증용)
   menuImgErr: '',         // [v21 #111] 사진 재조회 실패 메시지(다음 폴링에서 재시도)
+  lastAutoPollAt: 0,      // [v22 #112] 마지막 자동 폴링 시각 — 화면별 간격(태블릿 4초 · 고객 8초) 계산용
   orderSigs: {},
   quickSig: '',
   quickLoaded: false,
@@ -10961,17 +10966,29 @@ async function cloudPollOnce(){
     cloudMarkOffline(err);
   }
 }
+/* ── [v22 #112] 화면별 폴링 주기(ms) — 사장님 화면(주문접수 태블릿·분할·주방) 4초 · 고객/일반(고객·키오스크·영수증) 8초 ── */
+function v22PollMsFor(m){ return (m === 'tablet' || m === 'split' || m === 'kitchen') ? SB_POLL_MS_OWNER : SB_POLL_MS_CUSTOMER; }
+function getPollMs(){
+  let m = 'customer';
+  try{ m = (ui && ui.mode) ? ui.mode : 'customer'; }catch(e){}
+  return v22PollMsFor(m);
+}
 function startCloudSync(){
   if(cloud.started) return;
   cloud.started = true;
   setCloudStatus('connecting');
   cloudEnqueue(cloudInitialLoad);
+  cloud.lastAutoPollAt = Date.now();   // [v22 #112] 첫 자동 폴링은 첫 로드 뒤 화면별 주기(4초/8초)만큼 뒤에
   cloud.timer = setInterval(() => {
-    if(document.visibilityState !== 'visible') return;   // [v21 #111] 백그라운드 탭은 2.5초 폴링 건너뜀 (포그라운드 복귀 시 v16WakePoll 즉시 조회)
+    if(document.visibilityState !== 'visible') return;   // [v21 #111] 백그라운드 탭은 폴링 건너뜀 (포그라운드 복귀 시 v16WakePoll 즉시 조회)
+    // [v22 #112] 화면별 폴링 간격 — 0.5초 틱에서 경과 시간을 검사(태블릿·주방 4초 · 고객 8초 · 모드 전환 즉시 반영)
+    const nowPoll = Date.now();
+    if(nowPoll - (cloud.lastAutoPollAt || 0) < getPollMs()) return;
     if(cloud.pollBusy || cloud.pushPending) return;
+    cloud.lastAutoPollAt = nowPoll;
     cloud.pollBusy = true;
     cloudEnqueue(async () => { cloud.pollBusy = false; await cloudPollOnce(); });
-  }, SB_POLL_MS);
+  }, 500);
   // [v16 #78] 복귀(탭 전환·앱 전환·뒤로가기 캐시) 즉시 Supabase 재조회 — 2.5초 폴링을 기다리지 않는다
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') v16WakePoll(); });
   window.addEventListener('focus', v16WakePoll);
@@ -13234,6 +13251,7 @@ function v16WakePoll(){
   const now = Date.now();
   if(now - (cloud.v16WakeAt || 0) < 800) return;   // visibilitychange + focus + pageshow 중복 방지
   cloud.v16WakeAt = now;
+  cloud.lastAutoPollAt = now;   // [v22 #112] 복귀 즉시 조회 뒤 다음 자동 폴링은 화면별 주기만큼 뒤에
   cloudEnqueue(cloudPollOnce);
 }
 
@@ -13849,7 +13867,7 @@ function renderV15AdminModal(){
         <div><div class="v15-adm-sec-title v19-adm-sec-title">1. 영업 · 주문 관리 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup1">${g1.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">2. 매장 · 기기 설정 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup2">${g2.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">3. 기기 상태 (1탭 ON / OFF) <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup3">${g3.map(v19AdminTileHTML).join('')}</div></div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v21</div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v22</div>
       </div>
     </div>
   </div>`;
@@ -16113,7 +16131,21 @@ window.__chickenTest = {
   }),
   v21Poll: () => { cloudEnqueue(cloudPollOnce); return true; },
   v21Photo: (id) => { const m = (state.store.menus || []).find(x => String(x.id) === String(id)); return m ? String(m.photo || '') : ''; },
-  v21Menu: (id) => { const m = (state.store.menus || []).find(x => String(x.id) === String(id)); return m ? { id: String(m.id), name: String(m.name || ''), price: Number(m.price) || 0, photo: String(m.photo || ''), photoLen: String(m.photo || '').length } : null; }
+  v21Menu: (id) => { const m = (state.store.menus || []).find(x => String(x.id) === String(id)); return m ? { id: String(m.id), name: String(m.name || ''), price: Number(m.price) || 0, photo: String(m.photo || ''), photoLen: String(m.photo || '').length } : null; },
+  /* [v22] 검증용 훅 (#112) */
+  v22: () => ({
+    ver: (function(){ const el = document.getElementById('v18AdminVersion'); return el ? el.textContent : ''; })(),
+    mode: (typeof ui !== 'undefined' && ui) ? ui.mode : '',
+    pollMs: getPollMs(),
+    ownerPollMs: SB_POLL_MS_OWNER,
+    customerPollMs: SB_POLL_MS_CUSTOMER,
+    lastAutoPollAt: cloud.lastAutoPollAt || 0,
+    timerActive: !!cloud.timer,
+    visiblePhotos: (state.store.menus || []).filter(m => m.photo && !m.hidden).length,
+    photoSrcs: (state.store.menus || []).filter(m => m.photo && !m.hidden).map(m => ({ id: String(m.id), src: String(m.photo) }))
+  }),
+  v22PollMs: (m) => v22PollMsFor(String(m || '')),
+  v22GetPollMs: () => getPollMs()
 };
 
 init();
