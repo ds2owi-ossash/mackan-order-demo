@@ -23,6 +23,9 @@
   }
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
+  /* [v27 #119] 모바일 주소표시창 흔들림 방지 — 문서(html) 루트 스크롤은 그대로 두고, 루트 오버스크롤(주소표시창 끌어내림·당겨서 새로고침 바운스)만 차단 */
+  html{-webkit-text-size-adjust:100%;}
+  html,body{overscroll-behavior-y:none;}
   body{background:var(--bg); color:var(--ink); font-family:"Noto Sans KR","Noto Sans CJK KR","Malgun Gothic","Apple SD Gothic Neo",-apple-system,BlinkMacSystemFont,sans-serif; font-size:14px; line-height:1.45; -webkit-font-smoothing:antialiased;}
   button,input,select,textarea{font:inherit; color:inherit}
   button{cursor:pointer}
@@ -205,10 +208,17 @@
   .mo-sub{font-size:11px; color:#64748b; font-weight:600; margin-top:2px;}
   .mo-bulk{font-size:11px; font-weight:900; color:#b91c1c; background:#fef2f2; border:1px solid #fca5a5; border-radius:8px; padding:5px 8px; margin-top:6px;}
 
-  .phone-overlay{position:absolute; inset:0; z-index:30; background:rgba(15,23,42,.55); display:flex; justify-content:center; align-items:flex-start; padding:60px 14px 24px; overflow:auto;}
+  .phone-overlay{position:absolute; inset:0; z-index:30; background:rgba(15,23,42,.55); display:flex; justify-content:center; align-items:flex-start; padding:60px 14px 24px; overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;}
   /* [hotfix] 단독 고객 화면(실폰)에서는 스크롤 위치와 무관하게 팝업을 항상 뷰포트 정중앙에 고정 */
   main[data-mode="customer"] .phone-overlay{position:fixed; inset:0; z-index:90; align-items:center; justify-content:center; padding:16px;}
-  main[data-mode="customer"] .phone-overlay .popup-card{margin:auto; max-height:calc(100vh - 32px); overflow:auto;}
+  main[data-mode="customer"] .phone-overlay .popup-card{margin:auto; max-height:calc(100vh - 32px); max-height:calc(100dvh - 32px); overflow:auto; overscroll-behavior:contain;}
+  /* [v27 #119] 진입(GPS·테이블)·휴무·홀 제한 팝업: 딤 배경 터치는 페이지 스크롤로 통과시켜 모바일 주소표시창이 자연스럽게 동작하게 하고, 팝업 카드·버튼만 터치를 받는다(배경 탭은 캡처 단계에서 차단) */
+  main[data-mode="customer"] #entryOverlay,
+  main[data-mode="customer"] #holidayOverlay,
+  main[data-mode="customer"] #hallBlockOverlay{pointer-events:none;}
+  main[data-mode="customer"] #entryOverlay .popup-card,
+  main[data-mode="customer"] #holidayOverlay .popup-card,
+  main[data-mode="customer"] #hallBlockOverlay .popup-card{pointer-events:auto;}
   /* [v6.2] 진입(GPS)·테이블·휴무 등 모든 .popup-card — 확대(pop) 애니메이션 전면 제거 (정적 카드) */
   .popup-card{width:100%; max-width:336px; background:#fff7ed; border:2.5px solid var(--orange); border-radius:18px; padding:16px 14px 14px; box-shadow:0 16px 40px rgba(15,23,42,.35); text-align:center; animation:none !important;}
   /* [v6.1] 고객 접수/조리 완료 팝업(#phoneOverlay)은 열림·갱신 때 흔들림·깜박임 0 — pop 애니메이션 끔 */
@@ -377,14 +387,14 @@
   .ro-chip.on{border-color:var(--orange); color:var(--orange-dark); background:#fff7ed;}
 
   /* ── 모달 공통 ── */
-  .modal-overlay{position:fixed; inset:0; z-index:100; background:rgba(15,23,42,.58); display:flex; align-items:flex-start; justify-content:center; padding:26px 14px; overflow:auto;}
+  .modal-overlay{position:fixed; inset:0; z-index:100; background:rgba(15,23,42,.58); display:flex; align-items:flex-start; justify-content:center; padding:26px 14px; overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;}
   /* [v6.2] 모든 모달(.modal-card) — pop 애니메이션 제거 (열림·갱신 때 흔들림 0) */
   .modal-card{width:100%; max-width:520px; background:#fff; border-radius:18px; box-shadow:0 20px 60px rgba(15,23,42,.35); overflow:hidden; animation:none !important;}
   .modal-card.wide{max-width:880px;}
   .modal-head{display:flex; justify-content:space-between; align-items:center; padding:13px 16px; background:#1e293b; color:#fff; gap:10px;}
   .modal-head h3{margin:0; font-size:16px; font-weight:900;}
   .modal-close{border:0; background:rgba(255,255,255,.15); color:#fff; width:36px; height:36px; border-radius:10px; font-size:18px; font-weight:900; line-height:1; flex:0 0 auto;}
-  .modal-body{padding:14px 16px 16px; max-height:calc(100vh - 120px); overflow:auto;}
+  .modal-body{padding:14px 16px 16px; max-height:calc(100vh - 120px); max-height:calc(100dvh - 120px); overflow:auto; overscroll-behavior:contain;}
 
   .md-photo{position:relative; height:210px; background:linear-gradient(135deg,#fff7ed,#ffedd5); border-radius:14px; overflow:hidden; margin-bottom:10px;}
   .md-photo img, .md-photo svg{width:100%; height:100%; object-fit:cover; display:block;}
@@ -1165,7 +1175,7 @@
   .qo-overlay{position:fixed; inset:0; z-index:98; display:flex; align-items:center; justify-content:center; padding:14px; word-break:keep-all; overflow-wrap:break-word;}
   .qo-overlay.hidden{display:none;}
   .qo-backdrop{position:absolute; inset:0; background:rgba(15,23,42,.6);}
-  .qo-card{position:relative; width:100%; max-width:400px; max-height:calc(100vh - 28px); display:flex; flex-direction:column; background:#fff7ed; border:2.5px solid #e85d04; border-radius:18px; box-shadow:0 20px 60px rgba(15,23,42,.4); overflow:hidden;}
+  .qo-card{position:relative; width:100%; max-width:400px; max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px); display:flex; flex-direction:column; background:#fff7ed; border:2.5px solid #e85d04; border-radius:18px; box-shadow:0 20px 60px rgba(15,23,42,.4); overflow:hidden;}
   .qo-head{display:flex; justify-content:space-between; align-items:center; padding:12px 14px; background:#1e293b; color:#fff; gap:8px;}
   .qo-head h3{margin:0; font-size:16px; font-weight:900;}
   .qo-x{border:0; background:rgba(255,255,255,.16); color:#fff; width:32px; height:32px; border-radius:9px; font-size:14px; font-weight:900; flex:0 0 auto;}
@@ -5683,8 +5693,8 @@ function closeTopOverlayByBack(){
   if(k === 'quickOrder'){ quickOrderClose(); return true; }   // [v13 #52] 뒤로가기 1회 → 팝업만 닫힘
   if(k === 'hallBlock'){ closeHallBlock(); return true; }   // [v13 #58]
   if(k === 'delayPopup'){ closeDelayPopup(); return true; }   // [v13 #54]
-  if(k === 'tablePicker'){ ui.tablePicker = false; if(!ui.tableNumber) ui.orderType = 'TAKEOUT'; renderAll(); return true; }
-  if(k === 'entryPopup'){ ui.entryPopup = null; renderAll(); return true; }
+  if(k === 'tablePicker'){ ui.tablePicker = false; if(!ui.tableNumber) ui.orderType = 'TAKEOUT'; v27SaveEntryAck(ui.orderType, ui.tableNumber); renderAll(); return true; }   // [v27 #120] 뒤로가기로 닫아도 새로고침 시 재표출 방지
+  if(k === 'entryPopup'){ ui.entryPopup = null; v27SaveEntryAck(ui.orderType, ui.tableNumber); renderAll(); return true; }   // [v27 #120]
   if(k === 'holiday'){ ui.holidayAcked = true; renderHolidayPopup(); return true; }
   if(k === 'phonePopup'){
     const po = document.getElementById('phoneOverlay');
@@ -6358,7 +6368,7 @@ function addQuickToCart(qsId){
   }
   renderCustomer();
   toast('⚡ 즉시 수령 메뉴를 장바구니에 담았어요. 연락처를 입력하고 주문해 주세요.');
-  try{ document.getElementById('phoneInput').scrollIntoView({ behavior:'smooth', block:'center' }); }catch(e){}
+  try{ document.getElementById('phoneInput').scrollIntoView({ block:'center' }); }catch(e){}   /* [v27 #119] smooth 자동 스크롤 → 즉시 이동(모바일 주소표시창 바운스 방지) */
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -6705,6 +6715,59 @@ function renderAll(){
 /* ═══════════════════════════════════════════════════════════════
    GPS 위치 확인 분기 · 테이블 선택 (고객 화면 진입 오버레이)
    ═══════════════════════════════════════════════════════════════ */
+/* ═══════════════════════════════════════════════════════════════
+   [v27 #120] 진입(위치·매장·포장) 팝업 중복 표출 방지
+   · 같은 탭/세션(sessionStorage)에서 이미 선택·확인·닫기 했으면 새로고침(pull-to-refresh 포함) 후에도 자동 재표출하지 않는다.
+   · 최초 진입(기록 없음)과 사용자가 직접 누른 변경 버튼(매장/포장/위치 다시 확인)은 기존대로 팝업을 연다.
+   · QR 진입(?t=N · ?mode=hall)은 페이지(경로+쿼리)가 다르면 별도 흐름으로 본다.
+   ═══════════════════════════════════════════════════════════ */
+const V27_ENTRY_ACK_KEY = 'mackan_entry_ack_v27';
+function v27EntryPageKey(){
+  try{
+    const h = String(location.hash || '');
+    const hq = h.indexOf('?') >= 0 ? h.slice(h.indexOf('?')) : '';   // #customer?mode=hall 같은 해시 쿼리도 진입 주소로 구분
+    return (location.pathname || '/') + (location.search || '') + hq;
+  }catch(e){ return ''; }
+}
+function v27LoadEntryAck(){
+  try{
+    const raw = sessionStorage.getItem(V27_ENTRY_ACK_KEY);
+    if(!raw) return null;
+    const o = JSON.parse(raw);
+    if(!o || typeof o !== 'object' || o.v !== 1) return null;
+    if(String(o.page || '') !== v27EntryPageKey()) return null;   // 다른 QR/주소(?t=N · ?mode=hall 등)는 새 진입으로 간주
+    const orderType = (o.orderType === 'DINE_IN') ? 'DINE_IN' : 'TAKEOUT';
+    const tableNumber = parseTableNo(o.tableNumber);
+    return { orderType: orderType, tableNumber: (orderType === 'DINE_IN') ? tableNumber : null, ts: Number(o.ts) || 0 };
+  }catch(e){ return null; }
+}
+function v27SaveEntryAck(orderType, tableNumber){
+  try{
+    const ot = (orderType === 'DINE_IN') ? 'DINE_IN' : 'TAKEOUT';
+    const tno = parseTableNo(tableNumber);
+    sessionStorage.setItem(V27_ENTRY_ACK_KEY, JSON.stringify({ v:1, page:v27EntryPageKey(), orderType:ot, tableNumber:(ot === 'DINE_IN') ? tno : null, ts:Date.now() }));
+  }catch(e){}
+}
+function v27EntryAcked(){ return !!v27LoadEntryAck(); }
+/* [v27 #119] 고객 화면 진입·휴무·홀제한 팝업은 딤 배경 터치를 페이지로 통과시켜 스크롤·주소표시창이 자연스럽게 동작한다.
+   대신 배경 탭이 뒤쪽 메뉴·버튼을 누르지 않도록 캡처 단계에서 차단한다. */
+function v27BackdropClickGuard(e){
+  try{
+    if(!e || !e.target || !e.target.closest) return;
+    const main = document.querySelector('main');
+    if(!main || main.dataset.mode !== 'customer') return;
+    const ids = ['entryOverlay', 'holidayOverlay', 'hallBlockOverlay'];
+    for(let i = 0; i < ids.length; i++){
+      const ov = document.getElementById(ids[i]);
+      if(!ov || ov.classList.contains('hidden')) continue;
+      if(ov.contains(e.target)) return;   // 팝업 카드·버튼 내부 클릭은 정상 처리
+      e.preventDefault(); e.stopPropagation();
+      if(e.stopImmediatePropagation) e.stopImmediatePropagation();
+      return;
+    }
+  }catch(err){}
+}
+window.addEventListener('click', v27BackdropClickGuard, true);
 function setOrderType(type){
   if(type === 'DINE_IN'){
     ui.orderType = 'DINE_IN';
@@ -6718,14 +6781,16 @@ function setOrderType(type){
   ui.phoneSubmitted = false;
   hidePhoneError();
   pruneCart();
+  v27SaveEntryAck(ui.orderType, ui.tableNumber);   // [v27 #120] 주문 유형 선택/전환도 진입 선택으로 기록
   renderAll();
 }
-/* [v6 #25] 진입/GPS 팝업에서 [포장 주문]을 누르면 포장 메뉴 섹션으로 부드럽게 자동 스크롤 */
+/* [v6 #25] 진입/GPS 팝업에서 [포장 주문]을 누르면 포장 메뉴 섹션으로 자동 스크롤
+   [v27 #119] 모바일 브라우저에서 smooth 자동 스크롤이 주소표시창을 끌어내렸다 바로 올리는 바운스를 만들어 즉시 이동으로 정리 */
 function scrollToTakeoutMenu(){
   setTimeout(() => {
     try{
       const head = document.querySelector('#viewCustomer .menu-head') || document.getElementById('menuTitle');
-      if(head) head.scrollIntoView({ behavior:'smooth', block:'start' });
+      if(head) head.scrollIntoView({ block:'start' });
     }catch(e){
       try{ const head = document.querySelector('#viewCustomer .menu-head'); if(head) head.scrollIntoView(); }catch(e2){}
     }
@@ -6741,7 +6806,7 @@ function simulateGeo(meters){
   renderAll();
   return inside;
 }
-function runGeoEntry(){
+function runGeoEntry(silent){
   if(ui.tableLocked) return;
   if(!businessStatus().open) return;   // [v9 #32] 영업 마감 중에는 진입 팝업 없이 메뉴만 구경
   ui.entryPopup = null;
@@ -6750,7 +6815,7 @@ function runGeoEntry(){
   renderGeoBar();
   const finish = (status, distance, branch) => {
     ui.geo = { status, distance: distance != null ? distance : null, sim:false };
-    ui.entryPopup = { branch, distance: distance != null ? distance : null, sim:false };
+    if(!silent) ui.entryPopup = { branch, distance: distance != null ? distance : null, sim:false };   // [v27 #120] silent: 위치 상태만 갱신하고 팝업은 띄우지 않는다
     renderAll();
   };
   if(!('geolocation' in navigator) || !navigator.geolocation){ finish('unsupported', null, 'manual'); return; }
@@ -13614,6 +13679,7 @@ function v15SelectCustomerTable(tno){
   if(Number.isInteger(tno) && tno >= 1){
     ui.tableNumber = tno; ui.orderType = 'DINE_IN'; ui.tablePicker = false; ui.entryPopup = null;
     ui.tableLocked = true;   // [v10 #38] 한 번 고른 테이블 번호는 고정 · 변경은 사장님(직원)만 승인
+    v27SaveEntryAck('DINE_IN', tno);   // [v27 #120] 테이블 선택도 진입 선택으로 기록
     ui.phoneSubmitted = false; hidePhoneError(); pruneCart(); renderAll();
     toast(`🪑 테이블 ${tno}번 선택 · 테이블 번호가 고정돼요 (변경은 직원에게 요청)`);
   }
@@ -14582,7 +14648,7 @@ function renderV15AdminModal(){
           <span class="v26-adm-user" id="v26OwnerEmailLabel">👤 ${esc((ownerSession && ownerSession.email) || '사장님 계정')}</span>
           <button class="v26-adm-logout" id="v26OwnerLogoutBtn" data-action="v26-owner-logout" type="button">🔓 로그아웃</button>
         </div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v27-1</div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v27</div>
       </div>
     </div>
   </div>`;
@@ -15159,6 +15225,14 @@ function v18NoCookComplete(orderId){
 
 /* ── [v23 #114] 알림음 MP3 (GitHub Pages ./audio/ 정적 파일 · Supabase 전송량 0) ── */
 const V23_AUDIO_BASE = './audio/';
+/* [v27 #121] audio/*.mp3 캐시 방지 — 모든 로드 경로에 ?v=27 부여 (기존 쿼리 있으면 & 로 연결해 중복 ? 방지) */
+const V27_AUDIO_VER = '27';
+function v27AudioUrl(file){
+  const f = String(file == null ? '' : file);
+  if(!f) return '';
+  const base = (/^(https?:)?\/\//i.test(f) || f.charAt(0) === '/' || f.indexOf('./') === 0) ? f : (V23_AUDIO_BASE + f);
+  return base + ((base.indexOf('?') >= 0) ? '&' : '?') + 'v=' + V27_AUDIO_VER;
+}
 const V23_ALERT_OPTIONS = [
   { id:'dingdong', label:'기본 딩동' },
   { id:'basic1', label:'치킨 주문! (기본1)', file:'basic_1.mp3' },
@@ -15201,7 +15275,7 @@ function v23PlayAudio(file, meta){
   try{
     if(!file) return false;
     if(typeof Audio === 'undefined') return false;
-    const src = V23_AUDIO_BASE + file;
+    const src = v27AudioUrl(file);   // [v27 #121] ?v=27 캐시 방지
     let a = v23AudioState.cache[file];
     if(!a){ a = new Audio(); a.preload = 'auto'; a.src = src; v23AudioState.cache[file] = a; }
     try{ a.currentTime = 0; }catch(e){}
@@ -15265,7 +15339,7 @@ function v23PreviewSound(mode){
   const opt = V23_ALERT_OPTIONS.find(x => x.id === mode);
   const file = (mode === 'menu') ? 'pack_banban.mp3' : ((opt && opt.file) || 'basic_1.mp3');
   v23PlayAudio(file, { kind:'preview', mode:mode });
-  v23AudioState.lastPreview = { mode:mode, file:file, src:V23_AUDIO_BASE + file, at:Date.now() };
+  v23AudioState.lastPreview = { mode:mode, file:file, src:v27AudioUrl(file), at:Date.now() };   // [v27 #121] ?v=27
   return file;
 }
 
@@ -15674,6 +15748,7 @@ function handleClick(e){
         ui.orderType = 'DINE_IN';
         ui.entryPopup = null;
         ui.tablePicker = true;
+        v27SaveEntryAck('DINE_IN', ui.tableNumber || null);   // [v27 #120] 직접 전환한 선택도 기록
         ui.phoneSubmitted = false;
         hidePhoneError();
         pruneCart();
@@ -15706,6 +15781,7 @@ function handleClick(e){
       ui.phoneSubmitted = false;
       hidePhoneError();
       ui.tablePicker = !(ui.tableLocked && ui.tableNumber);
+      v27SaveEntryAck('DINE_IN', ui.tableLocked ? ui.tableNumber : null);   // [v27 #120]
       pruneCart();
       renderAll();
       break;
@@ -15717,9 +15793,10 @@ function handleClick(e){
       ui.phoneSubmitted = false;
       hidePhoneError();
       pruneCart();
+      v27SaveEntryAck('TAKEOUT', null);   // [v27 #120]
       renderAll();
       toast('🥡 포장 주문으로 진행합니다.');
-      scrollToTakeoutMenu();   // [v6 #25] 팝업이 닫히면 포장 메뉴 섹션으로 부드럽게 자동 스크롤
+      scrollToTakeoutMenu();   // [v6 #25] 팝업이 닫히면 포장 메뉴 섹션으로 자동 스크롤 · [v27 #119] smooth → 즉시 이동
       break;
     case 'pick-table': {
       if(!businessStatus().open){ toast(closedOrderMessage()); break; }   // [v9 #32]
@@ -15731,6 +15808,7 @@ function handleClick(e){
     case 'close-table-picker':
       ui.tablePicker = false;
       if(!ui.tableNumber) ui.orderType = 'TAKEOUT';
+      v27SaveEntryAck(ui.orderType, ui.tableNumber);   // [v27 #120]
       renderAll();
       break;
     case 'wait-set': setWaitMinutes(Number(el.dataset.wait)); break;
@@ -16522,7 +16600,7 @@ function reorderFromOrder(orderId){
   const firstM = firstIt ? findMenu(firstIt.menuId) : null;
   if(firstM && ui.mode === 'customer') showAddChoice(firstM, Math.max(1, Number(firstIt.qty) || 1));
   toast(excluded.length ? `🔁 다시 담기 완료 · 품절 제외: ${excluded.join(', ')}` : '🔁 다시 주문 · 장바구니에 담았어요');
-  try{ const cb = document.getElementById('cartBox'); if(cb) cb.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){}
+  try{ const cb = document.getElementById('cartBox'); if(cb) cb.scrollIntoView({ block:'start' }); }catch(e){}   /* [v27 #119] smooth 자동 스크롤 → 즉시 이동(모바일 주소표시창 바운스 방지) */
   return true;
 }
 function reorderFrequent(menuId){
@@ -16911,11 +16989,19 @@ function init(){
   // QR 진입 파라미터: ?t=3 / ?table=3 / #customer?t=3 → 홀 · 테이블 3번 자동 고정 (TABLE_QR)
   const entry = parseEntryParams();
   const tableNo = parseTableNo(entry.table);
+  const entryAck = v27LoadEntryAck();   // [v27 #120] 같은 탭/세션에서 이미 선택·닫기 한 진입 기록(새로고침·pull-to-refresh 포함)
   if(tableNo != null){
     ui.tableLocked = true;
     ui.tableNumber = tableNo;
     ui.orderType = 'DINE_IN';
     ui.channel = 'TABLE_QR';
+  } else if(entryAck){
+    /* [v27 #120] 새로고침으로 다시 로드되면 진입 팝업을 재표출하지 않고 직전 선택 상태만 복원 */
+    ui.orderType = (entryAck.orderType === 'DINE_IN') ? 'DINE_IN' : 'TAKEOUT';
+    if(entryAck.orderType === 'DINE_IN' && entryAck.tableNumber != null){ ui.tableNumber = entryAck.tableNumber; ui.tableLocked = true; }
+    ui.tablePicker = false;
+    ui.entryPopup = null;
+    ui.channel = 'QR_WEB';
   } else if(entry.mode === 'hall'){   // [v10 #39] 공통 QR 1종(?mode=hall) → 테이블 번호 선택 화면부터 시작 (기존 ?t=N 호환 유지)
     ui.orderType = 'DINE_IN';
     ui.tableNumber = null;
@@ -16937,7 +17023,8 @@ function init(){
   updatePhoneUI();
   renderModal();
   // 일반 QR 진입(테이블 파라미터 없음) + 고객 화면이면 GPS 위치 확인 분기 실행
-  if(startMode === 'customer' && !ui.tableLocked && entry.mode !== 'hall' && !businessStatus().holiday && businessStatus().open) runGeoEntry();   // [v5 #18] 휴무 중에는 휴무 팝업만 · [v9 #32] 마감 중에는 메뉴 구경만 · [v10 #39] ?mode=hall 공통 QR은 테이블 선택부터
+  if(startMode === 'customer' && !ui.tableLocked && !entryAck && entry.mode !== 'hall' && !businessStatus().holiday && businessStatus().open) runGeoEntry();   // [v5 #18] 휴무 중에는 휴무 팝업만 · [v9 #32] 마감 중에는 메뉴 구경만 · [v10 #39] ?mode=hall 공통 QR은 테이블 선택부터 · [v27 #120] 같은 세션 새로고침에선 재표출 안 함
+  else if(startMode === 'customer' && !ui.tableLocked && entryAck && entry.mode !== 'hall' && !businessStatus().holiday && businessStatus().open) runGeoEntry(true);   // [v27 #120] 새로고침 후에는 팝업 없이 위치 상태만 조용히 갱신(홀 버튼 잠금 해제 등)
   // 영업시간 경계(16:00 / 23:30 / 자정)를 넘기면 고객 화면을 자동으로 다시 그려요
   let lastOpen = businessStatus().open;
   setInterval(() => {
@@ -16948,7 +17035,7 @@ function init(){
         renderCustomer();
         renderTablet();
         if(cur) v17MaybeShowTodayGroupPopup(true);   // [v17 #85] 자동 영업 시작 시 오늘 단체주문·예약 확인 팝업
-        if(cur && ui.mode === 'customer' && !ui.tableLocked && !ui.entryPopup && !ui.tablePicker && !ui.tableNumber && !ui.modal) runGeoEntry();   // [v9 #32] 오픈되면 진입 안내 재개
+        if(cur && ui.mode === 'customer' && !ui.tableLocked && !ui.entryPopup && !ui.tablePicker && !ui.tableNumber && !ui.modal && !v27EntryAcked()) runGeoEntry();   // [v9 #32] 오픈되면 진입 안내 재개 · [v27 #120] 이미 선택한 세션은 재표출 안 함
       }
     }catch(e){}
   }, 30000);
@@ -17327,7 +17414,15 @@ window.__chickenTest = {
   v23AgeFullSync: (ms) => { cloud.incLastFullAt = Date.now() - (Number(ms) || 0); return true; },
   v23AlertFileFor: (order) => v23AlertFileFor(order),
   v23MenuVoiceFile: (order) => v23MenuVoiceFile(order),
-  v23Preview: (mode) => v23PreviewSound(mode)
+  v23Preview: (mode) => v23PreviewSound(mode),
+  /* [v27] 검증용 훅 (#119 스크롤 · #120 진입 팝업 중복 방지 · #121 audio 캐시) */
+  v27: () => ({
+    ver: (function(){ const el = document.getElementById('v18AdminVersion'); return el ? el.textContent : ''; })(),
+    entryAck: v27LoadEntryAck(),
+    entryPageKey: v27EntryPageKey(),
+    audioVer: V27_AUDIO_VER,
+    audioUrl: (f) => v27AudioUrl(f)
+  })
 };
 
 init();
