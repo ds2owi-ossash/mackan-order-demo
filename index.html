@@ -5004,7 +5004,7 @@ function defaultState(){
     v: 1, seq: 0, updatedAt: Date.now(),
     waitMinutes: 30,          // 기본 대기 시간: 30분 (30~120분 · 10분 단위)
     soundOn: true,
-    alertMode: 'dingdong',    // [v23 #114] 새 주문 알림음 — dingdong | basic1~4 | menu(메뉴별 음성 MP3)
+    alertMode: 'menu',    // [v25] 새 주문 알림음 기본값 메뉴별 음성 — dingdong | basic1~4 | menu(메뉴별 음성 MP3)
     nextOrderNo: 101,
     orders: [],
     receiptView: { orderId: null, kind: 'auto', seq: 0 },
@@ -5054,7 +5054,7 @@ function normalizeState(s){
   out.receiptView = Object.assign({ orderId:null, kind:'auto', seq:0 }, (s.receiptView && typeof s.receiptView === 'object') ? s.receiptView : {});
   out.waitMinutes = isValidPickup(s.waitMinutes) ? Number(s.waitMinutes) : 30;
   out.soundOn = out.soundOn !== false;
-  out.alertMode = ['dingdong','basic1','basic2','basic3','basic4','menu'].indexOf(out.alertMode) >= 0 ? out.alertMode : 'dingdong';   // [v23 #114] 새 주문 알림음 모드(이 기기)
+  out.alertMode = ['dingdong','basic1','basic2','basic3','basic4','menu'].indexOf(out.alertMode) >= 0 ? out.alertMode : 'menu';   // [v25] 새 주문 알림음 모드(이 기기 · 기본 메뉴별 음성)
   out.nextOrderNo = (Number.isInteger(out.nextOrderNo) && out.nextOrderNo > 0) ? out.nextOrderNo : 101;
   out.seq = Number(out.seq) || 0;
   return out;
@@ -13948,7 +13948,7 @@ function renderV15AdminModal(){
         <div><div class="v15-adm-sec-title v19-adm-sec-title">1. 영업 · 주문 관리 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup1">${g1.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">2. 매장 · 기기 설정 <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup2">${g2.map(v19AdminTileHTML).join('')}</div></div>
         <div><div class="v15-adm-sec-title v19-adm-sec-title">3. 기기 상태 (1탭 ON / OFF) <small>(3개 · 한 줄)</small></div><div class="v15-adm-grid3 v19-adm-grid" id="v15AdminGroup3">${g3.map(v19AdminTileHTML).join('')}</div></div>
-        <div class="v15-adm-ver" id="v18AdminVersion">v24</div>
+        <div class="v15-adm-ver" id="v18AdminVersion">v25</div>
       </div>
     </div>
   </div>`;
@@ -14548,8 +14548,8 @@ const V23_CORE_VOICES = [
 ];
 const v23AudioState = { last: null, lastPreview: null, lastBlocked: null, blocked: 0, played: 0, cache: {} };
 function v23SoundMode(){
-  const m = String((state && state.alertMode) || 'dingdong');
-  return V23_ALERT_IDS.indexOf(m) >= 0 ? m : 'dingdong';
+  const m = String((state && state.alertMode) || 'menu');
+  return V23_ALERT_IDS.indexOf(m) >= 0 ? m : 'menu';
 }
 function v23SoundModeShort(){
   const m = v23SoundMode();
